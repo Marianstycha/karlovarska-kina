@@ -1,4 +1,4 @@
-# Karlovarská kina — webová appka
+# Kino Čas & Kino Drahomíra — webová appka
 
 Společná webová aplikace **Kina Čas** a **Kina Drahomíra** v Karlových Varech, publikovaná přes GitHub Pages na adrese https://marianstycha.github.io/karlovarska-kina/
 
