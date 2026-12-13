@@ -2679,14 +2679,12 @@ if (window.MutationObserver){
   i18nObserver.observe(document.body, { childList: true, subtree: true });
 }
 
-/* ================= Statistiky kliků a hodnocení — backend zatím není live =================
-   BACKEND_STATS_ENABLED: dokud není false, appka NEVOLÁ žádné RPC pro
-   statistiky ani hodnocení a NEZOBRAZUJE žádný souhrnný průměr diváků.
-   Po nasazení backendu (RPC log_click_event, get_film_rating_stats,
-   submit_film_rating ve stejném Supabase projektu jako kartička) stačí
-   přepnout na true. Osobní údaje se neposílají — jen typ události, název
-   filmu/akce a kino. */
-var BACKEND_STATS_ENABLED = false;
+/* ================= Statistiky kliků a hodnocení — backend LIVE (nasazeno 14. 12. 2026) =================
+   BACKEND_STATS_ENABLED = true: appka volá RPC log_click_event,
+   rate_film a get_film_rating ve stejném Supabase projektu jako kartička.
+   Osobní údaje se neposílají — jen typ události, název filmu/akce a kino;
+   u hodnocení jen SHA-256 hash anonymního ID instalace. */
+var BACKEND_STATS_ENABLED = true;
 function statsRpc(name, body){
   if (!BACKEND_STATS_ENABLED) return Promise.resolve(null);
   try {
@@ -2700,9 +2698,35 @@ function statsRpc(name, body){
   } catch (e) { return Promise.resolve(null); }
 }
 function logClickEvent(eventType, payload){
-  /* Fire-and-forget; při vypnutém flagu se nic neposílá. */
+  /* Fire-and-forget; při vypnutém flagu se nic neposílá.
+     Backend log_click_event bere (p_event_type, p_film_title, p_cinema). */
   if (!BACKEND_STATS_ENABLED) return;
-  statsRpc("log_click_event", { p_event_type: eventType, p_payload: payload || {} });
+  payload = payload || {};
+  statsRpc("log_click_event", {
+    p_event_type: eventType,
+    p_film_title: payload.title || null,
+    p_cinema: payload.cinema || null
+  });
+}
+/* SHA-256 hash anonymního ID instalace — jen pro rate_film (jedno
+   hodnocení z jednoho zařízení na film). ID vznikne lokálně, nikam se
+   neposílá; posílá se pouze jeho hash. */
+function statsDeviceHash(){
+  try {
+    var id = window.localStorage.getItem("kinoInstallId");
+    if (!id){
+      id = "inst-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+      window.localStorage.setItem("kinoInstallId", id);
+    }
+    if (window.crypto && crypto.subtle && crypto.subtle.digest){
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(id)).then(function(buf){
+        return Array.prototype.map.call(new Uint8Array(buf), function(b){
+          return ("0" + b.toString(16)).slice(-2);
+        }).join("");
+      }).catch(function(){ return null; });
+    }
+  } catch (e) {}
+  return Promise.resolve(null);
 }
 document.addEventListener("click", function(e){
   if (!e.target || !e.target.closest) return;
@@ -2724,7 +2748,11 @@ function ratingSet(title, value){
     if (value >= 1 && value <= 5) window.localStorage.setItem("kinoRating:" + title, String(value));
     else window.localStorage.removeItem("kinoRating:" + title);
   } catch (e) {}
-  if (value >= 1 && value <= 5) statsRpc("submit_film_rating", { p_title: title, p_rating: value });
+  if (value >= 1 && value <= 5){
+    statsDeviceHash().then(function(hash){
+      if (hash) statsRpc("rate_film", { p_film_title: title, p_device_hash: hash, p_stars: value });
+    });
+  }
 }
 function ratingBlockHtml(s){
   var own = ratingGet(s.title);
@@ -2756,12 +2784,12 @@ function ratingBind(s){
   });
   /* Souhrnný průměr diváků — jen z backendu, nikdy se nevymýšlí. */
   if (BACKEND_STATS_ENABLED){
-    statsRpc("get_film_rating_stats", { p_title: s.title }).then(function(data){
+    statsRpc("get_film_rating", { p_film_title: s.title }).then(function(data){
       var row = Array.isArray(data) ? data[0] : data;
-      if (row && typeof row.avg_rating === "number" && row.rating_count > 0){
+      if (row && typeof row.average === "number" && row.count > 0){
         var agg = block.querySelector(".rating-agg");
         agg.hidden = false;
-        agg.textContent = t("Průměr diváků")+": "+row.avg_rating.toFixed(1).replace(".", ",")+" / 5 · "+row.rating_count+" "+t("hodnocení");
+        agg.textContent = t("Průměr diváků")+": "+row.average.toFixed(1).replace(".", ",")+" / 5 · "+row.count+" "+t("hodnocení");
       }
     });
   }
