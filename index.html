@@ -23,7 +23,7 @@
     } else if (location.search.indexOf("install=1") !== -1) {
       document.documentElement.classList.add("qr-install");
     } else if (window.localStorage.getItem("kina-kv-entered") === "1" ||
-        ["#program","#kalendar","#vlny","#vouchery","#souteze"].indexOf(location.hash) !== -1) {
+        ["#program","#kalendar","#vlny","#vouchery","#souteze","#karticka"].indexOf(location.hash) !== -1) {
       document.documentElement.classList.add("skip-intro");
     }
   } catch (e) { /* úložiště není dostupné – úvod se ukáže při každém otevření */ }
@@ -338,6 +338,35 @@
     .voucher-perforation{margin-left:-22px; margin-right:-22px}
     .voucher-logos .logo-d{height:24px}.voucher-logos .logo-c{height:40px}
   }
+
+  /* Věrnostní kartička – jedna společná pro obě kina */
+  .loyalty-card{position:relative; overflow:hidden; border-radius:28px; color:#fff;
+    border:1px solid rgba(255,255,255,.22); box-shadow:var(--shadow);
+    background:
+      radial-gradient(560px 300px at 92% -70px, rgba(242,176,30,.30), transparent 60%),
+      linear-gradient(140deg,#26262f 0%,#131318 55%,#20090f 100%);
+    padding:28px}
+  .loyalty-head{display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap}
+  .loyalty-title{font-family:"Archivo","Manrope",sans-serif; font-size:1.55rem; font-weight:800; margin:0}
+  .loyalty-sub{color:var(--muted); font-weight:600; margin:5px 0 0}
+  .stamp-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:26px}
+  @media (min-width:680px){ .stamp-grid{grid-template-columns:repeat(9,1fr)} }
+  .stamp-slot{aspect-ratio:1; border-radius:50%; border:2px dashed rgba(255,255,255,.38);
+    background:rgba(255,255,255,.03); display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:1px; text-align:center; padding:4px}
+  .stamp-slot .num{font-family:"Archivo","Manrope",sans-serif; font-weight:800; font-size:1.05rem; color:#d7d9df}
+  .stamp-slot .lbl{font-size:.56rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#8f939f}
+  .loyalty-caption{margin:18px 0 0; font-weight:700; color:#f3d489}
+  .loyalty-note{margin:8px 0 0; color:var(--muted); font-weight:600; font-size:.94rem}
+  .card-rules{margin-top:18px; background:var(--surface); border:1px solid var(--line);
+    border-radius:24px; padding:24px}
+  .card-rules h3{font-family:"Archivo","Manrope",sans-serif; font-size:1.35rem; margin:0 0 14px}
+  .card-rules ul{margin:0; padding:0; list-style:none}
+  .card-rules li{display:flex; gap:12px; color:#d6d8df; font-weight:600; align-items:flex-start}
+  .card-rules li+li{margin-top:12px}
+  .card-rules li strong{color:#fff}
+  .card-rules .rule-dot{flex:none; width:9px; height:9px; border-radius:50%; background:var(--gold); margin-top:.5em}
+  @media (max-width:560px){ .loyalty-card{padding:22px} }
 
   /* Kulturní akce na domovské stránce */
   .culture-grid{display:grid; grid-template-columns:1fr; gap:12px}
@@ -671,11 +700,11 @@
     padding:6px 8px calc(6px + var(--bottom-pad));
   }
   @media (max-width:899px){
-    nav.bottomnav{display:grid; grid-template-columns:repeat(6,1fr); gap:1px}
+    nav.bottomnav{display:grid; grid-template-columns:repeat(7,1fr); gap:1px}
     body{padding-bottom:calc(80px + var(--bottom-pad))}
   }
   .bottomnav button{
-    background:transparent; border:0; color:#9a9ea9; font-weight:600; font-size:.7rem;
+    background:transparent; border:0; color:#9a9ea9; font-weight:600; font-size:.66rem;
     display:flex; flex-direction:column; align-items:center; gap:3px;
     padding:7px 1px; border-radius:12px; min-height:56px; white-space:nowrap;
   }
@@ -919,6 +948,7 @@
       <div class="tabs-inner" role="tablist">
         <button class="tab" type="button" role="tab" data-view="program" aria-selected="true">Program</button>
         <button class="tab" type="button" role="tab" data-view="kalendar" aria-selected="false">Kalendář</button>
+        <button class="tab" type="button" role="tab" data-view="karticka" aria-selected="false">Kartička</button>
         <button class="tab" type="button" role="tab" data-view="vlny" aria-selected="false">Agentura VLNY</button>
         <button class="tab" type="button" role="tab" data-view="vouchery" aria-selected="false">Vouchery</button>
         <button class="tab" type="button" role="tab" data-view="souteze" aria-selected="false">Soutěže</button>
@@ -1225,6 +1255,53 @@
     <div id="comp-list"></div>
   </section>
 
+  <!-- ============ VĚRNOSTNÍ KARTIČKA ============ -->
+  <section class="view" id="view-karticka" aria-label="Věrnostní kartička" hidden>
+    <h2 class="section-title">Věrnostní kartička</h2>
+    <p class="section-sub">Jedna kartička pro obě kina — razítka z Kina Drahomíra i Kina Čas se sčítají na jedné kartičce a vstup zdarma platí v obou kinech.</p>
+
+    <article class="loyalty-card" aria-label="Ukázka věrnostní kartičky s devíti prázdnými políčky pro razítka">
+      <div class="loyalty-head">
+        <div>
+          <h3 class="loyalty-title">Kartička věrného diváka</h3>
+          <p class="loyalty-sub">Sbírejte razítka v obou kinech — dohromady na jedné kartičce.</p>
+        </div>
+        <div class="voucher-logos">
+          <img class="logo-d" src="assets/logo-drahomira.png" alt="Kino Drahomíra — FilmCafé, Galerie" />
+          <span class="logo-divider" aria-hidden="true"></span>
+          <img class="logo-c" src="assets/logo-cas.png" alt="Kino Čas Karlovy Vary" />
+        </div>
+      </div>
+      <div class="stamp-grid" aria-hidden="true">
+        <div class="stamp-slot"><span class="num">1</span><span class="lbl">razítko</span></div>
+        <div class="stamp-slot"><span class="num">2</span><span class="lbl">razítko</span></div>
+        <div class="stamp-slot"><span class="num">3</span><span class="lbl">razítko</span></div>
+        <div class="stamp-slot"><span class="num">4</span><span class="lbl">razítko</span></div>
+        <div class="stamp-slot"><span class="num">5</span><span class="lbl">razítko</span></div>
+        <div class="stamp-slot"><span class="num">6</span><span class="lbl">razítko</span></div>
+        <div class="stamp-slot"><span class="num">7</span><span class="lbl">razítko</span></div>
+        <div class="stamp-slot"><span class="num">8</span><span class="lbl">razítko</span></div>
+        <div class="stamp-slot"><span class="num">9</span><span class="lbl">razítko</span></div>
+      </div>
+      <p class="loyalty-caption">9 razítek = vstup na projekci zdarma</p>
+      <p class="loyalty-note">Políčka výše jsou jen ukázka kartičky. Skutečný počet razítek na vaší kartičce eviduje pokladna kina, v appce se proto žádný stav nezobrazuje.</p>
+    </article>
+
+    <div class="card-rules">
+      <h3>Jak kartička funguje</h3>
+      <ul>
+        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>1 razítko za každou zakoupenou vstupenku.</strong> Za každou vstupenku, kterou si koupíte, dostanete na pokladně jedno razítko.</span></li>
+        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Za 9 razítek vstup zdarma.</strong> Po nasbírání 9 razítek máte vstup na projekci zdarma — v Kině Drahomíra i v Kině Čas.</span></li>
+        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Razítka přidává jen obsluha kina.</strong> Razítko vám dá výhradně obsluha na pokladně — sami si je přidat nemůžete.</span></li>
+        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Kartičku získáte na pokladně.</strong> Vyzvedněte si ji a nechte si ji aktivovat na pokladně kteréhokoli z obou kin.</span></li>
+      </ul>
+    </div>
+    <div class="voucher-actions">
+      <button class="btn-dark" type="button" data-goto-view="program">Vybrat film a vstupenky</button>
+      <button class="btn-ghost" type="button" data-goto-view="kalendar">Otevřít kalendář</button>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -1258,6 +1335,10 @@
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>
     Soutěže
   </button>
+  <button type="button" data-nav="karticka" data-view="karticka" aria-selected="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v5h-4V3Z"/><path d="M12 8c-2.9 0-5 2.1-5 4.7H5.2A2.2 2.2 0 0 0 3 14.9V16h18v-1.1a2.2 2.2 0 0 0-2.2-2.2H17C17 10.1 14.9 8 12 8Z"/><path d="M4 20.5h16"/></svg>
+    Kartička
+  </button>
   <button type="button" data-nav="vice" data-more aria-selected="false">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
     Více
@@ -1288,6 +1369,10 @@
           <svg class="install-icon-download" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
           <svg class="install-icon-share" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
           <span class="grow"><span data-install-main>Stáhnout do mobilu</span><small data-install-more-sub>Ikona na ploše jako appka · zdarma · návod krok za krokem</small></span>
+        </button>
+        <button class="more-item" type="button" data-goto-view="karticka">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v5h-4V3Z"/><path d="M12 8c-2.9 0-5 2.1-5 4.7H5.2A2.2 2.2 0 0 0 3 14.9V16h18v-1.1a2.2 2.2 0 0 0-2.2-2.2H17C17 10.1 14.9 8 12 8Z"/><path d="M4 20.5h16"/></svg>
+          <span class="grow">Věrnostní kartička<small>Jedna pro obě kina · 9 razítek = vstup zdarma</small></span>
         </button>
         <button class="more-item" type="button" data-goto-view="vouchery">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V8Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>
@@ -2084,7 +2169,7 @@ function openDetail(id){
 /* ================= Navigace ================= */
 function showView(view, navKey, scrollId){
   state.view = view;
-  ["program","kalendar","vlny","vouchery","souteze"].forEach(function(v){
+  ["program","kalendar","vlny","vouchery","souteze","karticka"].forEach(function(v){
     document.getElementById("view-"+v).hidden = v !== view;
   });
   /* Přilepený datový pruh patří jen na obrazovku Program. */
@@ -2642,7 +2727,7 @@ renderCalendar();
 renderVlny();
 renderCompetitions();
 var startView = (location.hash || "").replace("#","");
-if (["kalendar","vlny","vouchery","souteze"].indexOf(startView) !== -1) showView(startView);
+if (["kalendar","vlny","vouchery","souteze","karticka"].indexOf(startView) !== -1) showView(startView);
 </script>
 </body>
 </html>
