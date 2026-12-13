@@ -163,6 +163,13 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
           <button class="btn btn-red" id="btnFindCard">Načíst kartičku</button>
           <button class="btn btn-gold" id="btnScan">📷 Skenovat QR</button>
         </div>
+        <div class="grid2">
+          <div><label for="newCardName">Jméno návštěvníka (nepovinné, pro novou kartičku)</label>
+          <input id="newCardName" type="text" placeholder="Např. Jan Novák" autocomplete="off"></div>
+          <div><label for="newCardEmail">E-mail návštěvníka (nepovinné — pro poslání kódu)</label>
+          <input id="newCardEmail" type="email" placeholder="jan.novak@email.cz" autocomplete="off"></div>
+        </div>
+        <p class="meta">Když vyplníte e-mail, po vytvoření kartičky můžete návštěvníkovi kód kartičky rovnou poslat e-mailem tlačítkem v panelu pod tímto formulářem. Jméno a e-mail se nikam neukládají — slouží jen k odeslání tohoto jednoho e-mailu.</p>
         <div class="btn-row">
           <button class="btn btn-ghost" id="btnNewCard">+ Nová kartička</button>
         </div>
@@ -531,14 +538,87 @@ $("btnFindCard").addEventListener("click", async () => {
     renderCard(card);
   }catch(e){ msg($("appMsg"), "err", esc(e.message)); }
 });
+/* E-mail s kódem nové kartičky pro návštěvníka (mailto + kopírování textu) */
+let pendingCardMail = null;
+function cardEmailContent(name, shortCode, token){
+  const subject = "Vaše věrnostní kartička — Kino Drahomíra & Kino Čas";
+  const body = [
+    `Dobrý den${name ? ", " + name : ""},`,
+    "",
+    `děkujeme za návštěvu! Tady je kód Vaší věrnostní kartičky ${shortCode} pro Kino Drahomíra a Kino Čas.`,
+    "",
+    "Kartička je jedna společná pro obě kina: za každou zakoupenou vstupenku dostanete 1 razítko a po nasbírání 9 razítek máte vstup na projekci zdarma — v obou kinech.",
+    "",
+    "Váš kód kartičky (tajný — nesdílejte ho prosím s nikým jiným):",
+    token,
+    "",
+    "Jak kartičku aktivovat v aplikaci:",
+    "1. Otevřete aplikaci Karlovarská kina.",
+    "2. Klepněte dole na „Kartička“.",
+    "3. Do pole „Propojit kartičku z pokladny“ vložte kód výše a potvrďte propojení.",
+    "4. Hotovo — kartička je aktivní a razítka se Vám po každém přidání na pokladně ukážou živě.",
+    "",
+    "Aplikaci pro iPhone otevřete tady: https://marianstycha.github.io/karlovarska-kina/ (v Safari pak zvolte Sdílet → Přidat na plochu).",
+    "Aplikaci pro Android získáte na pokladnách kin a na webech kinodrahomira.cz a kinocas.eu.",
+    "",
+    "Těšíme se na Vás v kině!",
+    "Kino Drahomíra & Kino Čas"
+  ].join("\n");
+  return {subject, body};
+}
+async function copyTextToClipboard(text){
+  if(navigator.clipboard && window.isSecureContext){
+    await navigator.clipboard.writeText(text); return;
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); } finally{ ta.remove(); }
+}
 $("btnNewCard").addEventListener("click", async () => {
   msg($("appMsg"), "", "");
+  const visitorName = $("newCardName").value.trim();
+  const visitorEmail = $("newCardEmail").value.trim();
+  if(visitorEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(visitorEmail)){
+    msg($("appMsg"), "err", "E-mail návštěvníka nemá správný tvar — zkontrolujte ho prosím, nebo ho nechte prázdný.");
+    return;
+  }
   try{
     const card = await rpc("create_loyalty_card", {p_cinema: cinema, p_is_test: $("newCardTest").checked});
     renderCard(card);
+    pendingCardMail = (visitorEmail && card.secret_token)
+      ? {email: visitorEmail, ...cardEmailContent(visitorName, card.short_code, card.secret_token)} : null;
+    let extra = "";
+    if(pendingCardMail){
+      extra = `<div class="btn-row" style="margin-top:14px">
+        <button class="btn btn-green" id="btnMailCardCode">✉️ Poslat kód e-mailem</button>
+        <button class="btn btn-ghost" id="btnCopyCardMail">Kopírovat celý text e-mailu</button>
+      </div>
+      <div id="cardMailMsg"></div>
+      <p class="meta">Tlačítko „Poslat kód e-mailem" otevře váš e-mailový program s předvyplněnou zprávou pro ${esc(visitorEmail)} — stačí ji odeslat. Nebo si celý text zkopírujte a pošlete z vlastní schránky ručně.</p>`;
+    } else {
+      extra = `<p class="meta" style="margin-top:10px">Nevyplnili jste e-mail návštěvníka, takže kód nejde poslat e-mailem — předejte ho návštěvníkovi jinak (opsat z obrazovky, vytisknout). Zobrazuje se jen teď při vytvoření.</p>`;
+    }
     $("newCardOut").innerHTML = `<div class="msg ok"><strong>Nová kartička ${esc(card.short_code)}</strong> byla vytvořena (vydána v kině ${esc(cinemaName(cinema))}) a platí pro obě kina${card.is_test ? " (testovací)" : ""}.</div>
     <p class="meta">Tajný token kartičky pro spárování s návštěvnickou appkou — zobrazuje se <strong>jen teď při vytvoření</strong>, uložte si ho:</p>
-    <div class="tokenbox">${esc(card.secret_token || "")}</div>`;
+    <div class="tokenbox">${esc(card.secret_token || "")}</div>${extra}`;
+    $("newCardName").value = ""; $("newCardEmail").value = "";
+    if(pendingCardMail){
+      $("btnMailCardCode").addEventListener("click", () => {
+        const m = pendingCardMail; if(!m) return;
+        window.location.href = "mailto:" + encodeURIComponent(m.email)
+          + "?subject=" + encodeURIComponent(m.subject)
+          + "&body=" + encodeURIComponent(m.body);
+        msg($("cardMailMsg"), "ok", "Otevřel se váš e-mailový program s předvyplněnou zprávou — zkontrolujte ji a odešlete.");
+      });
+      $("btnCopyCardMail").addEventListener("click", async () => {
+        const m = pendingCardMail; if(!m) return;
+        try{
+          await copyTextToClipboard("Předmět: " + m.subject + "\n\n" + m.body);
+          msg($("cardMailMsg"), "ok", "Celý text e-mailu (předmět i zpráva s kódem) byl zkopírován do schránky — vložte ho do své e-mailové schránky a pošlete návštěvníkovi.");
+        }catch(e){ msg($("cardMailMsg"), "err", "Kopírování se nepodařilo: " + e.message); }
+      });
+    }
   }catch(e){ msg($("appMsg"), "err", esc(e.message)); }
 });
 
