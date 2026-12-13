@@ -1,0 +1,2648 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#070708" />
+<meta name="description" content="Společný program Kino Čas a Kino Drahomíra v Karlových Varech. Projekce, kulturní akce, kalendář, akce partnera Agentura VLNY, soutěže a voucher Popcorn menu za 100 Kč." />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Kina KV" />
+<link rel="icon" href="assets/icon-512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png" />
+<link rel="manifest" href="assets/manifest.webmanifest" />
+<title>Kino Čas a Kino Drahomíra — program Karlovy Vary</title>
+<script>
+  try {
+    var standalone = window.navigator.standalone === true ||
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    if (standalone) {
+      document.documentElement.classList.add("standalone", "skip-intro");
+    } else if (location.search.indexOf("install=1") !== -1) {
+      document.documentElement.classList.add("qr-install");
+    } else if (window.localStorage.getItem("kina-kv-entered") === "1" ||
+        ["#program","#kalendar","#vlny","#vouchery","#souteze"].indexOf(location.hash) !== -1) {
+      document.documentElement.classList.add("skip-intro");
+    }
+  } catch (e) { /* úložiště není dostupné – úvod se ukáže při každém otevření */ }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070708; --surface:#131318; --surface2:#1b1b22; --surface3:#23232c;
+    --ink:#ffffff; --muted:#a9adb8; --faint:#7c808c;
+    --accent:#e8112d; --accent-bright:#ff2b47; --accent-deep:#b30d24;
+    --gold:#f2b01e; --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+    --radius:20px;
+    --shadow:0 18px 44px rgba(0,0,0,.55);
+    --top-pad:env(safe-area-inset-top, 0px);
+    --bottom-pad:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.5; font-size:16px;
+    padding-bottom:var(--bottom-pad);
+    -webkit-tap-highlight-color:transparent;
+  }
+  html.standalone .btn-install-small,
+  html.standalone footer .btn-install{display:none}
+  body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(232,17,45,.16), transparent 62%),
+      radial-gradient(700px 420px at -10% 30%, rgba(242,176,30,.05), transparent 60%),
+      #070708;}
+  button{font:inherit; cursor:pointer; min-height:44px; color:inherit}
+  a{color:#ff8b9a}
+  :focus-visible{outline:2px solid var(--accent-bright); outline-offset:2px; border-radius:8px}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 16px}
+  @media (min-width:760px){ .wrap{padding:0 24px} }
+  img{max-width:100%}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .display{font-family:"Archivo","Manrope",system-ui,sans-serif}
+
+  /* ---------- App bar: černá, loga na světlé plaketě, výběr kina ---------- */
+  header.appbar{
+    position:sticky; top:0; z-index:40;
+    background:rgba(7,7,8,.92); backdrop-filter:blur(16px) saturate(1.3);
+    border-bottom:1px solid var(--line);
+    padding-top:var(--top-pad);
+  }
+  .appbar-inner{display:flex; align-items:center; gap:16px; padding-top:10px; padding-bottom:10px}
+  .logos-btn{background:#fff; border:0; border-radius:14px; padding:7px 14px;
+    display:flex; align-items:center; gap:12px; flex:none; min-height:48px;
+    box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  .logos-btn img{display:block; width:auto}
+  .logos-btn .logo-d img{height:24px}
+  .logos-btn .logo-c img{height:36px}
+  .logos-btn .logo-divider{width:1px; height:28px; background:#e3e4e8; flex:none}
+  nav.tabs{margin:0 auto}
+  .tabs-inner{display:flex; gap:2px; background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:4px}
+  .tab{border:0; background:transparent; color:var(--muted); font-weight:700; font-size:.97rem;
+    padding:8px 20px; border-radius:999px; min-height:40px}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{background:var(--accent); color:#fff; box-shadow:0 6px 18px rgba(232,17,45,.4)}
+  .btn-install-small{flex:none; margin-left:auto; border:0; color:#fff; font-weight:800;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
+    border-radius:12px; padding:10px 16px; display:inline-flex; gap:8px; align-items:center; min-height:46px;
+    box-shadow:0 8px 22px rgba(232,17,45,.35)}
+  nav.tabs + .btn-install-small{margin-left:0}
+  .cinema-bar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-bottom:12px}
+  .cinema-select{display:flex; gap:2px; background:var(--surface2); border:1px solid var(--line);
+    border-radius:999px; padding:4px; max-width:100%}
+  .cinema-select button{border:0; background:transparent; color:var(--muted); font-weight:800;
+    font-size:.94rem; padding:8px 16px; border-radius:999px; min-height:42px;
+    display:inline-flex; align-items:center; gap:8px; white-space:nowrap}
+  .cinema-select button:hover{color:var(--ink)}
+  .cinema-select button[aria-pressed="true"]{background:#fff; color:#0c0c0f}
+  .cdot{width:8px; height:8px; border-radius:50%; flex:none}
+  .cdot.d{background:var(--accent-bright)} .cdot.c{background:var(--gold)}
+  .cinema-address{color:var(--muted); font-size:.92rem; font-weight:600; display:inline-flex; gap:7px; align-items:center}
+  .cinema-address svg{color:var(--accent-bright); flex:none}
+  @media (max-width:899px){
+    nav.tabs{display:none}
+    .appbar-inner{gap:12px; padding-top:8px; padding-bottom:8px}
+    .logos-btn{padding:6px 11px; gap:9px; border-radius:12px}
+    .logos-btn .logo-d img{height:22px}
+    .logos-btn .logo-c img{height:34px}
+    .logos-btn .logo-divider{height:22px}
+    .btn-install-small{padding:9px 13px; font-size:.92rem}
+    .cinema-bar{gap:8px; padding-bottom:10px}
+    .cinema-select{flex:1}
+    .cinema-select button{flex:1; justify-content:center; padding:8px 8px; font-size:.9rem}
+    .cinema-address{font-size:.86rem}
+  }
+  @media (max-width:390px){
+    .appbar-inner{gap:8px}
+    .logos-btn{padding:6px 9px; gap:7px}
+    .logos-btn .logo-d img{height:19px}
+    .logos-btn .logo-c img{height:30px}
+    .btn-install-small{padding:9px 10px; font-size:.86rem; gap:6px; white-space:nowrap}
+    .cinema-select button{font-size:.84rem; padding:8px 5px}
+  }
+
+  main{padding:0 0 8px}
+  section.view[hidden]{display:none}
+  h2.section-title{font-family:"Archivo","Manrope",sans-serif; font-size:1.7rem; font-weight:800;
+    letter-spacing:-.02em; margin:26px 0 6px}
+  .section-sub{color:var(--muted); margin:0 0 20px; max-width:65ch}
+
+  /* ---------- Pruh s daty ---------- */
+  .date-strip-wrap{position:relative; margin:0 -16px; padding:14px 0 4px}
+  @media (min-width:760px){ .date-strip-wrap{margin:0 -24px} }
+  .date-strip{display:flex; gap:0; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity; padding:0 16px}
+  @media (min-width:760px){ .date-strip{padding:0 24px} }
+  .date-strip::-webkit-scrollbar{display:none}
+  .date-cell{
+    flex:0 0 auto; width:64px; scroll-snap-align:start;
+    background:transparent; border:0; border-right:1px solid var(--line);
+    color:var(--ink); text-align:center; padding:10px 2px 12px; min-height:86px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    font-variant-numeric:tabular-nums; position:relative;
+  }
+  .date-cell:first-child{border-left:1px solid var(--line)}
+  .date-cell .dow{font-size:.78rem; font-weight:800; letter-spacing:.08em; color:var(--muted)}
+  .date-cell .dnum{font-family:"Archivo","Manrope",sans-serif; font-size:1.72rem; font-weight:800; line-height:1.08}
+  .date-cell .mon{font-size:.72rem; font-weight:700; letter-spacing:.1em; color:var(--faint)}
+  .date-cell .has{width:6px; height:6px; border-radius:50%; background:var(--accent-bright); margin-top:4px}
+  .date-cell .has.none{background:transparent}
+  .date-cell .today-tag{position:absolute; top:5px; left:50%; transform:translateX(-50%);
+    font-size:.58rem; font-weight:800; letter-spacing:.1em; color:var(--accent-bright)}
+  .date-cell.today .dnum{color:var(--accent-bright)}
+  .date-cell[aria-pressed="true"] .today-tag{color:#fff}
+  .date-cell[aria-pressed="true"].today .dnum{color:#fff}
+  .date-cell:hover{background:var(--surface2)}
+  .date-cell[aria-pressed="true"]{background:linear-gradient(180deg,var(--accent-bright),var(--accent-deep)); color:#fff}
+  .date-cell[aria-pressed="true"] .dow, .date-cell[aria-pressed="true"] .mon{color:rgba(255,255,255,.85)}
+  .date-cell[aria-pressed="true"] .has{background:#fff}
+  .date-cell.cal-open{width:78px; color:var(--ink)}
+  .date-cell.cal-open svg{margin:2px 0}
+  .date-cell.cal-open .mon{color:var(--muted)}
+
+  /* ---------- Hlavní feed: velké filmové karty ---------- */
+  .feed-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin:20px 0 6px}
+  .feed-head h2{font-family:"Archivo","Manrope",sans-serif; font-size:clamp(1.5rem,4.6vw,2.1rem);
+    font-weight:800; letter-spacing:-.02em; margin:0}
+  .feed-head h2::first-letter{text-transform:uppercase}
+  .feed-head p{color:var(--muted); margin:0; font-weight:600}
+  .verified{display:inline-flex; align-items:center; gap:8px; margin:10px 0 18px;
+    background:var(--surface2); border:1px solid var(--line); color:var(--muted);
+    border-radius:999px; padding:6px 14px; font-size:.83rem; font-weight:600}
+  .programme-refresh{display:inline-flex; align-items:center; gap:8px; margin:10px 0 18px 8px;
+    background:var(--surface2); border:1px solid var(--line-strong); color:#fff;
+    border-radius:999px; padding:7px 14px; font-size:.86rem; font-weight:800; min-height:40px}
+  .programme-refresh:hover{background:var(--surface3)}
+  @media (max-width:560px){ .programme-refresh{margin-left:0} }
+  .verified .dot{width:8px; height:8px; border-radius:50%; background:#2ecc71; flex:none;
+    box-shadow:0 0 10px rgba(46,204,113,.8)}
+  .feed{display:grid; grid-template-columns:1fr; gap:16px}
+  @media (min-width:900px){ .feed{grid-template-columns:1fr 1fr; gap:20px} }
+  .hero-card{
+    position:relative; border-radius:22px; overflow:hidden; background:#17171e;
+    min-height:340px; display:flex; cursor:pointer; isolation:isolate;
+    box-shadow:var(--shadow); border:1px solid var(--line);
+  }
+  @media (max-width:560px){ .hero-card{min-height:308px} }
+  .hero-card .art{position:absolute; inset:0; z-index:-2}
+  .hero-card .art img{width:100%; height:100%; object-fit:cover; object-position:center 18%; display:block;
+    transition:transform .5s ease}
+  @media (hover:hover){ .hero-card:hover .art img{transform:scale(1.04)} }
+  .hero-card .art.typo{
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 14px, transparent 14px 34px),
+      radial-gradient(620px 340px at 80% 0%, rgba(232,17,45,.4), transparent 62%),
+      linear-gradient(150deg,#26262f,#101016 70%);
+    display:flex; align-items:flex-start; padding:64px 22px 0;
+  }
+  .hero-card .art.typo .big{font-family:"Archivo","Manrope",sans-serif; font-weight:800;
+    font-size:clamp(1.7rem,5vw,2.4rem); line-height:1.12; letter-spacing:-.01em;
+    color:rgba(255,255,255,.92); text-transform:uppercase; max-width:14ch}
+  .hero-card::after{content:""; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(180deg, rgba(5,5,8,.42) 0%, transparent 34%, rgba(5,5,8,.55) 58%, rgba(5,5,8,.94) 100%)}
+  .hero-top{position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between;
+    align-items:flex-start; gap:10px; padding:16px}
+  .hero-cinema{display:inline-flex; align-items:center; gap:8px; background:rgba(8,8,11,.72);
+    backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.18); color:#fff;
+    font-weight:800; font-size:.82rem; border-radius:999px; padding:7px 13px}
+  .hero-time{background:rgba(8,8,11,.72); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:5px 12px; text-align:center}
+  .hero-time .t{display:block; font-family:"Archivo","Manrope",sans-serif; font-size:1.3rem;
+    font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums}
+  .hero-time .d{display:block; font-size:.72rem; font-weight:700; color:var(--muted); text-transform:capitalize}
+  .hero-body{margin-top:auto; padding:20px; width:100%}
+  .hero-badges{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px}
+  .hero-badges:empty{display:none}
+  .hero-badges span{background:rgba(255,255,255,.16); backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.14); color:#fff; border-radius:999px;
+    padding:3px 11px; font-size:.8rem; font-weight:700}
+  .hero-badges span.senior{background:rgba(242,176,30,.92); color:#241a00; border-color:transparent}
+  .hero-card h3{font-family:"Archivo","Manrope",sans-serif; font-size:clamp(1.45rem,4.4vw,1.85rem);
+    font-weight:800; line-height:1.14; letter-spacing:-.015em; margin:0 0 6px; text-wrap:balance}
+  .hero-meta{color:#d6d8df; font-weight:600; font-size:.96rem; margin:0 0 12px}
+  .hero-meta-line{color:#fff; font-weight:700; font-size:1rem; margin:0 0 3px}
+  .hero-meta-line:empty{display:none}
+  .hero-ua:empty{display:none}
+  .hero-times{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px}
+  .hero-time-chip{border:1px solid rgba(255,255,255,.38); background:rgba(8,8,11,.55);
+    backdrop-filter:blur(6px); color:#fff; font-family:"Archivo","Manrope",sans-serif;
+    font-weight:800; font-size:1.06rem; border-radius:12px; padding:9px 17px; min-height:46px;
+    font-variant-numeric:tabular-nums}
+  .hero-time-chip:hover{border-color:#fff}
+  .hero-time-chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
+    border-color:transparent; box-shadow:0 8px 20px rgba(232,17,45,.42)}
+  .hero-actions{display:flex; gap:10px; align-items:stretch}
+  .btn-zakoupit{
+    flex:1; display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep)); color:#fff;
+    font-family:"Archivo","Manrope",sans-serif; font-weight:800; letter-spacing:.04em;
+    font-size:.94rem; white-space:nowrap; text-decoration:none; border-radius:16px; padding:16px 12px; min-height:58px;
+    box-shadow:0 12px 30px rgba(232,17,45,.45); text-align:center;
+  }
+  .btn-zakoupit:hover{filter:brightness(1.1)}
+  .btn-zakoupit.none{background:var(--surface3); color:var(--muted); box-shadow:none}
+  .btn-detail{flex:none; display:inline-flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,.13); backdrop-filter:blur(8px); color:#fff; font-weight:800;
+    border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:14px 15px; min-height:58px}
+  .btn-detail:hover{background:rgba(255,255,255,.22)}
+  .ua-flag{display:inline-flex; align-items:center; gap:7px; margin-top:9px; font-weight:700; font-size:.9rem; color:#ffd94d}
+  .ua-flag .ua{width:26px; height:18px; border-radius:4px; overflow:hidden; flex:none;
+    border:1px solid rgba(255,255,255,.35); display:inline-block}
+  .ua-flag .ua i{display:block; height:50%}
+  .ua-flag .ua i:first-child{background:#2b6cb0} .ua-flag .ua i:last-child{background:#f6c90e}
+  .hero-body .ua-flag{margin:0 0 12px}
+
+  /* ---------- Naše vouchery ---------- */
+  .offer{margin-top:30px}
+  .offer-card{
+    position:relative; overflow:hidden; border-radius:24px; border:1px solid rgba(255,255,255,.24);
+    background:
+      radial-gradient(560px 280px at 92% -60px, rgba(255,255,255,.28), transparent 58%),
+      linear-gradient(115deg,#d97706 0%,#e8112d 48%,#be185d 76%,#6d28d9 100%);
+    display:flex; align-items:center; gap:20px; padding:24px 26px; flex-wrap:wrap;
+    box-shadow:0 22px 48px rgba(190,24,93,.32);
+    width:100%; text-align:left; color:#fff;
+  }
+  .offer-card:hover{filter:brightness(1.05)}
+  .offer-icon{flex:none; width:76px; height:76px; border-radius:20px; color:#fff;
+    background:rgba(0,0,0,.2); border:1px solid rgba(255,255,255,.28);
+    display:grid; place-items:center; box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+  .offer-text{flex:1 1 240px}
+  .offer-kicker{font-weight:800; font-size:.86rem; color:#fff7ed; margin-bottom:2px;
+    text-transform:uppercase; letter-spacing:.07em}
+  .offer-title{font-family:"Archivo","Manrope",sans-serif; font-size:1.65rem; font-weight:800;
+    letter-spacing:-.02em; line-height:1.12; margin:0 0 4px}
+  .offer-desc{color:#fff7ed; margin:0; font-weight:700}
+  .offer-action{margin-top:8px; font-weight:800; color:#fff}
+  .offer-price{text-align:right; flex:none; margin-left:auto}
+  .offer-price .num{font-family:"Archivo","Manrope",sans-serif; font-size:3rem; font-weight:800;
+    letter-spacing:-.03em; line-height:1}
+  .offer-price .cur{font-weight:800; color:#fff7ed; margin-left:4px; font-size:1.15rem}
+  @media (max-width:560px){
+    .offer-card{padding:20px; gap:14px}
+    .offer-icon{width:60px; height:60px; border-radius:16px}
+    .offer-price .num{font-size:2.3rem}
+  }
+
+  /* Samostatná obrazovka voucheru – připravená k ukázání na pokladně */
+  .voucher-hero{position:relative; overflow:hidden; border-radius:28px; color:#fff;
+    border:1px solid rgba(255,255,255,.28); box-shadow:0 26px 58px rgba(190,24,93,.34);
+    background:
+      radial-gradient(620px 340px at 92% -80px, rgba(255,255,255,.3), transparent 58%),
+      linear-gradient(135deg,#d97706 0%,#e8112d 48%,#be185d 76%,#6d28d9 100%);
+    padding:30px}
+  .voucher-top{display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap}
+  .voucher-badge{display:inline-flex; background:#fde68a; color:#451a03; border-radius:999px;
+    padding:7px 13px; font-weight:800; font-size:.82rem; letter-spacing:.04em; text-transform:uppercase}
+  .voucher-price-pill{background:rgba(0,0,0,.24); border:1px solid rgba(255,255,255,.32);
+    border-radius:999px; padding:8px 16px; font-family:"Archivo","Manrope",sans-serif;
+    font-size:1.25rem; font-weight:800}
+  .voucher-main{display:flex; align-items:center; gap:28px; margin-top:22px; flex-wrap:wrap}
+  .voucher-art{flex:none; width:150px; height:150px; border-radius:28px; display:grid; place-items:center;
+    background:rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.26)}
+  .voucher-copy{flex:1 1 280px; min-width:min(280px,100%)}
+  .voucher-copy h3{font-family:"Archivo","Manrope",sans-serif; font-size:clamp(2.4rem,8vw,4.4rem);
+    line-height:.98; letter-spacing:-.035em; margin:0 0 12px}
+  .voucher-contents{font-size:clamp(1.35rem,4.5vw,2rem); font-weight:800; color:#fff7ed; margin:0}
+  .voucher-big-price{font-family:"Archivo","Manrope",sans-serif; font-size:clamp(2.6rem,9vw,4.8rem);
+    font-weight:800; letter-spacing:-.04em; line-height:1; margin-top:16px}
+  .voucher-perforation{position:relative; border-top:2px dashed rgba(255,255,255,.72); margin:28px -30px 0}
+  .voucher-perforation::before,.voucher-perforation::after{content:""; position:absolute; top:-13px;
+    width:26px; height:26px; border-radius:50%; background:var(--bg)}
+  .voucher-perforation::before{left:-13px}.voucher-perforation::after{right:-13px}
+  .voucher-bottom{display:flex; align-items:center; justify-content:space-between; gap:20px;
+    flex-wrap:wrap; padding-top:24px}
+  .voucher-logos{background:#fff; border-radius:16px; padding:12px 16px; display:flex;
+    align-items:center; gap:14px; max-width:100%}
+  .voucher-logos img{display:block; width:auto}
+  .voucher-logos .logo-d{height:30px}.voucher-logos .logo-c{height:48px}
+  .voucher-logos .logo-divider{width:1px; height:38px; background:#e3e4e8; flex:none}
+  .voucher-instruction{font-size:1.12rem; font-weight:800; max-width:34ch; margin:0}
+  .voucher-venue{color:#fff7ed; font-weight:700; margin-top:5px}
+  .voucher-how{margin-top:18px; background:var(--surface); border:1px solid var(--line);
+    border-radius:24px; padding:24px}
+  .voucher-how h3{font-family:"Archivo","Manrope",sans-serif; font-size:1.35rem; margin:0 0 14px}
+  .voucher-how ol{margin:0; padding-left:1.35rem; color:#d6d8df; font-weight:600}
+  .voucher-how li+li{margin-top:8px}
+  .voucher-actions{margin-top:18px; display:flex; flex-wrap:wrap; gap:10px}
+  @media (max-width:560px){
+    .voucher-hero{padding:22px}
+    .voucher-art{width:112px; height:112px; border-radius:22px}
+    .voucher-perforation{margin-left:-22px; margin-right:-22px}
+    .voucher-logos .logo-d{height:24px}.voucher-logos .logo-c{height:40px}
+  }
+
+  /* Kulturní akce na domovské stránce */
+  .culture-grid{display:grid; grid-template-columns:1fr; gap:12px}
+  @media (min-width:820px){ .culture-grid{grid-template-columns:1fr 1fr} }
+  .culture-date{color:#ff8b9a; font-weight:800; margin:0 0 8px; text-transform:capitalize}
+  .culture-all{margin-top:18px; width:100%}
+  #program-title{scroll-margin-top:262px}
+  .culture-badge{background:rgba(124,58,237,.2) !important; color:#c4b5fd !important; font-weight:800}
+
+  /* ---------- Partner: Agentura VLNY ---------- */
+  .vlny-hero{position:relative; overflow:hidden; border-radius:26px; padding:30px;
+    border:1px solid rgba(56,189,248,.35); color:#fff;
+    background:
+      radial-gradient(620px 320px at 92% -90px, rgba(56,189,248,.42), transparent 62%),
+      radial-gradient(520px 300px at -10% 115%, rgba(124,58,237,.38), transparent 62%),
+      linear-gradient(135deg,#082f3f 0%,#0b1e3a 52%,#1d1140 100%);
+    box-shadow:0 24px 54px rgba(2,32,54,.55)}
+  .vlny-hero .waves{position:absolute; left:0; right:0; bottom:-8px; width:100%; height:86px;
+    opacity:.5; pointer-events:none}
+  .vlny-hero-inner{position:relative; z-index:1}
+  .vlny-kicker{display:inline-flex; align-items:center; gap:8px; background:rgba(56,189,248,.16);
+    border:1px solid rgba(125,211,252,.45); color:#bae6fd; border-radius:999px;
+    padding:6px 14px; font-weight:800; font-size:.84rem; letter-spacing:.04em; text-transform:uppercase}
+  .vlny-hero-head{display:flex; align-items:center; gap:16px; margin-bottom:12px}
+  .vlny-logo-tile{width:60px; height:60px; border-radius:15px; display:block; flex:none;
+    border:1px solid rgba(186,230,253,.4); box-shadow:0 10px 24px rgba(2,32,54,.45)}
+  .vlny-hero-head-text h2,.vlny-hero-head-text h3{margin:10px 0 0}
+  @media (max-width:480px){ .vlny-logo-tile{width:52px; height:52px; border-radius:13px} }
+  .vlny-hero h2,.vlny-hero h3{font-family:"Archivo","Manrope",sans-serif; font-weight:800;
+    letter-spacing:-.02em; line-height:1.08; margin:16px 0 8px}
+  .vlny-hero h2{font-size:clamp(2rem,6vw,3.1rem)}
+  .vlny-hero h3{font-size:clamp(1.65rem,5vw,2.3rem)}
+  .vlny-hero p{color:#dbeafe; margin:0; max-width:62ch; font-weight:600}
+  .vlny-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+  .btn-vlny{display:inline-flex; align-items:center; justify-content:center; gap:9px; border:0;
+    background:linear-gradient(135deg,#0ea5e9,#2563eb 58%,#7c3aed); color:#fff; font-weight:800;
+    border-radius:15px; padding:15px 24px; min-height:56px; text-decoration:none;
+    box-shadow:0 14px 32px rgba(14,165,233,.4)}
+  .btn-vlny:hover{filter:brightness(1.12)}
+  .btn-vlny-ghost{display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    border:1px solid rgba(186,230,253,.45); background:rgba(255,255,255,.08); color:#fff;
+    font-weight:800; border-radius:15px; padding:14px 22px; min-height:56px; text-decoration:none}
+  .btn-vlny-ghost:hover{background:rgba(255,255,255,.16)}
+  .vlny-home-list{display:grid; grid-template-columns:1fr; gap:12px; margin-top:16px}
+  @media (min-width:820px){ .vlny-home-list{grid-template-columns:1fr 1fr} }
+  .vlny-grid{display:grid; grid-template-columns:1fr; gap:18px; margin-top:8px}
+  @media (min-width:820px){ .vlny-grid{grid-template-columns:1fr 1fr} }
+  .vlny-card{background:var(--surface); border:1px solid rgba(56,189,248,.22); border-radius:22px;
+    overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow)}
+  .vlny-card .vlny-art{position:relative; aspect-ratio:16/8.2; background:#0b1e3a; overflow:hidden; flex:none}
+  .vlny-card .vlny-art img{width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block}
+  .vlny-card .vlny-art::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(4,12,24,.18), transparent 42%, rgba(4,12,24,.72) 100%)}
+  .vlny-badge{position:absolute; z-index:2; top:13px; left:13px; display:inline-flex; align-items:center; gap:7px;
+    background:rgba(3,20,36,.78); backdrop-filter:blur(8px); border:1px solid rgba(125,211,252,.55);
+    color:#bae6fd; font-weight:800; font-size:.78rem; letter-spacing:.03em; border-radius:999px; padding:6px 12px}
+  .vlny-date-pill{position:absolute; z-index:2; left:13px; bottom:13px; max-width:calc(100% - 26px);
+    background:linear-gradient(135deg,#0ea5e9,#2563eb); color:#fff; font-weight:800;
+    border-radius:12px; padding:8px 13px; font-variant-numeric:tabular-nums; line-height:1.3;
+    box-shadow:0 10px 24px rgba(14,165,233,.45)}
+  .vlny-body{padding:19px 20px 20px; display:flex; flex-direction:column; flex:1}
+  .vlny-body h3{font-family:"Archivo","Manrope",sans-serif; font-size:1.22rem; font-weight:800;
+    line-height:1.25; letter-spacing:-.01em; margin:0 0 10px}
+  .vlny-venue{display:flex; align-items:flex-start; gap:8px; color:#d6d8df; font-weight:700; margin:0}
+  .vlny-venue svg{color:#38bdf8; flex:none; margin-top:2px}
+  .vlny-where{display:inline-flex; align-self:flex-start; margin-top:12px; border-radius:999px;
+    padding:4px 12px; font-size:.82rem; font-weight:800}
+  .vlny-where.cinema{background:rgba(232,17,45,.16); color:#ff8b9a; border:1px solid rgba(255,43,71,.35)}
+  .vlny-where.external{background:rgba(56,189,248,.13); color:#7dd3fc; border:1px solid rgba(56,189,248,.35)}
+  .vlny-ticket{margin-top:auto; padding-top:18px}
+  .vlny-ticket a{display:flex; align-items:center; justify-content:center; gap:9px; text-align:center;
+    background:linear-gradient(135deg,#0ea5e9,#2563eb 58%,#7c3aed); color:#fff; font-weight:800;
+    text-decoration:none; border-radius:15px; padding:15px 16px; min-height:56px;
+    box-shadow:0 12px 28px rgba(14,165,233,.34)}
+  .vlny-ticket a:hover{filter:brightness(1.12)}
+  .vlny-ticket a.vlny-info{background:rgba(56,189,248,.1); border:1px solid rgba(125,211,252,.5);
+    color:#bae6fd; box-shadow:none}
+  .vlny-ticket a.vlny-info:hover{background:rgba(56,189,248,.2); filter:none}
+  .vlny-note{color:var(--muted); font-weight:600; margin:18px 0 0}
+  .vlny-note a{color:#7dd3fc; font-weight:800}
+  .chip.vlny-chip{color:#7dd3fc; font-weight:800}
+  .chip.vlny-chip:hover{color:#bae6fd}
+  @media (max-width:560px){
+    .vlny-hero{padding:24px 20px}
+    .vlny-actions .btn-vlny,.vlny-actions .btn-vlny-ghost{flex:1 1 100%}
+  }
+
+  /* ---------- Sekce na domovské stránce ---------- */
+  .home-sec{margin:40px 0 0}
+  .home-sec-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:18px}
+  .home-sec-head h2{font-family:"Archivo","Manrope",sans-serif; font-size:1.6rem; font-weight:800;
+    letter-spacing:-.02em; margin:0}
+  .home-sec-head p{color:var(--muted); margin:0}
+
+  /* Naše topky – plakátová mřížka */
+  .topky-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(178px,1fr)); gap:26px 18px}
+  @media (max-width:640px){ .topky-grid{grid-template-columns:1fr 1fr; gap:24px 14px} }
+  .mini-card{position:relative; display:flex; flex-direction:column}
+  .mini-main{display:block; width:100%; background:none; border:0; padding:0;
+    text-align:left; color:var(--ink); position:relative}
+  .mini-main .poster{position:relative; width:100%; aspect-ratio:2/3; border-radius:18px; overflow:hidden;
+    background:#1c1c24; display:block; box-shadow:0 16px 36px rgba(0,0,0,.55);
+    border:1px solid var(--line); transition:transform .25s ease}
+  @media (hover:hover){ .mini-main:hover .poster{transform:translateY(-4px)} }
+  .mini-main .poster img{width:100%; height:100%; object-fit:cover; object-position:center top; display:block}
+  .mini-main .poster::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 46%, rgba(5,5,8,.92) 100%)}
+  .mini-main .poster.typo{display:flex; flex-direction:column; justify-content:flex-end; padding:14px; color:#fff;
+    background:radial-gradient(320px 200px at 85% 0%, rgba(232,17,45,.45), transparent 62%),linear-gradient(155deg,#26262f,#101016)}
+  .poster.typo .pt{font-family:"Archivo","Manrope",sans-serif; font-weight:800; font-size:1.05rem; line-height:1.2}
+  .poster.typo .pk{font-size:.66rem; color:var(--muted); font-weight:700; margin-bottom:6px;
+    text-transform:uppercase; letter-spacing:.06em}
+  .mini-overlay{position:absolute; left:0; right:0; bottom:0; z-index:2; padding:14px}
+  .mini-overlay h3{font-family:"Archivo","Manrope",sans-serif; font-size:1.04rem; font-weight:800;
+    line-height:1.22; margin:0}
+  .top-badge{position:absolute; top:10px; left:10px; z-index:3;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep)); color:#fff;
+    font-weight:800; font-size:.72rem; letter-spacing:.05em; text-transform:uppercase;
+    border-radius:999px; padding:5px 11px; box-shadow:0 8px 20px rgba(232,17,45,.5)}
+  .mini-next{font-size:.92rem; color:var(--muted); margin:12px 0 0; font-weight:600}
+  .mini-next strong{color:var(--ink); font-weight:800; font-variant-numeric:tabular-nums; font-size:1.02rem}
+  .dabing-badge{display:inline-block; background:var(--surface2); border:1px solid var(--line);
+    color:#cfd2da; font-weight:600; font-size:.78rem; border-radius:999px; padding:3px 10px; margin-top:8px}
+  .mini-ticket{display:flex; align-items:center; justify-content:center; margin-top:12px;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep)); color:#fff;
+    font-weight:800; font-size:.94rem; border-radius:14px; padding:13px 15px;
+    text-decoration:none; min-height:50px; box-shadow:0 10px 24px rgba(232,17,45,.35)}
+  .mini-ticket:hover{filter:brightness(1.1)}
+  .ticket-none{background:var(--surface3) !important; color:var(--muted) !important; box-shadow:none !important}
+
+  /* Bio senior / Děti v kině */
+  .cat-grid{display:grid; grid-template-columns:1fr; gap:18px}
+  @media (min-width:900px){ .cat-grid{grid-template-columns:1fr 1fr; align-items:start} }
+  .cat-panel{background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:24px}
+  .cat-panel.senior{background:radial-gradient(480px 240px at 90% -60px, rgba(242,176,30,.18), transparent 62%),var(--surface)}
+  .cat-panel.kids{background:radial-gradient(480px 240px at 90% -60px, rgba(232,17,45,.16), transparent 62%),var(--surface)}
+  .cat-panel h2{font-family:"Archivo","Manrope",sans-serif; font-size:1.5rem; font-weight:800;
+    letter-spacing:-.02em; margin:0 0 4px}
+  .cat-panel .cat-sub{color:var(--muted); margin:0 0 18px}
+  .cat-panel .cards{grid-template-columns:1fr}
+  .cat-panel.senior .screening h3{font-size:1.3rem}
+  .cat-panel.senior .time-row .t{font-size:1.7rem}
+  .cat-panel.senior .meta span{font-size:.95rem; padding:5px 12px}
+  .kids-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px 14px; align-items:start}
+  .senior-badge{background:rgba(242,176,30,.16) !important; color:#ffc94d !important; font-weight:800}
+  .cat-btn{margin-top:20px; border:1px solid var(--line-strong); background:var(--surface2); color:#fff;
+    font-weight:800; border-radius:14px; padding:13px 20px; min-height:52px; width:100%}
+  .cat-btn:hover{background:var(--surface3)}
+
+  /* ---------- Filtry / hledání ---------- */
+  .controls{display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:20px 0 26px}
+  .chips{display:flex; gap:2px; flex-wrap:wrap; background:var(--surface2); border:1px solid var(--line);
+    border-radius:999px; padding:4px; max-width:100%}
+  .chip{border:0; background:transparent; border-radius:999px; padding:8px 16px; min-height:42px;
+    font-weight:700; color:var(--muted); display:inline-flex; align-items:center; gap:8px; font-size:.95rem}
+  .chip:hover{color:var(--ink)}
+  .chip[aria-pressed="true"]{background:#fff; color:#0c0c0f}
+  .search{width:100%; max-width:520px; position:relative}
+  .search input{width:100%; min-height:52px; border:1px solid var(--line); border-radius:14px;
+    padding:12px 16px 12px 46px; font:inherit; font-size:16px; background:var(--surface); color:var(--ink)}
+  .search input::placeholder{color:var(--faint)}
+  .search svg{position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--muted)}
+  @media (max-width:640px){ .chips{border-radius:22px} .chip{padding:8px 13px} }
+
+  /* ---------- Kompaktní karty (celý program, kalendář, senior) ---------- */
+  .day-group{margin-bottom:34px; scroll-margin-top:262px}
+  .day-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 14px}
+  .day-head .dow{font-family:"Archivo","Manrope",sans-serif; font-size:1.28rem; font-weight:800;
+    letter-spacing:-.01em; text-transform:capitalize}
+  .day-head .dnum{color:var(--muted); font-weight:600}
+  .badge-today{background:var(--accent); color:#fff; font-weight:800; font-size:.8rem;
+    border-radius:999px; padding:3px 11px}
+  .badge-tomorrow{background:var(--surface3); color:#d6d8df; font-weight:700; font-size:.8rem;
+    border-radius:999px; padding:3px 11px}
+  .cards{display:grid; grid-template-columns:1fr; gap:12px}
+  @media (min-width:820px){ .cards{grid-template-columns:1fr 1fr} }
+  .screening{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    display:flex; gap:16px; padding:14px; text-align:left; width:100%;
+    align-items:stretch; color:var(--ink); position:relative; cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .screening:hover{border-color:var(--line-strong); background:var(--surface2)}
+  .screening .poster{flex:none; width:86px; aspect-ratio:2/3; border-radius:12px; overflow:hidden;
+    background:#1c1c24; position:relative; display:block}
+  .screening .poster img{width:100%; height:100%; object-fit:cover; object-position:center top; display:block}
+  .screening .poster.wide{aspect-ratio:16/10; align-self:center}
+  .screening .poster.wide img{object-position:center}
+  .screening .poster.typo{display:flex; flex-direction:column; justify-content:flex-end; padding:10px; color:#fff;
+    background:radial-gradient(200px 140px at 85% 0%, rgba(232,17,45,.45), transparent 62%),linear-gradient(155deg,#26262f,#101016)}
+  .screening .poster.typo .pt{font-size:.84rem}
+  .screening .body{flex:1; min-width:0; display:flex; flex-direction:column}
+  .time-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:5px}
+  .time-row .t{font-family:"Archivo","Manrope",sans-serif; font-size:1.34rem; font-weight:800;
+    letter-spacing:-.01em; line-height:1; font-variant-numeric:tabular-nums}
+  .cinema-tag{display:inline-block; font-size:.76rem; font-weight:800; border-radius:999px; padding:3px 10px}
+  .cinema-tag.d{background:rgba(232,17,45,.16); color:#ff8b9a}
+  .cinema-tag.c{background:rgba(242,176,30,.15); color:#ffc94d}
+  .screening h3{margin:0 0 8px; font-size:1.09rem; font-weight:700; line-height:1.3}
+  .meta{display:flex; flex-wrap:wrap; gap:6px}
+  .meta span{background:var(--surface2); border:1px solid var(--line); color:#c9ccd4;
+    border-radius:999px; padding:3px 10px; font-size:.82rem; font-weight:600}
+  .screening.special{border-color:rgba(255,217,77,.45)}
+  .ticket-btn{
+    margin-top:auto; align-self:flex-start; color:#fff; font-weight:800;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
+    border-radius:999px; padding:10px 18px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px; min-height:44px;
+    box-shadow:0 8px 20px rgba(232,17,45,.32);
+  }
+  .ticket-btn:hover{filter:brightness(1.1)}
+  .meta + .ticket-btn, .ua-flag + .ticket-btn{margin-top:14px}
+  @media (max-width:520px){
+    .screening{padding:12px; gap:13px}
+    .screening .poster{width:70px; border-radius:10px}
+    .screening h3{font-size:1.03rem}
+  }
+  .empty{background:var(--surface); border:1px dashed var(--line-strong); border-radius:var(--radius);
+    padding:36px 24px; text-align:center; color:var(--muted)}
+  .empty strong{color:var(--ink); font-size:1.15rem; display:block; margin-bottom:6px}
+  .empty .btn-zakoupit{margin-top:18px; flex:none; padding:14px 26px}
+
+  /* ---------- Kalendář ---------- */
+  .cal-layout{display:grid; grid-template-columns:1fr; gap:26px}
+  @media (min-width:900px){ .cal-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:start} }
+  .cal-card{background:var(--surface); border:1px solid var(--line); border-radius:24px;
+    box-shadow:var(--shadow); padding:22px}
+  .cal-head{display:flex; align-items:center; gap:10px; margin-bottom:16px}
+  .cal-head h3{flex:1; text-align:center; margin:0; font-family:"Archivo","Manrope",sans-serif;
+    font-size:1.32rem; font-weight:800; letter-spacing:-.01em; text-transform:capitalize}
+  .cal-nav{width:46px; height:46px; border-radius:50%; border:1px solid var(--line);
+    background:var(--surface2); font-size:1.3rem; font-weight:700; display:grid; place-items:center;
+    padding:0; color:var(--ink)}
+  .cal-nav:hover{background:var(--surface3)}
+  .btn-today{border:0; background:#fff; color:#0c0c0f; font-weight:800; border-radius:999px; padding:10px 18px}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
+  .cal-dow{text-align:center; font-weight:800; color:var(--faint); font-size:.8rem; padding:6px 0;
+    text-transform:uppercase; letter-spacing:.06em}
+  .cal-day{border:0; background:transparent; border-radius:14px; min-height:64px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    padding:6px 2px; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums}
+  .cal-day:hover{background:var(--surface2)}
+  .cal-day.other{opacity:.3}
+  .cal-day.is-today{box-shadow:inset 0 0 0 1.5px var(--accent-bright)}
+  .cal-day.selected{background:linear-gradient(180deg,var(--accent-bright),var(--accent-deep)); color:#fff;
+    box-shadow:0 10px 24px rgba(232,17,45,.4)}
+  .cal-day .num{font-family:"Archivo","Manrope",sans-serif; font-size:1.08rem; font-weight:700; line-height:1}
+  .cal-day .dots{display:flex; gap:4px; align-items:center; min-height:10px}
+  .cal-day .dots i{width:7px; height:7px; border-radius:50%; display:block}
+  .cal-day .dots i.d{background:var(--accent-bright)} .cal-day .dots i.c{background:var(--gold)}
+  .cal-day.selected .dots i.d{background:#fff}
+  .cal-day .count{font-size:.72rem; font-weight:700; color:var(--muted)}
+  .cal-day.selected .count{color:rgba(255,255,255,.85)}
+  .cal-legend{display:flex; flex-wrap:wrap; gap:16px; margin-top:16px; padding-top:16px;
+    border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; font-weight:600}
+  .cal-legend span{display:inline-flex; align-items:center; gap:7px}
+  .cal-legend i{width:9px; height:9px; border-radius:50%; display:block}
+  .agenda-head{font-family:"Archivo","Manrope",sans-serif; font-size:1.36rem; font-weight:800;
+    letter-spacing:-.01em; margin:2px 0 4px}
+  .agenda-head::first-letter{text-transform:uppercase}
+  .agenda-sub{color:var(--muted); margin:0 0 16px; font-weight:600}
+  .agenda .cards{grid-template-columns:1fr}
+
+  /* ---------- Soutěže ---------- */
+  .comp-hero{position:relative; overflow:hidden; border-radius:24px; padding:44px 28px; text-align:center;
+    border:1px solid var(--line);
+    background:radial-gradient(640px 300px at 50% -80px, rgba(232,17,45,.4), transparent 64%),
+      linear-gradient(160deg,#1d1d26,#0d0d12)}
+  .comp-hero .trophy{color:var(--gold); margin-bottom:12px}
+  .comp-hero h3{font-family:"Archivo","Manrope",sans-serif; font-size:clamp(1.5rem,4vw,2rem);
+    font-weight:800; letter-spacing:-.02em; margin:0 0 10px}
+  .comp-hero p{color:#c9ccd4; max-width:52ch; margin:0 auto 24px}
+  .comp-hero .btn-light{display:inline-flex; align-items:center; gap:8px; color:#fff; font-weight:800;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
+    border:0; border-radius:14px; padding:14px 26px; text-decoration:none; min-height:52px;
+    box-shadow:0 12px 28px rgba(232,17,45,.4)}
+  .comp-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:24px; margin-bottom:14px}
+  .comp-card h3{margin:0 0 6px; font-family:"Archivo","Manrope",sans-serif; font-size:1.34rem; font-weight:800}
+  .comp-prize{font-weight:800; color:#ff8b9a}
+
+  /* ---------- Kina / patička ---------- */
+  .cinemas{display:grid; grid-template-columns:1fr; gap:14px; margin:44px 0 8px}
+  @media (min-width:760px){ .cinemas{grid-template-columns:1fr 1fr} }
+  .cinema-card{background:var(--surface); border:1px solid var(--line); border-radius:24px;
+    box-shadow:var(--shadow); padding:26px}
+  .cinema-card .logo-plate{display:inline-flex; background:#fff; border-radius:14px;
+    padding:12px 16px; margin-bottom:18px}
+  .cinema-card h3{margin:0 0 4px; font-family:"Archivo","Manrope",sans-serif; font-size:1.32rem; font-weight:800}
+  .cinema-card p{margin:0 0 18px; color:var(--muted); font-weight:600}
+  .cinema-actions{display:flex; flex-wrap:wrap; gap:10px}
+  .cinema-contact{display:grid; gap:8px; margin:0 0 18px; font-weight:700}
+  .cinema-contact a{color:#fff; text-decoration:none; display:inline-flex; align-items:center; gap:9px; min-height:32px}
+  .cinema-contact a:hover{text-decoration:underline}
+  .cinema-contact svg{color:var(--accent-bright); flex:none}
+  .social-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+  .social-link{display:inline-flex; align-items:center; gap:9px; min-height:48px; padding:10px 15px;
+    border-radius:14px; background:var(--surface2); border:1px solid var(--line-strong);
+    color:#fff; font-weight:800; text-decoration:none}
+  .social-link:hover{background:var(--surface3)}
+  .social-link svg{flex:none}
+  .more-social{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+  .more-social .social-link{justify-content:center}
+  @media (max-width:420px){ .more-social{grid-template-columns:1fr} }
+  .btn-dark{color:#fff; font-weight:800; border-radius:14px; padding:12px 20px;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px; min-height:52px; border:0;
+    box-shadow:0 10px 24px rgba(232,17,45,.32)}
+  .btn-dark:hover{filter:brightness(1.1)}
+  .btn-ghost{border:1px solid var(--line-strong); color:var(--ink); font-weight:700; border-radius:14px;
+    padding:11px 20px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    min-height:52px; background:var(--surface2)}
+  .btn-ghost:hover{background:var(--surface3)}
+  footer{margin-top:52px; background:#0b0b0f; border-top:1px solid var(--line);
+    color:var(--muted); padding:34px 0 42px}
+  @media (max-width:899px){ footer{padding-bottom:calc(108px + var(--bottom-pad))} }
+  footer .foot-grid{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between}
+  footer a{color:#fff; font-weight:700}
+  footer p{margin:4px 0; max-width:62ch}
+  .btn-install{display:inline-flex; align-items:center; gap:10px; border:0; border-radius:14px;
+    color:#fff; font-weight:800; font-size:1rem; padding:14px 24px; min-height:54px;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
+    box-shadow:0 12px 28px rgba(232,17,45,.38)}
+  .btn-install:hover{filter:brightness(1.1)}
+
+  /* ---------- Spodní navigace ---------- */
+  nav.bottomnav{
+    display:none; position:fixed; left:0; right:0; bottom:0; z-index:40;
+    background:rgba(5,5,7,.96); backdrop-filter:blur(16px);
+    border-top:1px solid var(--line);
+    padding:6px 8px calc(6px + var(--bottom-pad));
+  }
+  @media (max-width:899px){
+    nav.bottomnav{display:grid; grid-template-columns:repeat(6,1fr); gap:1px}
+    body{padding-bottom:calc(80px + var(--bottom-pad))}
+  }
+  .bottomnav button{
+    background:transparent; border:0; color:#9a9ea9; font-weight:600; font-size:.7rem;
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:7px 1px; border-radius:12px; min-height:56px; white-space:nowrap;
+  }
+  .bottomnav button[aria-selected="true"]{color:var(--accent-bright); font-weight:800}
+  .bottomnav .vlny-nav-logo{width:28px; height:28px; border-radius:8px; display:block;
+    box-shadow:0 4px 10px rgba(0,0,0,.4)}
+  .vlny-nav-label{line-height:1.2; text-align:center}
+  .vlny-nav-sub{display:block}
+  @media (min-width:640px){
+    .vlny-nav-sub{display:inline}
+    .vlny-nav-sub::before{content:" – "}
+  }
+  .more-item .vlny-more-logo{width:34px; height:34px; border-radius:9px; display:block; flex:none}
+
+  /* ---------- Modály ---------- */
+  .modal{position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.72);
+    backdrop-filter:blur(6px);
+    display:flex; align-items:flex-end; justify-content:center;
+    padding:calc(14px + var(--top-pad)) 14px calc(14px + var(--bottom-pad)); overflow-y:auto}
+  .modal[hidden]{display:none}
+  @media (min-width:640px){ .modal{align-items:center} }
+  .modal-card{position:relative; background:#14141b; border:1px solid var(--line-strong);
+    border-radius:24px; width:100%; max-width:560px;
+    box-shadow:0 30px 80px rgba(0,0,0,.7); animation:modal-in .24s ease both; margin:auto 0; color:var(--ink)}
+  @keyframes modal-in{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
+  .dialog-body{padding:28px}
+  .dialog-close{position:absolute; top:14px; right:14px; width:44px; height:44px; border-radius:50%;
+    border:1px solid var(--line); background:rgba(20,20,27,.85); font-size:1rem; font-weight:700;
+    display:grid; place-items:center; padding:0; color:var(--ink); z-index:3}
+  .dialog-close:hover{background:var(--surface3)}
+  .detail-hero{position:relative; height:230px; border-radius:24px 24px 0 0; overflow:hidden; background:#1c1c24}
+  .detail-hero img{width:100%; height:100%; object-fit:cover; object-position:center 16%; display:block}
+  .detail-hero.typo{display:flex; align-items:flex-start; padding:26px;
+    background:radial-gradient(480px 240px at 85% 0%, rgba(232,17,45,.45), transparent 62%),linear-gradient(155deg,#26262f,#101016)}
+  .detail-hero.typo .big{font-family:"Archivo","Manrope",sans-serif; font-weight:800; font-size:1.8rem;
+    line-height:1.15; text-transform:uppercase; max-width:15ch}
+  .detail-hero::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(5,5,8,.25), transparent 40%, rgba(20,20,27,.96) 100%)}
+  .detail-hero .hero-cinema{position:absolute; left:20px; bottom:16px; z-index:2}
+  .detail-time{font-family:"Archivo","Manrope",sans-serif; font-size:2.5rem; font-weight:800;
+    letter-spacing:-.02em; line-height:1; font-variant-numeric:tabular-nums}
+  .detail-title{font-family:"Archivo","Manrope",sans-serif; font-size:1.55rem; font-weight:800;
+    letter-spacing:-.01em; line-height:1.22; margin:8px 0 0}
+  .detail-rows{margin:20px 0; display:grid; gap:12px}
+  .detail-rows div{display:flex; gap:10px; align-items:flex-start; font-weight:600; color:#e6e7ec}
+  .detail-rows svg{flex:none; margin-top:2px; color:var(--accent-bright)}
+  .detail-offer{border:1px solid rgba(255,255,255,.18); border-radius:16px; padding:16px 18px; margin:18px 0;
+    display:flex; gap:16px; align-items:center; width:100%; text-align:left; color:#fff;
+    background:linear-gradient(115deg,rgba(217,119,6,.9),rgba(232,17,45,.9) 55%,rgba(109,40,217,.9))}
+  .detail-offer:hover{filter:brightness(1.06)}
+  .detail-offer .price{font-family:"Archivo","Manrope",sans-serif; font-size:1.7rem; font-weight:800;
+    color:#fff; white-space:nowrap}
+  .detail-offer strong{display:block}
+  .detail-offer span{color:#cfd2da}
+  .detail-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .detail-actions .btn-dark{flex:1; justify-content:center; font-size:.98rem; white-space:nowrap; padding:15px 14px}
+  .detail-next{margin-top:24px}
+  .detail-next h4{margin:0 0 10px; font-size:.95rem; font-weight:800}
+  .next-chips{display:flex; flex-wrap:wrap; gap:8px}
+  .next-chip{border:1px solid var(--line-strong); background:var(--surface2); color:var(--ink);
+    border-radius:999px; padding:8px 15px; font-weight:600; min-height:44px; font-variant-numeric:tabular-nums}
+  .next-chip:hover{background:var(--surface3)}
+  .next-chip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:800}
+  .install-card{max-width:640px}
+  .install-card [hidden]{display:none !important}
+  .install-hero{display:flex; gap:16px; align-items:center; margin:0 44px 6px 0}
+  .install-hero img{width:72px; height:72px; border-radius:18px; flex:none; background:#fff;
+    box-shadow:0 12px 28px rgba(0,0,0,.5)}
+  .install-hero h3{margin:0}
+  .install-status{border-radius:16px; padding:16px 18px; margin:18px 0 4px; font-weight:700;
+    background:rgba(242,176,30,.14); border:1px solid rgba(242,176,30,.45); color:#ffe1a1}
+  .install-status.success{background:rgba(46,204,113,.14); border-color:rgba(46,204,113,.5); color:#b9f4d2}
+  .install-status strong{color:#fff; display:block; font-size:1.08rem; margin-bottom:2px}
+  .btn-native-install{width:100%; border:0; border-radius:16px; color:#fff; margin-top:18px;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
+    font-family:"Archivo","Manrope",sans-serif; font-weight:800; font-size:1.16rem;
+    padding:19px 22px; min-height:66px; display:flex; align-items:center; justify-content:center; gap:11px;
+    box-shadow:0 16px 38px rgba(232,17,45,.48)}
+  .btn-native-install:hover{filter:brightness(1.1)}
+  .install-steps{display:grid; gap:12px; margin:20px 0 6px}
+  .install-step{border:1px solid var(--line); border-radius:20px; padding:20px; background:var(--surface2)}
+  .install-step h4{margin:0 0 16px; font-size:1.18rem; font-weight:800;
+    font-family:"Archivo","Manrope",sans-serif}
+  .big-steps{list-style:none; margin:0; padding:0; display:grid; gap:14px; counter-reset:step}
+  .big-steps li{display:flex; gap:14px; align-items:flex-start}
+  .step-num{flex:none; width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep)); color:#fff;
+    font-family:"Archivo","Manrope",sans-serif; font-weight:800; font-size:1.15rem;
+    box-shadow:0 8px 20px rgba(232,17,45,.4)}
+  .step-text{flex:1; padding-top:5px; font-size:1.05rem; line-height:1.45; color:#e6e7ec}
+  .step-text strong{color:#fff}
+  .step-text small{display:block; color:var(--muted); font-weight:600; margin-top:2px}
+  .step-icon{flex:none; width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
+    background:var(--surface3); border:1px solid var(--line-strong); color:#fff;
+    font-size:1.5rem; font-weight:800; line-height:1}
+  .install-other{margin-top:12px; border:1px solid var(--line); border-radius:20px; background:var(--surface2)}
+  .install-other summary{cursor:pointer; font-weight:800; padding:17px 20px; min-height:56px;
+    display:flex; align-items:center}
+  .install-other .install-step{border:0; background:transparent; padding-top:2px}
+  .copy-box{margin-top:18px; border:1px solid var(--line-strong); border-radius:20px;
+    padding:18px; background:#101017}
+  .copy-box h4{margin:0 0 6px; font-size:1.05rem; font-weight:800}
+  .copy-box p{margin:0 0 14px; color:var(--muted); font-weight:600}
+  .copy-row{display:flex; gap:10px}
+  .copy-row input{flex:1; min-width:0; min-height:56px; border-radius:14px; border:1px solid var(--line);
+    background:var(--surface2); color:#d6d8df; padding:12px 14px; font:inherit; font-size:16px}
+  .btn-copy{flex:none; border:0; border-radius:14px; color:#fff; font-weight:800; padding:13px 20px;
+    min-height:56px; background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
+    display:inline-flex; align-items:center; gap:8px; box-shadow:0 10px 24px rgba(232,17,45,.38)}
+  .btn-copy:hover{filter:brightness(1.1)}
+  .copy-status{min-height:1.5em; margin:10px 0 0 !important; color:#7ee2a8 !important; font-weight:800}
+  .install-done{margin-top:18px; border-radius:16px; padding:16px 18px; font-weight:700;
+    background:rgba(46,204,113,.12); border:1px solid rgba(46,204,113,.4); color:#d9f7e5}
+  .install-done strong{color:#fff}
+  @media (max-width:560px){
+    .dialog-body{padding:22px 18px}
+    .install-hero img{width:60px; height:60px; border-radius:15px}
+    .copy-row{flex-direction:column}
+    .btn-copy{justify-content:center; width:100%}
+    .step-icon{width:42px; height:42px}
+  }
+  .dialog-body h3.dialog-title{font-family:"Archivo","Manrope",sans-serif; font-size:1.5rem;
+    font-weight:800; letter-spacing:-.01em; margin:0 44px 8px 0}
+  .dialog-body .lead{color:var(--muted); margin:0}
+  .more-list{display:grid; gap:10px; margin:20px 0 4px}
+  .more-item{display:flex; align-items:center; gap:14px; width:100%; text-align:left;
+    background:var(--surface2); border:1px solid var(--line); border-radius:16px;
+    padding:16px 18px; color:var(--ink); text-decoration:none; font-weight:700; min-height:62px}
+  .more-item:hover{background:var(--surface3)}
+  .more-item svg{flex:none; color:var(--accent-bright)}
+  .more-item small{display:block; color:var(--muted); font-weight:600; margin-top:1px}
+  .more-item .grow{flex:1}
+  .more-item.install-highlight{background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
+    border-color:transparent; color:#fff; box-shadow:0 14px 32px rgba(232,17,45,.42); min-height:72px}
+  .more-item.install-highlight:hover{filter:brightness(1.08); background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep))}
+  .more-item.install-highlight svg{color:#fff}
+  .more-item.install-highlight small{color:rgba(255,255,255,.88)}
+
+  /* ---------- Úvodní obrazovka ---------- */
+  html.skip-intro #intro{display:none}
+  body.intro-open{overflow:hidden}
+  #intro{position:fixed; inset:0; z-index:100; overflow-y:auto; color:#fff; background:#070708;
+    transition:opacity .45s ease}
+  #intro.leaving{opacity:0; pointer-events:none}
+  .intro-collage{position:absolute; inset:0; display:grid; grid-template-columns:repeat(4,1fr);
+    opacity:.5; filter:saturate(1.1)}
+  .intro-collage img{width:100%; height:100%; object-fit:cover; object-position:center top; display:block}
+  #intro::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(7,7,8,.55) 0%, rgba(7,7,8,.82) 46%, #070708 88%)}
+  .intro-inner{position:relative; z-index:2; min-height:100%; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center;
+    padding:calc(44px + var(--top-pad)) 24px calc(44px + var(--bottom-pad)); max-width:660px; margin:0 auto;
+    animation:intro-in .55s ease both}
+  @keyframes intro-in{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+  .intro-logos{background:#fff; border-radius:24px; padding:28px 36px; width:min(440px,100%);
+    display:flex; flex-direction:column; align-items:center; gap:18px;
+    box-shadow:0 30px 70px rgba(0,0,0,.65)}
+  .intro-logos .intro-logo-d{width:min(330px,74vw); height:auto; display:block}
+  .intro-logos .intro-logo-c{height:100px; width:auto; display:block}
+  .intro-logos .intro-divider{width:100%; height:1px; background:#e5e6ea}
+  .intro-kicker{font-weight:800; font-size:.9rem; color:#ff8b9a; margin:34px 0 10px;
+    text-transform:uppercase; letter-spacing:.12em}
+  .intro-title{font-family:"Archivo","Manrope",sans-serif; font-size:clamp(2.2rem,7.4vw,3.4rem);
+    font-weight:800; line-height:1.05; letter-spacing:-.025em; margin:0; text-wrap:balance}
+  .intro-sub{color:#cfd2da; font-size:1.06rem; margin:16px 0 32px}
+  .btn-enter{border:1px solid rgba(255,255,255,.34); border-radius:16px; color:#fff;
+    background:rgba(255,255,255,.1); backdrop-filter:blur(8px);
+    font-weight:800; font-size:1.04rem; line-height:1.3; padding:17px 28px;
+    width:min(470px,100%); min-height:62px; margin-top:12px;
+    display:inline-flex; align-items:center; justify-content:center; gap:11px}
+  .btn-enter:hover{background:rgba(255,255,255,.18)}
+  .intro-install{width:min(470px,100%); min-height:74px; border:0; color:#fff;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
+    border-radius:18px; padding:15px 28px;
+    display:flex; align-items:center; justify-content:center; gap:13px; text-align:left;
+    box-shadow:0 18px 44px rgba(232,17,45,.55)}
+  .intro-install:hover{filter:brightness(1.1)}
+  .intro-install .ii-main{font-family:"Archivo","Manrope",sans-serif; font-weight:800;
+    font-size:1.24rem; line-height:1.15; display:block}
+  .intro-install .ii-sub{font-weight:700; font-size:.92rem; color:rgba(255,255,255,.9); display:block; margin-top:2px}
+  .intro-install svg{flex:none}
+  .intro-menu{margin-top:26px; color:#b9bcc6; font-size:.97rem; max-width:46ch}
+  .intro-menu strong{color:#fff}
+  #qr-note{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18);
+    border-radius:14px; padding:14px 18px; color:#f0f1f4}
+  @media (max-height:760px){
+    .intro-inner{padding-top:calc(24px + var(--top-pad)); padding-bottom:calc(24px + var(--bottom-pad))}
+    .intro-logos{padding:20px 28px; gap:12px}
+    .intro-logos .intro-logo-c{height:76px}
+    .intro-kicker{margin-top:22px}
+    .intro-sub{margin:12px 0 22px}
+    .intro-menu{margin-top:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    #intro,.intro-inner,.modal-card,.hero-card .art img,.mini-main .poster{animation:none; transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Úvodní obrazovka -->
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <div class="intro-collage" aria-hidden="true">
+    <img src="assets/posters/avengers.jpg" alt="" />
+    <img src="assets/posters/duna.jpg" alt="" />
+    <img src="assets/posters/lajna.jpg" alt="" />
+    <img src="assets/posters/hexe.jpg" alt="" />
+  </div>
+  <div class="intro-inner">
+    <div class="intro-logos">
+      <img class="intro-logo-d" src="assets/logo-drahomira.png" alt="Kino Drahomíra — FilmCafé, Galerie" />
+      <span class="intro-divider" aria-hidden="true"></span>
+      <img class="intro-logo-c" src="assets/logo-cas.png" alt="Kino Čas Karlovy Vary" />
+    </div>
+    <p class="intro-kicker">Karlovy Vary · Dvě kina · Jeden program</p>
+    <h2 class="intro-title" id="intro-title">Filmový svět Karlovarských kin</h2>
+    <p class="intro-sub">Kino Drahomíra • Kino Čas<br />Projekce, kulturní akce, kalendář, akce partnera Agentura VLNY, vouchery a soutěže na jednom místě.</p>
+    <button class="intro-install" type="button" data-install aria-label="Přidat kina na plochu telefonu">
+      <svg class="install-icon-download" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+      <svg class="install-icon-share" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+      <span><span class="ii-main" data-install-main>Stáhnout do mobilu</span><span class="ii-sub" data-install-sub>Ikona na ploše jako appka · zdarma · bez registrace</span></span>
+    </button>
+    <button class="btn-enter" type="button" id="btn-enter">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>
+      Vstoupit do filmového světa Karlovarských kin
+    </button>
+    <p class="intro-menu" id="qr-note" hidden>Naskenovali jste QR kód? Klepněte na červené tlačítko <strong data-install-main>Stáhnout do mobilu</strong> — ukáže se jednoduchý návod krok za krokem.</p>
+    <p class="intro-menu">Naše vouchery: <strong>Popcorn menu</strong> – 3 l popcorn + nápoj jen za <strong>100 Kč</strong></p>
+  </div>
+</div>
+
+<header class="appbar">
+  <div class="wrap appbar-inner">
+    <button class="logos-btn" type="button" id="back-to-intro" aria-label="Zobrazit úvodní obrazovku kin">
+      <span class="logo-d"><img src="assets/logo-drahomira.png" alt="Kino Drahomíra — FilmCafé, Galerie" /></span>
+      <span class="logo-divider" aria-hidden="true"></span>
+      <span class="logo-c"><img src="assets/logo-cas.png" alt="Kino Čas Karlovy Vary" /></span>
+    </button>
+    <nav class="tabs" aria-label="Hlavní sekce">
+      <div class="tabs-inner" role="tablist">
+        <button class="tab" type="button" role="tab" data-view="program" aria-selected="true">Program</button>
+        <button class="tab" type="button" role="tab" data-view="kalendar" aria-selected="false">Kalendář</button>
+        <button class="tab" type="button" role="tab" data-view="vlny" aria-selected="false">Agentura VLNY</button>
+        <button class="tab" type="button" role="tab" data-view="vouchery" aria-selected="false">Vouchery</button>
+        <button class="tab" type="button" role="tab" data-view="souteze" aria-selected="false">Soutěže</button>
+      </div>
+    </nav>
+    <button class="btn-install-small" type="button" data-install>
+      <svg class="install-icon-download" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+      <svg class="install-icon-share" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+      <span data-install-short>Stáhnout</span>
+    </button>
+  </div>
+  <div class="wrap cinema-bar">
+    <div class="cinema-select" role="group" aria-label="Výběr kina">
+      <button type="button" data-cinema-select="all" aria-pressed="true">Obě kina</button>
+      <button type="button" data-cinema-select="drahomira" aria-pressed="false"><span class="cdot d"></span>Drahomíra</button>
+      <button type="button" data-cinema-select="cas" aria-pressed="false"><span class="cdot c"></span>Čas</button>
+    </div>
+    <span class="cinema-address">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span id="cinema-address">Karlovy Vary · Vítězná 50 + T. G. Masaryka 541/3</span>
+    </span>
+  </div>
+  <div class="wrap" id="strip-bar">
+    <div class="date-strip-wrap">
+      <div class="date-strip" id="date-strip" role="group" aria-label="Výběr dne"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="sr-only">Kino Čas a Kino Drahomíra — společný program v Karlových Varech</h1>
+
+  <!-- ============ PROGRAM ============ -->
+  <section class="view" id="view-program" aria-label="Program kin">
+
+    <div class="feed-head">
+      <h2 id="feed-title">Dnes v kinech</h2>
+      <p id="feed-sub"></p>
+    </div>
+    <span class="verified"><span class="dot" aria-hidden="true"></span><span id="programme-verified">Program ověřen 13. 12. 2026 ve 20:54 · akce do 25. 4. 2027</span></span>
+    <button class="programme-refresh" type="button" data-refresh-programme title="Načte nejnovější zveřejněnou verzi programu">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg>
+      Obnovit program
+    </button>
+    <div class="feed" id="feed-list"></div>
+
+    <div class="offer">
+      <button class="offer-card" type="button" data-goto-view="vouchery" aria-label="Naše vouchery: Popcorn menu, 3 litry popcornu a nápoj za 100 Kč. Otevřít voucher">
+        <div class="offer-icon" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 26h24l-3.2 30H17.2L14 26Z"/>
+            <path d="M22 26l1.6 30M30 26l-.8 30"/>
+            <circle cx="18" cy="20" r="6"/>
+            <circle cx="27" cy="15" r="7"/>
+            <circle cx="36" cy="20" r="6"/>
+            <path d="M44 30h12l-1.8 26h-8.4L44 30Z"/>
+            <path d="M52 30l4-14"/>
+            <path d="M44.6 38h10.8"/>
+          </svg>
+        </div>
+        <div class="offer-text">
+          <div class="offer-kicker">★ Naše vouchery · Akční nabídka</div>
+          <div class="offer-title">Popcorn menu</div>
+          <p class="offer-desc">3&nbsp;l popcorn + nápoj</p>
+          <div class="offer-action">Klepněte a ukažte voucher na pokladně ›</div>
+        </div>
+        <div class="offer-price"><span class="num">100</span><span class="cur">Kč</span></div>
+      </button>
+    </div>
+
+    <div class="home-sec" aria-label="Kulturní akce">
+      <div class="home-sec-head"><h2>Kulturní akce</h2><p>Stand-up, divadlo, koncerty, LiStOVáNí a další živé akce obou kin.</p></div>
+      <div class="culture-grid" id="culture-list"></div>
+      <button class="cat-btn culture-all" type="button" data-category-jump="kulturni">Zobrazit všechny kulturní akce</button>
+    </div>
+
+    <div class="home-sec" aria-label="Náš partner Agentura VLNY">
+      <div class="vlny-hero">
+        <svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55 C150 15 300 95 450 55 S750 15 900 55 S1150 90 1200 60" fill="none" stroke="#38bdf8" stroke-width="3"/><path d="M0 75 C180 35 320 105 520 70 S860 30 1040 68 S1180 92 1200 78" fill="none" stroke="#a78bfa" stroke-width="3"/></svg>
+        <div class="vlny-hero-inner">
+          <div class="vlny-hero-head">
+            <img class="vlny-logo-tile" src="assets/logo-vlny.jpg" alt="Logo Agentury VLNY" width="60" height="60" />
+            <div class="vlny-hero-head-text">
+              <span class="vlny-kicker">Náš partner</span>
+              <h3>Agentura VLNY music agency</h3>
+            </div>
+          </div>
+          <p>Koncerty, stand-up, divadlo a velké open-air akce našeho partnera — v našich kinech i na dalších místech v regionu. Tlačítko Koupit vstupenky u každé akce vede rovnou na prodej vstupenek té akce; kde předprodej zatím neběží, najdete odkaz na info u partnera.</p>
+          <div class="vlny-actions">
+            <button class="btn-vlny" type="button" data-goto-view="vlny">Zobrazit všechny akce VLNY</button>
+            <a class="btn-vlny-ghost" href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener">vlny-musicag.cz</a>
+          </div>
+        </div>
+      </div>
+      <div class="vlny-home-list" id="vlny-home-list"></div>
+    </div>
+
+    <div class="home-sec" aria-label="Naše topky">
+      <div class="home-sec-head"><h2>Naše topky</h2><p>Filmy, na které se u nás nejvíc těšíme.</p></div>
+      <div class="topky-grid" id="topky-rail"></div>
+    </div>
+
+    <div class="cat-grid home-sec">
+      <div class="cat-panel senior">
+        <h2>Bio senior</h2>
+        <p class="cat-sub">Klidné projekce pro seniory. Velká písmena, jasné časy, žádný spěch.</p>
+        <div class="cards" id="senior-list"></div>
+        <button class="cat-btn" type="button" data-category-jump="senior">Zobrazit Bio senior v programu</button>
+      </div>
+      <div class="cat-panel kids">
+        <h2>Děti v kině</h2>
+        <p class="cat-sub">Rodinné filmy pro malé i velké diváky, většinou s českým dabingem.</p>
+        <div class="kids-grid" id="kids-grid"></div>
+        <button class="cat-btn" type="button" data-category-jump="kids">Zobrazit Děti v kině v programu</button>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="program-title">Celý program kin</h2>
+    <p class="section-sub" id="program-sub">Nadcházející projekce a akce obou kin do 25. dubna 2027 — celý zveřejněný program včetně ledna, února, března a dubna. U každé projekce stačí kliknout na „Zakoupit vstupenky“ — otevře se přímo výběr sedadel pro daný termín.</p>
+    <div class="controls">
+      <div class="chips" role="group" aria-label="Filtr podle kina" id="program-chips">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Obě kina</button>
+        <button class="chip" type="button" data-filter="drahomira" aria-pressed="false"><span class="cdot d"></span>Kino Drahomíra</button>
+        <button class="chip" type="button" data-filter="cas" aria-pressed="false"><span class="cdot c"></span>Kino Čas</button>
+      </div>
+      <div class="chips" role="group" aria-label="Filtr podle kategorie" id="category-chips">
+        <button class="chip" type="button" data-category="all" aria-pressed="true">Vše</button>
+        <button class="chip" type="button" data-category="kulturni" aria-pressed="false">Kulturní akce</button>
+        <button class="chip" type="button" data-category="topky" aria-pressed="false">Naše topky</button>
+        <button class="chip" type="button" data-category="senior" aria-pressed="false">Bio senior</button>
+        <button class="chip" type="button" data-category="kids" aria-pressed="false">Děti v kině</button>
+        <button class="chip vlny-chip" type="button" data-goto-view="vlny" aria-label="Otevřít akce partnera Agentura VLNY">Partner • VLNY ›</button>
+      </div>
+      <div class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="search" type="search" placeholder="Hledat film nebo akci…" aria-label="Hledat film nebo akci" autocomplete="off" />
+      </div>
+    </div>
+    <div id="program-list"></div>
+
+    <div class="cinemas">
+      <article class="cinema-card">
+        <span class="logo-plate drahomira"><img src="assets/logo-drahomira.png" alt="Kino Drahomíra — FilmCafé, Galerie" style="height:42px" /></span>
+        <h3>Kino Drahomíra</h3>
+        <p>Vítězná 50, Karlovy Vary</p>
+        <div class="cinema-contact">
+          <a href="tel:+420353222963"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>+420 353 222 963</a>
+          <a href="mailto:kulturakinodrahomira@gmail.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>kulturakinodrahomira@gmail.com</a>
+        </div>
+        <div class="cinema-actions">
+          <a class="btn-dark" href="https://www.kinodrahomira.cz/" target="_blank" rel="noopener">Oficiální web · kinodrahomira.cz</a>
+          <a class="btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kino+Drahom%C3%ADra+V%C3%ADt%C4%9Bzn%C3%A1+50+Karlovy+Vary" target="_blank" rel="noopener">Navigace</a>
+        </div>
+        <div class="social-row" aria-label="Sociální sítě Kina Drahomíra">
+          <a class="social-link" href="https://www.facebook.com/filmcafedrahomira" target="_blank" rel="noopener" aria-label="Facebook Kina Drahomíra"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>Facebook</a>
+          <a class="social-link" href="https://www.instagram.com/kino_drahomira/" target="_blank" rel="noopener" aria-label="Instagram Kina Drahomíra"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        </div>
+      </article>
+      <article class="cinema-card">
+        <span class="logo-plate cas"><img src="assets/logo-cas.png" alt="Kino Čas Karlovy Vary" style="height:54px" /></span>
+        <h3>Kino Čas</h3>
+        <p>T. G. Masaryka 541/3, 360 01 Karlovy Vary</p>
+        <div class="cinema-contact">
+          <a href="tel:+420721096798"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>+420 721 096 798</a>
+          <a href="mailto:kinocaskv@gmail.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>kinocaskv@gmail.com</a>
+        </div>
+        <div class="cinema-actions">
+          <a class="btn-dark" href="https://www.kinocas.eu/" target="_blank" rel="noopener">Oficiální web · kinocas.eu</a>
+          <a class="btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kino+%C4%8Cas+T.+G.+Masaryka+541%2F3+Karlovy+Vary" target="_blank" rel="noopener">Navigace</a>
+        </div>
+        <div class="social-row" aria-label="Sociální sítě Kina Čas">
+          <a class="social-link" href="https://www.facebook.com/people/Kino-%C4%8CAS/61590852985670" target="_blank" rel="noopener" aria-label="Facebook Kina Čas"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>Facebook</a>
+          <a class="social-link" href="https://www.instagram.com/kino.cas/" target="_blank" rel="noopener" aria-label="Instagram Kina Čas"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ KALENDÁŘ ============ -->
+  <section class="view" id="view-kalendar" aria-label="Kalendář akcí" hidden>
+    <h2 class="section-title">Kalendář</h2>
+    <p class="section-sub">Klikněte na datum a hned uvidíte, co se ten den hraje v obou kinech. Tečky v kalendáři ukazují, ve kterém kině se promítá.</p>
+    <div class="controls">
+      <div class="chips" role="group" aria-label="Filtr kalendáře podle kina" id="cal-chips">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Obě kina</button>
+        <button class="chip" type="button" data-filter="drahomira" aria-pressed="false"><span class="cdot d"></span>Kino Drahomíra</button>
+        <button class="chip" type="button" data-filter="cas" aria-pressed="false"><span class="cdot c"></span>Kino Čas</button>
+        <button class="chip" type="button" data-filter="kulturni" aria-pressed="false">Kulturní akce</button>
+        <button class="chip" type="button" data-filter="senior" aria-pressed="false">Bio senior</button>
+        <button class="chip" type="button" data-filter="kids" aria-pressed="false">Děti v kině</button>
+      </div>
+    </div>
+    <div class="cal-layout">
+      <div class="cal-card">
+        <div class="cal-head">
+          <button class="cal-nav" type="button" id="cal-prev" aria-label="Předchozí měsíc">‹</button>
+          <h3 id="cal-title">prosinec 2026</h3>
+          <button class="cal-nav" type="button" id="cal-next" aria-label="Další měsíc">›</button>
+          <button class="btn-today" type="button" id="cal-today">Dnes</button>
+        </div>
+        <div class="cal-grid" id="cal-grid" role="grid" aria-label="Měsíční kalendář"></div>
+        <div class="cal-legend">
+          <span><i style="background:var(--accent-bright)"></i>Kino Drahomíra</span>
+          <span><i style="background:var(--gold)"></i>Kino Čas</span>
+          <span>Číslo u teček = počet projekcí</span>
+        </div>
+      </div>
+      <div class="agenda" id="agenda" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ PARTNER: AGENTURA VLNY ============ -->
+  <section class="view" id="view-vlny" aria-label="Akce partnera Agentura VLNY" hidden>
+    <div class="vlny-hero" style="margin-top:24px">
+      <svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55 C150 15 300 95 450 55 S750 15 900 55 S1150 90 1200 60" fill="none" stroke="#38bdf8" stroke-width="3"/><path d="M0 75 C180 35 320 105 520 70 S860 30 1040 68 S1180 92 1200 78" fill="none" stroke="#a78bfa" stroke-width="3"/></svg>
+      <div class="vlny-hero-inner">
+        <div class="vlny-hero-head">
+          <img class="vlny-logo-tile" src="assets/logo-vlny.jpg" alt="Logo Agentury VLNY" width="60" height="60" />
+          <div class="vlny-hero-head-text">
+            <span class="vlny-kicker">Náš partner · VLNY – KONCERTY</span>
+            <h2>Agentura VLNY<br />music agency</h2>
+          </div>
+        </div>
+        <p>Partnerské akce Agentury VLNY od prosince 2026 do srpna 2027. Některé se konají přímo v Kino Čas a Kino Drahomíra, další v Lidovém domě, Amfiteátru Loket a na dalších místech — u každé akce je místo jasně uvedené.</p>
+        <div class="vlny-actions">
+          <a class="btn-vlny" href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener">Web Agentury VLNY</a>
+          <a class="btn-vlny-ghost" href="mailto:agenturavlny@seznam.cz">agenturavlny@seznam.cz</a>
+        </div>
+      </div>
+    </div>
+    <div class="controls" style="margin-top:24px">
+      <div class="chips" role="group" aria-label="Filtr akcí Agentury VLNY" id="vlny-chips">
+        <button class="chip" type="button" data-vlny-filter="all" aria-pressed="true">Všechny akce VLNY</button>
+        <button class="chip" type="button" data-vlny-filter="cinema" aria-pressed="false">V našich kinech</button>
+        <button class="chip" type="button" data-vlny-filter="external" aria-pressed="false">Další místa partnera</button>
+      </div>
+    </div>
+    <p class="agenda-sub" id="vlny-count" aria-live="polite"></p>
+    <div class="vlny-grid" id="vlny-list"></div>
+    <p class="vlny-note">Akce ověřeny 13. 12. 2026 na <a href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener">vlny-musicag.cz</a>. Vstupenky, případné změny termínů a informace k partnerským akcím řeší Agentura VLNY.</p>
+  </section>
+
+  <!-- ============ NAŠE VOUCHERY ============ -->
+  <section class="view" id="view-vouchery" aria-label="Naše vouchery" hidden>
+    <h2 class="section-title">Naše vouchery</h2>
+    <p class="section-sub">Akční nabídka Kina Drahomíra a Kina Čas. Voucher stačí ukázat v appce.</p>
+
+    <article class="voucher-hero" aria-label="Voucher Popcorn menu: 3 litry popcornu a nápoj za 100 Kč">
+      <div class="voucher-top">
+        <span class="voucher-badge">★ Akční nabídka · Výhodný voucher</span>
+        <span class="voucher-price-pill">100 Kč</span>
+      </div>
+      <div class="voucher-main">
+        <div class="voucher-art" aria-hidden="true">
+          <svg width="104" height="104" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 27h25l-3.4 30H16.4L13 27Z"/>
+            <path d="M21.5 27l1.7 30M29.5 27l-.8 30"/>
+            <circle cx="17" cy="20" r="6.5"/>
+            <circle cx="26.5" cy="14.5" r="7.5"/>
+            <circle cx="36" cy="20" r="6.5"/>
+            <path d="M43 31h13l-2 26h-9L43 31Z"/>
+            <path d="M52 31l4.5-15"/>
+            <path d="M43.7 39h11.6"/>
+          </svg>
+        </div>
+        <div class="voucher-copy">
+          <h3>Popcorn menu</h3>
+          <p class="voucher-contents">3 l popcorn + nápoj</p>
+          <div class="voucher-big-price">100 Kč</div>
+        </div>
+      </div>
+      <div class="voucher-perforation" aria-hidden="true"></div>
+      <div class="voucher-bottom">
+        <div class="voucher-logos">
+          <img class="logo-d" src="assets/logo-drahomira.png" alt="Kino Drahomíra — FilmCafé, Galerie" />
+          <span class="logo-divider" aria-hidden="true"></span>
+          <img class="logo-c" src="assets/logo-cas.png" alt="Kino Čas Karlovy Vary" />
+        </div>
+        <div>
+          <p class="voucher-instruction">Ukažte voucher v appce na pokladně / u občerstvení.</p>
+          <div class="voucher-venue">Kino Drahomíra · Kino Čas</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="voucher-how">
+      <h3>Jak voucher použít</h3>
+      <ol>
+        <li>Otevřete Naše vouchery v appce.</li>
+        <li>Ukažte voucher v appce na pokladně / u občerstvení.</li>
+        <li>Užijte si film i popcorn menu.</li>
+      </ol>
+    </div>
+    <div class="voucher-actions">
+      <button class="btn-dark" type="button" data-goto-view="program">Vybrat film a vstupenky</button>
+      <button class="btn-ghost" type="button" data-goto-view="kalendar">Otevřít kalendář</button>
+    </div>
+  </section>
+
+  <!-- ============ SOUTĚŽE ============ -->
+  <section class="view" id="view-souteze" aria-label="Soutěže" hidden>
+    <h2 class="section-title">Soutěže</h2>
+    <p class="section-sub">Když vyhlásíme soutěž o vstupenky nebo filmové zážitky, najdete ji tady.</p>
+    <div id="comp-list"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <p><strong style="color:#fff">Kino Čas a Kino Drahomíra</strong> · Karlovy Vary</p>
+      <p><span id="programme-verified-footer">Program ověřen 13. 12. 2026 ve 20:54 z oficiálních webů kin, akce do 25. 4. 2027.</span> Nejnovější změny a vstupenky najdete na <a href="https://www.kinodrahomira.cz/" target="_blank" rel="noopener">kinodrahomira.cz</a> a <a href="https://www.kinocas.eu/" target="_blank" rel="noopener">kinocas.eu</a>. Náš partner: <a href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener">Agentura VLNY music agency</a>.</p>
+    </div>
+    <button class="btn-install" type="button" data-install>
+      <svg class="install-icon-download" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+      <svg class="install-icon-share" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+      <span data-install-main>Stáhnout do mobilu</span>
+    </button>
+  </div>
+</footer>
+
+<nav class="bottomnav" aria-label="Hlavní sekce">
+  <button type="button" data-nav="moje" data-view="program" aria-selected="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+    Program
+  </button>
+  <button type="button" data-nav="vouchery" data-view="vouchery" aria-selected="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V8Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>
+    Vouchery
+  </button>
+  <button type="button" data-nav="kalendar" data-view="kalendar" aria-selected="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    Kalendář
+  </button>
+  <button type="button" data-nav="souteze" data-view="souteze" aria-selected="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>
+    Soutěže
+  </button>
+  <button type="button" data-nav="vice" data-more aria-selected="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+    Více
+  </button>
+  <button type="button" data-nav="vlny" data-view="vlny" aria-selected="false" aria-label="VLNY – KONCERTY, akce Agentury VLNY">
+    <img class="vlny-nav-logo" src="assets/logo-vlny.jpg" alt="" width="28" height="28" />
+    <span class="vlny-nav-label">VLNY<span class="vlny-nav-sub">KONCERTY</span></span>
+  </button>
+</nav>
+
+<!-- Detail projekce -->
+<div class="modal" id="detail-dialog" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <button class="dialog-close" type="button" data-close aria-label="Zavřít detail">✕</button>
+    <div id="detail-body"></div>
+  </div>
+</div>
+
+<!-- Více -->
+<div class="modal" id="more-dialog" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="more-title">
+    <button class="dialog-close" type="button" data-close aria-label="Zavřít">✕</button>
+    <div class="dialog-body">
+      <h3 class="dialog-title" id="more-title">Naše kina</h3>
+      <p class="lead">Dvě kina v Karlových Varech, jeden společný program.</p>
+      <div class="more-list">
+        <button class="more-item install-highlight" type="button" data-install>
+          <svg class="install-icon-download" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          <svg class="install-icon-share" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+          <span class="grow"><span data-install-main>Stáhnout do mobilu</span><small data-install-more-sub>Ikona na ploše jako appka · zdarma · návod krok za krokem</small></span>
+        </button>
+        <button class="more-item" type="button" data-goto-view="vouchery">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V8Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>
+          <span class="grow">Naše vouchery<small>Popcorn menu · 3 l popcorn + nápoj · 100 Kč</small></span>
+        </button>
+        <button class="more-item" type="button" data-goto-view="vlny">
+          <img class="vlny-more-logo" src="assets/logo-vlny.jpg" alt="" width="34" height="34" />
+          <span class="grow">Náš partner: Agentura VLNY<small>VLNY – KONCERTY · akce VLNY music agency · vstupenky přímo u partnera</small></span>
+        </button>
+        <a class="more-item" href="https://www.kinodrahomira.cz/" target="_blank" rel="noopener">
+          <span class="cdot d" aria-hidden="true"></span>
+          <span class="grow">Kino Drahomíra<small>Vítězná 50, Karlovy Vary · kinodrahomira.cz</small></span>
+        </a>
+        <a class="more-item" href="tel:+420353222963">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+          <span class="grow">Zavolat do Drahomíry<small>+420 353 222 963</small></span>
+        </a>
+        <a class="more-item" href="mailto:kulturakinodrahomira@gmail.com">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span class="grow">E-mail Drahomíry<small>kulturakinodrahomira@gmail.com</small></span>
+        </a>
+        <a class="more-item" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kino+Drahom%C3%ADra+V%C3%ADt%C4%9Bzn%C3%A1+50+Karlovy+Vary" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span class="grow">Cesta do Drahomíry<small>Mapa a navigace</small></span>
+        </a>
+        <div class="more-social" aria-label="Sociální sítě Kina Drahomíra">
+          <a class="social-link" href="https://www.facebook.com/filmcafedrahomira" target="_blank" rel="noopener" aria-label="Facebook Kina Drahomíra"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>Facebook</a>
+          <a class="social-link" href="https://www.instagram.com/kino_drahomira/" target="_blank" rel="noopener" aria-label="Instagram Kina Drahomíra"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        </div>
+        <a class="more-item" href="https://www.kinocas.eu/" target="_blank" rel="noopener">
+          <span class="cdot c" aria-hidden="true"></span>
+          <span class="grow">Kino Čas<small>T. G. Masaryka 541/3, 360 01 Karlovy Vary · kinocas.eu</small></span>
+        </a>
+        <a class="more-item" href="tel:+420721096798">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+          <span class="grow">Zavolat do Kina Čas<small>+420 721 096 798</small></span>
+        </a>
+        <a class="more-item" href="mailto:kinocaskv@gmail.com">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span class="grow">E-mail Kina Čas<small>kinocaskv@gmail.com</small></span>
+        </a>
+        <a class="more-item" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kino+%C4%8Cas+T.+G.+Masaryka+541%2F3+Karlovy+Vary" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span class="grow">Cesta do Kina Čas<small>Mapa a navigace</small></span>
+        </a>
+        <div class="more-social" aria-label="Sociální sítě Kina Čas">
+          <a class="social-link" href="https://www.facebook.com/people/Kino-%C4%8CAS/61590852985670" target="_blank" rel="noopener" aria-label="Facebook Kina Čas"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>Facebook</a>
+          <a class="social-link" href="https://www.instagram.com/kino.cas/" target="_blank" rel="noopener" aria-label="Instagram Kina Čas"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        </div>
+      </div>
+      <button class="detail-offer" type="button" data-goto-view="vouchery"><div class="price">100 Kč</div><div><strong>Popcorn menu</strong><span>3 l popcorn + nápoj · otevřít voucher</span></div></button>
+    </div>
+  </div>
+</div>
+
+<!-- Instalace do mobilu -->
+<div class="modal" id="install-dialog" hidden>
+  <div class="modal-card install-card" role="dialog" aria-modal="true" aria-labelledby="install-title">
+  <button class="dialog-close" type="button" data-close aria-label="Zavřít návod">✕</button>
+  <div class="dialog-body">
+    <div class="install-hero">
+      <img src="assets/icon-192.png" alt="" />
+      <div>
+        <h3 class="dialog-title" id="install-title">Stáhnout do mobilu</h3>
+        <p class="lead" id="install-lead">Kina budete mít na ploše telefonu jako appku. Zdarma, bez registrace a bez obchodu s aplikacemi.</p>
+      </div>
+    </div>
+
+    <div class="install-status" id="install-status" hidden></div>
+
+    <button class="btn-native-install" type="button" id="btn-native-install" hidden>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+      Instalovat teď
+    </button>
+
+    <div id="install-manual">
+      <div class="install-steps" id="install-steps-box">
+        <div class="install-step" id="install-android">
+          <h4>Android – Chrome</h4>
+          <ol class="big-steps">
+            <li><span class="step-num">1</span><span class="step-text"><strong>Otevřete tento odkaz v Chrome.</strong><small>Ne uvnitř Muse, Facebooku ani jiné aplikace. Pomůže tlačítko „Zkopírovat odkaz“ níže.</small></span><span class="step-icon" aria-hidden="true">◎</span></li>
+            <li><span class="step-num">2</span><span class="step-text">V Chrome klepněte <strong>vpravo nahoře na ⋮</strong> (tři tečky).</span><span class="step-icon" aria-hidden="true">⋮</span></li>
+            <li><span class="step-num">3</span><span class="step-text">Zvolte <strong>„Instalovat aplikaci“</strong> nebo <strong>„Přidat na plochu“</strong>.</span><span class="step-icon" aria-hidden="true">＋</span></li>
+            <li><span class="step-num">4</span><span class="step-text">Potvrďte <strong>„Instalovat“ / „Přidat“</strong>. Hotovo!</span><span class="step-icon" aria-hidden="true">✓</span></li>
+          </ol>
+        </div>
+        <div class="install-step" id="install-ios">
+          <h4>iPhone – Safari</h4>
+          <ol class="big-steps">
+            <li><span class="step-num">1</span><span class="step-text" id="ios-step-open"><strong>Otevřete tento odkaz v Safari.</strong><small>Ne uvnitř Muse, Facebooku ani jiné aplikace. Pomůže tlačítko „Zkopírovat odkaz“ níže.</small></span><span class="step-icon" aria-hidden="true">◎</span></li>
+            <li><span class="step-num">2</span><span class="step-text">V panelu Safari klepněte na <strong>Sdílet</strong> – čtverec se šipkou nahoru.</span><span class="step-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg></span></li>
+            <li><span class="step-num">3</span><span class="step-text">Posuňte nabídku dolů a zvolte <strong>„Přidat na plochu“</strong>.</span><span class="step-icon" aria-hidden="true">＋</span></li>
+            <li><span class="step-num">4</span><span class="step-text">Nechte název <strong>„Kina KV“</strong> a vpravo nahoře potvrďte <strong>„Přidat“</strong>. Hotovo!</span><span class="step-icon" aria-hidden="true">✓</span></li>
+          </ol>
+        </div>
+      </div>
+      <details class="install-other" id="install-other" hidden>
+        <summary id="install-other-summary">Mám jiný telefon</summary>
+        <div id="install-other-slot"></div>
+      </details>
+
+      <div class="copy-box">
+        <h4>Odkaz na appku kin</h4>
+        <p id="copy-help">Zkopírujte odkaz, otevřete <strong style="color:#fff">Chrome</strong> (Android) nebo <strong style="color:#fff">Safari</strong> (iPhone), vložte ho do adresního řádku a pokračujte podle kroků výše.</p>
+        <div class="copy-row">
+          <input id="install-link" type="text" readonly value="https://marianstycha.github.io/karlovarska-kina/?install=1" aria-label="Odkaz na appku kin" />
+          <button class="btn-copy" type="button" id="btn-copy-link">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span id="btn-copy-label">Zkopírovat odkaz</span>
+          </button>
+        </div>
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p class="install-done" id="install-note"><strong>Po instalaci</strong> se na ploše telefonu objeví ikona kin. Klepnutím na ni se program otevře jako běžná appka.</p>
+  </div>
+  </div>
+</div>
+
+
+<script>
+"use strict";
+/* ================= Data =================
+   Program ověřen 13. 12. 2026 ve 20:54 z oficiálních webů kinodrahomira.cz
+   a kinocas.eu. Už zahájené projekce se návštěvníkům automaticky nezobrazují.
+   Nové soutěže se přidávají do pole COMPETITIONS (title, prize, description,
+   howToEnter, endsAt "2026-12-31", entryUrl) a objeví se v sekci Soutěže. */
+var PROGRAMME_VERIFIED_AT = "13. 12. 2026 ve 20:54";
+var CINEMAS = {
+  drahomira: { name: "Kino Drahomíra", short: "Drahomíra", address: "Vítězná 50, Karlovy Vary",
+    phone: "+420 353 222 963", phoneHref: "tel:+420353222963",
+    email: "kulturakinodrahomira@gmail.com",
+    web: "https://www.kinodrahomira.cz/", webLabel: "kinodrahomira.cz",
+    facebook: "https://www.facebook.com/filmcafedrahomira",
+    instagram: "https://www.instagram.com/kino_drahomira/",
+    map: "https://www.google.com/maps/dir/?api=1&destination=Kino+Drahom%C3%ADra+V%C3%ADt%C4%9Bzn%C3%A1+50+Karlovy+Vary" },
+  cas: { name: "Kino Čas", short: "Čas", address: "T. G. Masaryka 541/3, 360 01 Karlovy Vary",
+    phone: "+420 721 096 798", phoneHref: "tel:+420721096798",
+    email: "kinocaskv@gmail.com",
+    web: "https://www.kinocas.eu/", webLabel: "kinocas.eu",
+    facebook: "https://www.facebook.com/people/Kino-%C4%8CAS/61590852985670",
+    instagram: "https://www.instagram.com/kino.cas/",
+    map: "https://www.google.com/maps/dir/?api=1&destination=Kino+%C4%8Cas+T.+G.+Masaryka+541%2F3+Karlovy+Vary" }
+};
+/* [kino, datum, čas, název, verze, poznámka, speciální, přímý odkaz na vstupenky pro tuto projekci] */
+var SCREENINGS = [
+  ["drahomira","2026-12-13","14:30","Asterix a Obelix: Království Núbie","2D, český dabing","",0,"https://shop.entradio.cz/event/142958?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-13","15:00","Hexe: Magický svět","3D, český dabing","",0,"https://shop.entradio.cz/event/142858"],
+  ["drahomira","2026-12-13","17:00","Hexe: Magický svět","2D, český dabing","",0,"https://shop.entradio.cz/event/142959?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-13","17:00","Ženy v lihu","2D, originální verze","",0,"https://shop.entradio.cz/event/142860"],
+  ["drahomira","2026-12-13","19:30","Vivaldi a já","2D, české titulky","",0,"https://shop.entradio.cz/event/142960?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-13","19:30","Šílená noc 2","2D, české titulky","",0,"https://shop.entradio.cz/event/142856"],
+  ["cas","2026-12-14","17:00","Něco jako rodina","2D, originální verze","",0,"https://shop.entradio.cz/event/142862"],
+  ["drahomira","2026-12-14","18:30","LiStOVáNí – NEVIDITELNÝ","","Kulturní akce",0,"https://shop.entradio.cz/event/141499?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-14","19:30","Spider-Man: /Zbrusu/ Zbrusu nový den","2D, české titulky","",0,"https://shop.entradio.cz/event/142863"],
+  ["drahomira","2026-12-14","19:45","Na nové začátky!","2D, české titulky","",0,"https://shop.entradio.cz/event/142961?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-15","15:00","Dřevorubec","2D, originální verze","Projekce pro seniory",0,"https://shop.entradio.cz/event/142865"],
+  ["drahomira","2026-12-15","17:00","Dřevorubec","2D, originální verze","Projekce pro seniory",0,"https://shop.entradio.cz/event/142962?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-15","17:00","Asterix a Obelix: Království Núbie","2D, český dabing","",0,"https://shop.entradio.cz/event/142867"],
+  ["drahomira","2026-12-15","19:30","Láska nebeská","české titulky","",0,"https://shop.entradio.cz/event/142963?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-15","19:30","Spider-Man: /Zbrusu/ Zbrusu nový den","2D, české titulky","",0,"https://shop.entradio.cz/event/142871"],
+  ["cas","2026-12-16","00:05","Avengers: Doomsday","2D, české titulky","",0,"https://shop.entradio.cz/event/129693"],
+  ["cas","2026-12-16","16:30","Avengers: Doomsday","2D, české titulky","",0,"https://shop.entradio.cz/event/129708"],
+  ["drahomira","2026-12-16","18:00","POEZIE & JAZZ: ALENA NÁDVORNÍKOVÁ – Poesie","","Jazz a poezie",0,"https://shop.entradio.cz/event/142964?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-16","19:30","Poeta","2D, české titulky","Filmový klub",0,"https://shop.entradio.cz/event/142965?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-16","20:00","Avengers: Doomsday","2D, české titulky","",0,"https://shop.entradio.cz/event/129695"],
+  ["cas","2026-12-17","16:00","Avengers: Doomsday","2D, český dabing","",0,"https://shop.entradio.cz/event/129696"],
+  ["drahomira","2026-12-17","17:00","Angry Birds ve filmu 3","2D, český dabing","Děti v kině",0,"https://shop.entradio.cz/event/142966?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-17","19:00","Avengers: Doomsday","2D, české titulky","",0,"https://shop.entradio.cz/event/142967?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-17","19:30","VLADIMÍR HRON – NAROZENINOVÁ ONE MAN SHOW","","Kulturní akce",0,"https://shop.entradio.cz/event/118499"],
+  ["drahomira","2026-12-18","16:00","Avengers: Doomsday","2D, český dabing","",0,"https://shop.entradio.cz/event/142968?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-18","19:30","Duna: Část třetí","2D, české titulky","",0,"https://shop.entradio.cz/event/142970?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-18","19:30","CHANTAL POULLAIN & TRIO ŠTĚPÁNA MARKOVIČE","","Kulturní akce",0,"https://shop.entradio.cz/event/132391"],
+  ["cas","2026-12-19","13:30","Avengers: Doomsday","3D, český dabing","",0,"https://shop.entradio.cz/event/129703"],
+  ["drahomira","2026-12-19","14:30","Angry Birds ve filmu 3","2D, český dabing","Děti v kině",0,"https://shop.entradio.cz/event/142971?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-19","16:30","Sv. Mikuláš a ztracený dopis","2D, české titulky","",0,"https://shop.entradio.cz/event/142972?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-19","16:45","Avengers: Doomsday","Ukrajinská verze","",1,"https://shop.entradio.cz/event/129704"],
+  ["drahomira","2026-12-19","19:30","FILMOVÝ KVÍZ","","Kulturní akce",0,"https://shop.entradio.cz/event/142973?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-19","20:15","Avengers: Doomsday","2D, české titulky","",0,"https://shop.entradio.cz/event/129709"],
+  ["cas","2026-12-20","13:30","Avengers: Doomsday","2D, český dabing","",0,"https://shop.entradio.cz/event/142886"],
+  ["drahomira","2026-12-20","14:30","Angry Birds ve filmu 3","2D, český dabing","Děti v kině",0,"https://shop.entradio.cz/event/142974?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-20","16:30","Avengers: Doomsday","Ukrajinská verze","",1,"https://shop.entradio.cz/event/142969?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-20","16:45","Avengers: Doomsday","3D, český dabing","",0,"https://shop.entradio.cz/event/142887"],
+  ["drahomira","2026-12-20","19:30","Duna: Část třetí","2D, český dabing","",0,"https://shop.entradio.cz/event/142975?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-20","20:15","Avengers: Doomsday","2D, české titulky","",0,"https://shop.entradio.cz/event/142889"],
+  ["cas","2026-12-21","16:00","Avengers: Doomsday","2D, český dabing","",0,"https://shop.entradio.cz/event/142891"],
+  ["drahomira","2026-12-21","17:00","ŽENY V LIHU – DÁMSKÁ JÍZDA (vánoční úklid počká!!!)","","Kulturní akce",0,"https://shop.entradio.cz/event/140917?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-21","19:00","Avengers: Doomsday","2D, české titulky","",0,"https://shop.entradio.cz/event/142976?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-21","19:30","Duna: Část třetí","2D, české titulky","",0,"https://shop.entradio.cz/event/142895"],
+  ["cas","2026-12-22","16:00","Avengers: Doomsday","3D, český dabing","",0,"https://shop.entradio.cz/event/142900"],
+  ["cas","2026-12-22","19:30","Duna: Část třetí","2D, český dabing","",0,"https://shop.entradio.cz/event/142897"],
+  ["drahomira","2026-12-22","16:30","Něco jako rodina","","",0,"https://shop.entradio.cz/event/142977?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-22","19:30","PŘEDVÁNOČNÍ BLUESOVÝ VEČÍREK V DRAHOMÍŘE","","Kulturní akce",0,"https://shop.entradio.cz/event/137771?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-23","17:00","SÁM DOMA (1990)","","Kulturní akce",0,"https://shop.entradio.cz/event/140921?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-23","17:00","Jumanji: Velký útěk","2D, český dabing","",0,"https://shop.entradio.cz/event/142902"],
+  ["drahomira","2026-12-23","19:30","Hamnet","2D, české titulky","Filmový klub",0,"https://shop.entradio.cz/event/142979?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-23","19:30","SÁM DOMA (1990)","2D","Kulturní akce",0,"https://shop.entradio.cz/event/140925"],
+  ["drahomira","2026-12-25","19:30","Lajna - konečně film! Předpremiéra","2D, český dabing","Předpremiéra",0,"https://shop.entradio.cz/event/142980?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-26","14:30","Angry Birds ve filmu 3","2D, český dabing","Děti v kině",0,"https://shop.entradio.cz/event/142984?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-26","16:00","Avengers: Doomsday","3D, český dabing","",0,"https://shop.entradio.cz/event/142919"],
+  ["drahomira","2026-12-26","16:30","Sv. Mikuláš a ztracený dopis","2D, české titulky","",0,"https://shop.entradio.cz/event/142985?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-26","19:30","Lajna - konečně film!","2D, originální verze","Předpremiéra",0,"https://shop.entradio.cz/event/142918"],
+  ["drahomira","2026-12-26","20:00","VÁNOČNÍ STAND-UP V KINĚ DRAHOMÍRA!","","Kulturní akce",0,"https://shop.entradio.cz/event/143608?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-27","14:30","Angry Birds ve filmu 3","2D, český dabing","Děti v kině",0,"https://shop.entradio.cz/event/142986?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-27","16:00","Avengers: Doomsday","2D, český dabing","",0,"https://shop.entradio.cz/event/142920"],
+  ["drahomira","2026-12-27","17:00","Lajna - konečně film! Předpremiéra","2D, český dabing","Předpremiéra",0,"https://shop.entradio.cz/event/142988?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-27","19:30","Lajna - konečně film! Předpremiéra","2D, český dabing","Předpremiéra",0,"https://shop.entradio.cz/event/142989?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-27","19:30","Lajna - konečně film!","2D, originální verze","Předpremiéra",0,"https://shop.entradio.cz/event/142921"],
+  ["cas","2026-12-28","14:30","Angry Birds ve filmu 3","2D, český dabing","",0,"https://shop.entradio.cz/event/142922"],
+  ["drahomira","2026-12-28","14:30","Asterix a Obelix: Království Núbie","2D, český dabing","Děti v kině",0,"https://shop.entradio.cz/event/142990?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-28","16:30","Jumanji: Velký útěk","2D, český dabing","",0,"https://shop.entradio.cz/event/142924"],
+  ["drahomira","2026-12-28","17:00","Láska nebeská","české titulky","",0,"https://shop.entradio.cz/event/142991?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-28","19:00","Avengers: Doomsday","2D, české titulky","",0,"https://shop.entradio.cz/event/142925"],
+  ["drahomira","2026-12-28","19:30","Poslední kapsář v New Yorku","2D, české titulky","",0,"https://shop.entradio.cz/event/142992?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2026-12-29","14:30","Angry Birds ve filmu 3","2D, český dabing","Děti v kině",0,"https://shop.entradio.cz/event/142993?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-29","15:00","Máma a Táta jsou Boží","2D, originální verze","Projekce pro seniory",0,"https://shop.entradio.cz/event/142926"],
+  ["cas","2026-12-29","17:00","Angry Birds ve filmu 3","2D, český dabing","",0,"https://shop.entradio.cz/event/142923"],
+  ["drahomira","2026-12-29","17:00","Máma a Táta jsou Boží","2D, originální verze","Projekce pro seniory",0,"https://shop.entradio.cz/event/142994?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-29","19:30","Duna: Část třetí","2D, české titulky","",0,"https://shop.entradio.cz/event/142927"],
+  ["drahomira","2026-12-29","19:30","Duna: Část třetí","2D, české titulky","",0,"https://shop.entradio.cz/event/142995?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-30","14:30","Jumanji: Velký útěk","2D, český dabing","",0,"https://shop.entradio.cz/event/142929"],
+  ["drahomira","2026-12-30","14:30","Angry Birds ve filmu 3","2D, český dabing","Děti v kině",0,"https://shop.entradio.cz/event/142996?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-30","17:00","Jumanji: Velký útěk","2D, ukrajinsky","Ukrajinská verze",1,"https://shop.entradio.cz/event/142930"],
+  ["drahomira","2026-12-30","17:00","Jumanji: Velký útěk","2D, český dabing","",0,"https://shop.entradio.cz/event/142997?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2026-12-30","19:30","Poslední kapsář v New Yorku","2D, české titulky","",0,"https://shop.entradio.cz/event/142928"],
+  ["drahomira","2026-12-30","19:30","Divoký kůň Devítka","2D, české titulky","",0,"https://shop.entradio.cz/event/142998?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2027-01-06","19:30","TADY VARY - Josephine","2D, české titulky","Kulturní akce",0,"https://shop.entradio.cz/event/125207"],
+  ["drahomira","2027-01-09","14:30","HONZA WEBER – 9× MISTR SVĚTA | FREESTYLOVÁ SHOW V KINĚ DRAHOMÍRA","","Děti v kině",0,"https://shop.entradio.cz/event/139952?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2027-01-13","19:00","BECKHAM – PŘÍMÝ PŘENOS DERNIÉRY ZE STUDIA DVA","2D","Kulturní akce",0,"https://shop.entradio.cz/event/137119"],
+  ["drahomira","2027-01-13","19:00","BECKHAM – PŘÍMÝ PŘENOS DERNIÉRY ZE STUDIA DVA","","Kulturní akce",0,"https://shop.entradio.cz/event/137118?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2027-01-15","19:30","EVROPA 2 COMEDY TOUR","2D","Kulturní akce",0,"https://shop.entradio.cz/event/132387"],
+  ["drahomira","2027-01-24","10:00","DIVADLO PRO DĚTI - ČERT TO NEMÁ NIKDY LEHKÉ!","","Děti v kině",0,"https://shop.entradio.cz/event/140009?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["drahomira","2027-02-06","19:30","HLASY ZLOČINU EXKLUZIVNĚ: GURU JÁRA","","Kulturní akce",0,"https://shop.entradio.cz/event/126504?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2027-02-25","20:05","HANKA... je naprosto nezbytné - (LIDOVÝ DŮM KARLOVY VARY)","2D","Kulturní akce",0,"https://www.smsticket.cz/vstupenky/74564-hanka-je-naprosto-nezbytne-lidovy-dum-karlovy-vary"],
+  ["drahomira","2027-03-05","19:30","JIŘÍ KOLBABA – KEŇA, TANZÁNIE, ZANZIBAR","","Kulturní akce",0,"https://shop.entradio.cz/event/140864?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["cas","2027-03-18","19:00","Muzikálový koktejl","2D","Kulturní akce",0,"https://www.smsticket.cz/vstupenky/76678-muzikalovy-koktejl-kino-cas-karlovy-vary"],
+  ["cas","2027-04-25","18:00","DIVOKÉ KOČKY – TRAVESTI SHOW | KARLOVY VARY","2D","Kulturní akce",0,"https://www.smsticket.cz/vstupenky/75224-travesti-show-divoke-kocky-karlovy-vary-kino-cas-karlovy-vary"]
+].filter(function(r){
+  var p = r[1].split("-"), t = r[2].split(":");
+  return new Date(+p[0], +p[1] - 1, +p[2], +t[0], +t[1]) > new Date();
+}).map(function(r, i){
+  return { id:i, cinema:r[0], date:r[1], time:r[2], title:r[3], version:r[4], note:r[5], special:!!r[6], ticketUrl:r[7] || "" };
+});
+var COMPETITIONS = [];
+/* Partner Agentura VLNY music agency – akce ověřeny 13. 12. 2026 na vlny-musicag.cz.
+   [konec akce ISO, datum pro návštěvníky, název, místo, ID akce na vlny-musicag.cz, v našem kině, odkaz na prodej vstupenek]
+   Poslední pole je ověřený odkaz na skutečný prodej vstupenek konkrétní akce
+   (portál vstupenky.vlny-musicag.cz, Entradio nebo smsticket). Prázdné pole znamená,
+   že prodej vstupenek zatím není zveřejněn – u takové akce se ukazuje jen „Info u partnera".
+   Partnerské akce záměrně nejsou v SCREENINGS, aby se nepočítaly do programu a kalendáře kin. */
+var VLNY_EVENTS = [
+  ["2026-12-18","pátek 18. prosince 2026","Chantal Poullain & Trio Štěpána Markoviče","Kino ČAS Karlovy Vary",370,1,"https://shop.entradio.cz/event/132391"],
+  ["2026-12-22","úterý 22. prosince 2026","Předvánoční bluesový večírek | Steven's & Crossroad Bros.","FilmCafé a Kino Drahomíra",408,1,"https://shop.entradio.cz/event/137771?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
+  ["2027-01-15","pátek 15. ledna 2027","Evropa 2 COMEDY TOUR v Karlových Varech","Kino ČAS Karlovy Vary",322,1,"https://shop.entradio.cz/event/132387"],
+  ["2027-01-23","sobota 23. ledna 2027","Imodium & Vojtaano • All Inclusive TOUR","Kino ČAS Karlovy Vary",403,1,""],
+  ["2027-02-12","pátek 12. února 2027","Michal Horák & Poletíme? ► Nerad ti to říkám, ale máme tour","Lidový dům Karlovy Vary",324,0,"https://vstupenky.vlny-musicag.cz/event/Michal-Horak-Poletime-Nerad-ti-to-rikam-ale-mame-tour-12006792"],
+  ["2027-02-25","čtvrtek 25. února 2027","HANKA... Je naprosto nezbytné - koncert písní Hany Zagorové","Lidový dům Karlovy Vary",254,0,"https://www.smsticket.cz/vstupenky/74564-hanka-je-naprosto-nezbytne-lidovy-dum-karlovy-vary"],
+  ["2027-03-19","pátek 19. března 2027","Panoptiko ► Nirvana TOUR 2027","Lidový dům Karlovy Vary",406,0,""],
+  ["2027-04-09","pátek 9. dubna 2027","Jelen • JARO 2027","Lidový dům Karlovy Vary",409,0,"https://vstupenky.vlny-musicag.cz/event/Jelen-Jaro-2027-Karlovy-Vary"],
+  ["2027-04-10","sobota 10. dubna 2027","Krucipüsk • TxHx 60 let Génius průměrnosti TOUR 2027","Lidový dům Karlovy Vary",219,0,"https://vstupenky.vlny-musicag.cz/event/Krucipusk-TxHx-60-let-Genius-prumernosti-TOUR-2027-Karlovy-Vary"],
+  ["2027-04-16","pátek 16. dubna 2027","Monkey Business LIVE • Evropa 2 DJ's Afterparty: Michael Burian & DJ Flux","Lidový dům Karlovy Vary",304,0,"https://vstupenky.vlny-musicag.cz/event/Monkey-Business-Evropa-2-DJs-Afterparty-Michael-Burian-DJ-Flux"],
+  ["2027-05-22","pátek 21. + sobota 22. května 2027","Loket víkend 2027 s Radiem BEAT","Amfiteátr Loket",395,0,"https://vstupenky.vlny-musicag.cz/event/Loket-vikend-2027-s-Radiem-BEAT"],
+  ["2027-05-21","pátek 21. května 2027","Večírek Radia BEAT: SAGA • TOTO band CZ • Blue Effect","Amfiteátr Loket",383,0,"https://vstupenky.vlny-musicag.cz/event/Vecirek-Radia-BEAT-SAGA-TOTO-band-CZ-Blue-Effect"],
+  ["2027-05-22","sobota 22. května 2027","Beatová síň slávy Radia BEAT 2027","Amfiteátr Loket",329,0,"https://vstupenky.vlny-musicag.cz/event/Beatova-sin-slavy-Radia-BEAT-2027"],
+  ["2027-05-26","středa 26. května 2027","Pavel Šporcl ► Bacha na Rebela TOUR","Grandhotel Ambassador Národní dům Karlovy Vary",375,0,""],
+  ["2027-05-29","sobota 29. května 2027","Miro Žbirka • Symphonic Night","Amfiteátr Loket",349,0,"https://vstupenky.vlny-musicag.cz/event/Miro-Zbirka-Symphonic-Night"],
+  ["2027-05-29","sobota 29. května 2027","90's PARTY LIVE Mikulov 2027 s moderátory Radia KISS ► Royal Gigolos • Alcazar • Garcia","Amfiteátr Mikulov",358,0,"https://vstupenky.vlny-musicag.cz/event/90s-PARTY-LIVE-Mikulov-s-moderatory-Radia-KISS"],
+  ["2027-06-04","pátek 4. června 2027","Mňága a Žďorp ★ Wohnout","Zámecký park Ostrov",382,0,"https://vstupenky.vlny-musicag.cz/event/Mnaga-a-Zdorp-Wohnout-12006808"],
+  ["2027-06-05","sobota 5. června 2027","7 pádů Honzy Dědka: David Matásek • Václav Vydra","Amfiteátr Loket",376,0,"https://vstupenky.vlny-musicag.cz/event/7-padu-Honzy-Dedka-Loket-2027"],
+  ["2027-06-11","pátek 11. června 2027","Štefan Margita","Amfiteátr Loket",215,0,"https://vstupenky.vlny-musicag.cz/event/Stefan-Margita-Loket"],
+  ["2027-06-26","sobota 26. června 2027","Rock in Loket 2027: Dymytry • Arakain • Panoptiko • Marpo • Heľenine Oči","Amfiteátr Loket",335,0,""],
+  ["2027-07-02","pátek 2. července 2027","Tři sestry Open Air TOUR 2027","Amfiteátr Loket",328,0,""],
+  ["2027-07-10","sobota 10. července 2027","Lucie Bílá • Obyčejná holka TOUR 2027","Amfiteátr Loket",373,0,"https://vstupenky.vlny-musicag.cz/event/Lucie-Bila-Obycejna-holka-TOUR-2027-Loket"],
+  ["2027-07-10","sobota 10. července 2027","Žlutý pes ★ Turbo","Zámecký park Ostrov",364,0,"https://vstupenky.vlny-musicag.cz/event/Zluty-pes-Turbo"],
+  ["2027-07-17","sobota 17. července 2027","Michal Prokop & Framus Five ► LIVE 60 (+ hosté)","Amfiteátr Loket",398,0,"https://vstupenky.vlny-musicag.cz/event/Michal-Prokop-Framus-Five-LIVE-60"],
+  ["2027-07-24","sobota 24. července 2027","Deloraine • Tempus • The Trouble Notes • Uttern","Amfiteátr Loket",411,0,"https://vstupenky.vlny-musicag.cz/event/Deloraine-Irdorath-The-Trouble-Notes-Zniwa"],
+  ["2027-08-06","pátek 6. srpna 2027","William Shakespeare • Komedie omylů","Amfiteátr Loket",270,0,"https://vstupenky.vlny-musicag.cz/event/Komedie-omylu-William-Shakespeare"],
+  ["2027-08-13","pátek 13. srpna 2027","Trautenberk • Horkýže Slíže • Doga","Amfiteátr Loket",405,0,"https://vstupenky.vlny-musicag.cz/event/Trautenberk-Horkyze-Slize-Doga"],
+  ["2027-08-14","sobota 14. srpna 2027","Čechomor","Amfiteátr Loket",227,0,"https://vstupenky.vlny-musicag.cz/event/Cechomor-Loket-2027"],
+  ["2027-08-28","sobota 28. srpna 2027","90's PARTY LIVE Loket 2027 s moderátory Radia KISS ► Lou Bega • C-Block • Paffendorf","Amfiteátr Loket",331,0,"https://vstupenky.vlny-musicag.cz/event/90s-PARTY-LIVE-Loket-s-moderatory-Radia-KISS"],
+  ["2027-08-29","neděle 29. srpna 2027","Techtle Mechtle & Petr Kotvald v Amfiteátru Loket ► SPECIÁLNÍ LETNÍ SHOW","Amfiteátr Loket",261,0,"https://vstupenky.vlny-musicag.cz/event/Techtle-Mechtle-Petr-Kotvald-v-Amfiteatru-Loket"]
+];
+/* Oficiální plakáty filmů (uložené v assets/posters). Akce bez plakátu mají typografickou kartu. */
+var POSTERS = {
+  "Asterix a Obelix: Království Núbie": "asterix",
+  "Hexe: Magický svět": "hexe",
+  "Ženy v lihu": "zeny-v-lihu",
+  "Vivaldi a já": "vivaldi",
+  "Šílená noc 2": "silena-noc",
+  "Něco jako rodina": "neco-jako-rodina",
+  "Spider-Man: /Zbrusu/ Zbrusu nový den": "spiderman",
+  "Na nové začátky!": "na-nove-zacatky",
+  "Dřevorubec": "drevorubec",
+  "Láska nebeská": "laska-nebeska",
+  "Avengers: Doomsday": "avengers",
+  "Poeta": "poeta",
+  "Angry Birds ve filmu 3": "angry-birds",
+  "Duna: Část třetí": "duna",
+  "Sv. Mikuláš a ztracený dopis": "mikulas",
+  "SÁM DOMA (1990)": "sam-doma",
+  "Jumanji: Velký útěk": "jumanji",
+  "Hamnet": "hamnet",
+  "Lajna - konečně film! Předpremiéra": "lajna",
+  "Lajna - konečně film!": "lajna",
+  "Poslední kapsář v New Yorku": "kapsar",
+  "Máma a Táta jsou Boží": "mama-tata",
+  "Divoký kůň Devítka": "divoky-kun"
+};
+var TOP_TITLES = ["Avengers: Doomsday","Duna: Část třetí","Spider-Man: /Zbrusu/ Zbrusu nový den",
+  "Hexe: Magický svět","Asterix a Obelix: Království Núbie","Šílená noc 2","Láska nebeská","Angry Birds ve filmu 3","Lajna - konečně film! Předpremiéra","Jumanji: Velký útěk"];
+var KIDS_TITLES = ["Asterix a Obelix: Království Núbie","Hexe: Magický svět","Angry Birds ve filmu 3","Sv. Mikuláš a ztracený dopis","Jumanji: Velký útěk"];
+function isSenior(x){ return /senior/i.test(x.note || ""); }
+function isKids(x){ return KIDS_TITLES.indexOf(x.title) !== -1 || /Děti v kině/.test(x.note || ""); }
+function isTop(x){ return TOP_TITLES.indexOf(x.title) !== -1; }
+function isCultural(x){
+  if (/POEZIE & JAZZ|HONZA WEBER|DIVADLO PRO DĚTI/i.test(x.title)) return true;
+  /* Speciální filmová projekce SÁM DOMA zůstává filmem, ne kulturní akcí. */
+  return x.note === "Kulturní akce" && !/^SÁM DOMA/i.test(x.title);
+}
+function inCategory(x, cat){
+  if (cat === "kulturni") return isCultural(x);
+  if (cat === "senior") return isSenior(x);
+  if (cat === "kids") return isKids(x);
+  if (cat === "topky") return isTop(x);
+  return true;
+}
+function matchesCalFilter(x, f){
+  if (f === "all") return true;
+  if (f === "kulturni" || f === "senior" || f === "kids") return inCategory(x, f);
+  return x.cinema === f;
+}
+function posterHtml(title){
+  var slug = POSTERS[title];
+  if (slug) return '<span class="poster'+(slug==="neco-jako-rodina"?" wide":"")+'"><img src="assets/posters/'+slug+'.jpg" alt="Plakát: '+esc(title)+'" loading="lazy" /></span>';
+  return '<span class="poster typo" aria-hidden="true"><span class="pk">Kino Drahomíra · Kino Čas</span><span class="pt">'+esc(title)+'</span></span>';
+}
+function nextScreening(title){
+  return SCREENINGS.filter(function(x){ return x.title === title; })
+    .sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); })[0];
+}
+function fmtShort(ds){ var d=parseDate(ds); return DOW[d.getDay()].slice(0,2)+" "+d.getDate()+". "+(d.getMonth()+1)+"."; }
+
+/* ================= Pomocné ================= */
+var DOW = ["neděle","pondělí","úterý","středa","čtvrtek","pátek","sobota"];
+var MONTHS = ["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"];
+var MONTHS_NOM = ["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"];
+function parseDate(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmtDay(s){ var d=parseDate(s); return DOW[d.getDay()]+" "+d.getDate()+". "+MONTHS[d.getMonth()]+" "+d.getFullYear(); }
+function todayIso(){ return iso(new Date()); }
+function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+
+function programmeDates(){
+  var dates = [];
+  SCREENINGS.forEach(function(x){ if (dates.indexOf(x.date) === -1) dates.push(x.date); });
+  return dates.sort();
+}
+var state = {
+  view: "program",
+  programFilter: "all",
+  category: "all",
+  search: "",
+  calFilter: "all",
+  calYear: 2026, calMonth: 11,
+  selected: null,
+  feedDate: null
+};
+(function initSelected(){
+  var t = todayIso();
+  var dates = programmeDates();
+  var upcoming = dates.filter(function(ds){ return ds >= t; });
+  state.feedDate = upcoming.length ? upcoming[0] : t;
+  state.selected = state.feedDate;
+  var d = parseDate(state.selected);
+  state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
+})();
+function renderProgrammeVerified(){
+  var dates = programmeDates();
+  var latest = dates.length ? fmtDay(dates[dates.length - 1]) : "další termíny zatím nejsou zveřejněné";
+  var count = SCREENINGS.length;
+  var word = count === 1 ? "nadcházející projekce a akce" :
+    count < 5 ? "nadcházející projekce a akce" : "nadcházejících projekcí a akcí";
+  var badge = document.getElementById("programme-verified");
+  if (badge) badge.textContent = "Program ověřen " + PROGRAMME_VERIFIED_AT + " · " +
+    count + " " + word + (dates.length ? " do " + latest : "");
+  var footer = document.getElementById("programme-verified-footer");
+  if (footer) footer.textContent = "Program ověřen " + PROGRAMME_VERIFIED_AT +
+    " z oficiálních webů kin · " + count + " " + word +
+    (dates.length ? " do " + latest + "." : ".");
+}
+
+/* ================= Karty projekcí ================= */
+function screeningCard(s){
+  var c = CINEMAS[s.cinema];
+  var meta = "";
+  if (s.version) meta += "<span>"+esc(s.version)+"</span>";
+  if (isCultural(s)) meta += '<span class="culture-badge">Kulturní akce</span>';
+  else if (s.note) meta += "<span>"+esc(s.note)+"</span>";
+  if (isSenior(s)) meta += '<span class="senior-badge">Bio senior</span>';
+  if (isKids(s) && /Děti v kině/.test(s.note || "")) meta += '<span class="dabing-badge">Děti v kině</span>';
+  var ua = s.special
+    ? '<span class="ua-flag"><span class="ua" aria-hidden="true"><i></i><i></i></span>Promítání v ukrajinštině · Показ українською</span>'
+    : "";
+  return '<article class="screening'+(s.special?" special":"")+'" data-detail="'+s.id+'" tabindex="0" role="button" '+
+    'aria-label="Detail: '+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+' v '+esc(s.time)+'">'+
+    posterHtml(s.title)+
+    '<div class="body"><div class="time-row"><span class="t">'+esc(s.time)+'</span>'+
+    '<span class="cinema-tag '+(s.cinema==="drahomira"?"d":"c")+'">'+esc(c.name)+'</span></div>'+
+    '<h3>'+esc(s.title)+'</h3>'+
+    (meta ? '<div class="meta">'+meta+'</div>' : '') + ua +
+    (s.ticketUrl
+      ? '<a class="ticket-btn" href="'+esc(s.ticketUrl)+'" target="_blank" rel="noopener" data-ticket '+
+        'aria-label="Zakoupit vstupenky na '+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+' v '+esc(s.time)+'">Zakoupit vstupenky '
+      : '<span class="ticket-btn ticket-none">Vstupenky na pokladně')+
+    (s.ticketUrl ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>' : '</span>')+
+    '</div></article>';
+}
+
+/* Velká filmová karta hlavního feedu */
+function artHtml(s, eager){
+  var slug = POSTERS[s.title];
+  if (slug) return '<span class="art"><img src="assets/posters/'+slug+'.jpg" alt="Plakát: '+esc(s.title)+'" '+(eager?'':'loading="lazy" ')+'/></span>';
+  return '<span class="art typo" aria-hidden="true"><span class="big">'+esc(s.title)+'</span></span>';
+}
+function badgesFor(s){
+  var badges = "";
+  if (isCultural(s)) badges += "<span>Kulturní akce</span>";
+  if (isSenior(s)) badges += '<span class="senior">Bio senior</span>';
+  if (isKids(s)) badges += "<span>Děti v kině</span>";
+  if (s.note && !isCultural(s) && !/senior|Děti v kině/i.test(s.note)) badges += "<span>"+esc(s.note)+"</span>";
+  return badges;
+}
+function metaLineFor(s){
+  /* Jen údaje, které v oficiálních datech opravdu jsou: formát • verze. */
+  return s.version ? esc(s.version).replace(/,\s*/g, " • ") : "";
+}
+function uaHtml(s){
+  return s.special
+    ? '<span class="ua-flag"><span class="ua" aria-hidden="true"><i></i><i></i></span>Promítání v ukrajinštině · Показ українською</span>'
+    : "";
+}
+function buyButtonHtml(s){
+  var c = CINEMAS[s.cinema];
+  return s.ticketUrl
+    ? '<a class="btn-zakoupit" href="'+esc(s.ticketUrl)+'" target="_blank" rel="noopener" data-ticket '+
+      'aria-label="Zakoupit vstupenky na '+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+' v '+esc(s.time)+'">ZAKOUPIT VSTUPENKY</a>'
+    : '<span class="btn-zakoupit none">VSTUPENKY NA POKLADNĚ</span>';
+}
+/* Velká filmová karta: jeden film v jednom kině, časy jako přepínatelné čipy.
+   Velké tlačítko vždy vede na přesnou vybranou projekci. */
+function immersiveCard(group, idx){
+  var s = group.list[0];
+  var c = CINEMAS[s.cinema];
+  var d = parseDate(s.date);
+  var chips = group.list.map(function(x){
+    return '<button type="button" class="hero-time-chip" data-time-chip="'+x.id+'" aria-pressed="'+(x.id === s.id)+'" '+
+      'aria-label="Čas projekce '+esc(x.time)+'">'+esc(x.time)+'</button>';
+  }).join("");
+  return '<article class="hero-card" data-card data-detail="'+s.id+'" aria-label="'+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+'">'+
+    artHtml(s, idx < 2)+
+    '<div class="hero-top"><span class="hero-cinema"><span class="cdot '+(s.cinema==="drahomira"?"d":"c")+'"></span>'+esc(c.name)+'</span></div>'+
+    '<div class="hero-body">'+
+    '<div class="hero-badges" data-card-badges>'+badgesFor(s)+'</div>'+
+    '<h3>'+esc(s.title)+'</h3>'+
+    '<p class="hero-meta-line" data-card-meta>'+metaLineFor(s)+'</p>'+
+    '<p class="hero-meta">'+esc(DOW[d.getDay()].charAt(0).toUpperCase()+DOW[d.getDay()].slice(1))+" "+d.getDate()+". "+MONTHS[d.getMonth()]+' · '+esc(c.address.split(",")[0])+', Karlovy Vary</p>'+
+    '<div class="hero-ua" data-card-ua>'+uaHtml(s)+'</div>'+
+    '<div class="hero-times" role="group" aria-label="Časy projekce: '+esc(s.title)+'">'+chips+'</div>'+
+    '<div class="hero-actions" data-card-actions>'+buyButtonHtml(s)+'</div>'+
+    '</div></article>';
+}
+function bindTimeChips(root){
+  root.querySelectorAll("[data-time-chip]").forEach(function(chip){
+    chip.addEventListener("click", function(e){
+      e.stopPropagation();
+      var x = SCREENINGS[+chip.getAttribute("data-time-chip")]; if (!x) return;
+      var card = chip.closest("[data-card]"); if (!card) return;
+      card.setAttribute("data-detail", x.id);
+      card.setAttribute("aria-label", x.title+", "+CINEMAS[x.cinema].name+", "+fmtDay(x.date)+" v "+x.time);
+      card.querySelectorAll("[data-time-chip]").forEach(function(ch){
+        ch.setAttribute("aria-pressed", ch === chip ? "true" : "false");
+      });
+      card.querySelector("[data-card-badges]").innerHTML = badgesFor(x);
+      card.querySelector("[data-card-meta]").innerHTML = metaLineFor(x);
+      card.querySelector("[data-card-ua]").innerHTML = uaHtml(x);
+      card.querySelector("[data-card-actions]").innerHTML = buyButtonHtml(x);
+    });
+  });
+}
+function bindCards(root){
+  root.querySelectorAll("[data-detail]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      if (e.target.closest("[data-ticket]")) return;
+      if (e.target.closest("[data-time-chip]")) return;
+      openDetail(+el.getAttribute("data-detail"));
+    });
+    if (el.getAttribute("role") === "button"){
+      el.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openDetail(+el.getAttribute("data-detail")); }
+      });
+    }
+  });
+}
+
+/* ================= Program ================= */
+function renderProgram(){
+  var q = norm(state.search.trim());
+  var list = SCREENINGS.filter(function(s){
+    if (state.programFilter !== "all" && s.cinema !== state.programFilter) return false;
+    if (!inCategory(s, state.category)) return false;
+    if (q && norm(s.title+" "+CINEMAS[s.cinema].name+" "+s.version+" "+s.note).indexOf(q) === -1) return false;
+    return true;
+  }).sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
+
+  var box = document.getElementById("program-list");
+  if (!list.length){
+    box.innerHTML = '<div class="empty"><strong>Nic jsme nenašli</strong>Zkuste jiný název, nebo si vyberte obě kina. Aktuální program najdete i na '+
+      '<a href="https://www.kinodrahomira.cz/" target="_blank" rel="noopener">kinodrahomira.cz</a> a '+
+      '<a href="https://www.kinocas.eu/" target="_blank" rel="noopener">kinocas.eu</a>.</div>';
+    return;
+  }
+  var today = todayIso();
+  var tomorrow = iso(new Date(Date.now() + 864e5));
+  var html = "", lastDate = "";
+  list.forEach(function(s){
+    if (s.date !== lastDate){
+      if (lastDate) html += "</div></div>";
+      var d = parseDate(s.date);
+      var badge = s.date === today ? '<span class="badge-today">Dnes</span>'
+        : s.date === tomorrow ? '<span class="badge-tomorrow">Zítra</span>' : "";
+      html += '<div class="day-group" id="day-'+s.date+'"><div class="day-head"><span class="dow">'+DOW[d.getDay()]+'</span>'+
+        '<span class="dnum">'+d.getDate()+". "+MONTHS[d.getMonth()]+" "+d.getFullYear()+'</span>'+badge+
+        '</div><div class="cards">';
+      lastDate = s.date;
+    }
+    html += screeningCard(s);
+  });
+  html += "</div></div>";
+  box.innerHTML = html;
+  bindCards(box);
+}
+
+var DOW_SHORT = ["NE","PO","ÚT","ST","ČT","PÁ","SO"];
+var MON_SHORT = ["LED","ÚNO","BŘE","DUB","KVĚ","ČER","ČVC","SRP","ZÁŘ","ŘÍJ","LIS","PRO"];
+function centerStrip(){
+  var stripEl = document.getElementById("date-strip");
+  if (!stripEl) return;
+  var sel = stripEl.querySelector('[data-feed-day="'+state.feedDate+'"]');
+  if (!sel) return;
+  var target = sel.offsetLeft - (stripEl.clientWidth - sel.offsetWidth) / 2;
+  stripEl.scrollLeft = Math.max(0, target);
+}
+function renderDateStrip(){
+  /* Pruh pokrývá všechny dny od dneška do posledního zveřejněného dne programu. */
+  var dates = programmeDates();
+  var startIso = todayIso();
+  var endIso = dates.length ? dates[dates.length - 1] : startIso;
+  if (endIso < startIso) endIso = startIso;
+  var start = parseDate(startIso);
+  var total = Math.round((parseDate(endIso) - start) / 864e5);
+  var html = "";
+  for (var i = 0; i <= total; i++){
+    var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    var ds = iso(d);
+    var count = SCREENINGS.filter(function(x){
+      return x.date === ds && (state.programFilter === "all" || x.cinema === state.programFilter);
+    }).length;
+    var isToday = ds === startIso;
+    html += '<button class="date-cell'+(isToday ? " today" : "")+'" type="button" data-feed-day="'+ds+'" aria-pressed="'+(ds === state.feedDate)+'" '+
+      'aria-label="'+esc(fmtDay(ds))+(isToday ? ", dnes" : "")+(count ? ", "+count+" projekcí a akcí" : ", bez programu")+'">'+
+      (isToday ? '<span class="today-tag" aria-hidden="true">Dnes</span>' : '')+
+      '<span class="dow">'+DOW_SHORT[d.getDay()]+'</span>'+
+      '<span class="dnum">'+d.getDate()+'</span>'+
+      '<span class="mon">'+MON_SHORT[d.getMonth()]+'</span>'+
+      '<span class="has'+(count ? "" : " none")+'" aria-hidden="true"></span></button>';
+  }
+  html += '<button class="date-cell cal-open" type="button" id="strip-calendar" aria-label="Otevřít celý kalendář">'+
+    '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+
+    '<span class="mon">KALENDÁŘ</span></button>';
+  var stripEl = document.getElementById("date-strip");
+  stripEl.innerHTML = html;
+  stripEl.querySelectorAll("[data-feed-day]").forEach(function(el){
+    el.addEventListener("click", function(){
+      state.feedDate = el.getAttribute("data-feed-day");
+      renderDateStrip();
+      renderFeed();
+    });
+  });
+  document.getElementById("strip-calendar").addEventListener("click", function(){
+    state.selected = state.feedDate;
+    var d = parseDate(state.selected);
+    state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
+    renderCalendar();
+    showView("kalendar", "kalendar");
+  });
+  centerStrip();
+}
+
+/* ================= Kalendář ================= */
+function dayScreenings(dateIso, filter){
+  return SCREENINGS.filter(function(s){
+    return s.date === dateIso && matchesCalFilter(s, filter);
+  }).sort(function(a,b){ return a.time.localeCompare(b.time); });
+}
+function renderCalendar(){
+  var y = state.calYear, m = state.calMonth;
+  document.getElementById("cal-title").textContent = MONTHS_NOM[m] + " " + y;
+  var first = new Date(y, m, 1);
+  var startOffset = (first.getDay() + 6) % 7; /* pondělí = 0 */
+  var start = new Date(y, m, 1 - startOffset);
+  var today = todayIso();
+  var html = ["Po","Út","St","Čt","Pá","So","Ne"].map(function(d){
+    return '<div class="cal-dow" aria-hidden="true">'+d+'</div>';
+  }).join("");
+  for (var i = 0; i < 42; i++){
+    var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    var dIso = iso(d);
+    var items = dayScreenings(dIso, state.calFilter);
+    var hasD = items.some(function(s){ return s.cinema === "drahomira"; });
+    var hasC = items.some(function(s){ return s.cinema === "cas"; });
+    var dots = (hasD ? '<i class="d"></i>' : "") + (hasC ? '<i class="c"></i>' : "");
+    var cls = "cal-day" + (d.getMonth() !== m ? " other" : "") +
+      (dIso === today ? " is-today" : "") + (dIso === state.selected ? " selected" : "");
+    var label = fmtDay(dIso) + (items.length ? ", " + items.length + " projekcí a akcí" : ", bez programu");
+    html += '<button type="button" class="'+cls+'" data-date="'+dIso+'" aria-label="'+esc(label)+'"'+
+      (dIso === state.selected ? ' aria-current="date"' : "")+'>'+
+      '<span class="num">'+d.getDate()+'</span>'+
+      '<span class="dots">'+dots+(items.length ? '<span class="count">'+items.length+'</span>' : "")+'</span></button>';
+  }
+  var grid = document.getElementById("cal-grid");
+  grid.innerHTML = html;
+  grid.querySelectorAll("[data-date]").forEach(function(el){
+    el.addEventListener("click", function(){
+      state.selected = el.getAttribute("data-date");
+      var d = parseDate(state.selected);
+      state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
+      /* Vybraný den se promítne i do programu a datového pruhu. */
+      state.feedDate = state.selected;
+      renderDateStrip();
+      renderFeed();
+      renderCalendar();
+    });
+  });
+  renderAgenda();
+}
+function renderAgenda(){
+  var items = dayScreenings(state.selected, state.calFilter);
+  var box = document.getElementById("agenda");
+  var head = '<h3 class="agenda-head">'+esc(fmtDay(state.selected))+'</h3>';
+  if (!items.length){
+    box.innerHTML = head + '<p class="agenda-sub">Pro tento den tu zatím nic nemáme.</p>'+
+      '<div class="empty"><strong>Žádné projekce</strong>Vyberte prosím jiné datum v kalendáři. Nejnovější program najdete na '+
+      '<a href="https://www.kinodrahomira.cz/" target="_blank" rel="noopener">kinodrahomira.cz</a> a '+
+      '<a href="https://www.kinocas.eu/" target="_blank" rel="noopener">kinocas.eu</a>.</div>';
+    return;
+  }
+  var word = items.length === 1 ? "projekce a akce" : (items.length < 5 ? "projekce a akce" : "projekcí a akcí");
+  box.innerHTML = head + '<p class="agenda-sub">'+items.length+" "+word+
+    (state.calFilter === "all" ? " v obou kinech" :
+      state.calFilter === "kulturni" ? " · Kulturní akce" :
+      state.calFilter === "senior" ? " · Bio senior" :
+      state.calFilter === "kids" ? " · Děti v kině" : " · "+CINEMAS[state.calFilter].name)+'</p>'+
+    '<div class="cards">'+items.map(screeningCard).join("")+'</div>';
+  bindCards(box);
+}
+
+/* ================= Partner: Agentura VLNY ================= */
+var vlnyFilter = "all";
+function vlnyUpcoming(){
+  var t = todayIso();
+  return VLNY_EVENTS.filter(function(x){ return x[0] >= t; });
+}
+function vlnyCard(x){
+  /* Tlačítko vede na ověřený prodej vstupenek konkrétní akce (x[6]).
+     Akce bez ověřeného prodeje mají jen poctivé „Info u partnera" na hlavní web
+     Agentury VLNY – detailní odkazy /akce/<id> se jako vstupenky nepoužívají. */
+  var ticket = x[6]
+    ? '<div class="vlny-ticket"><a href="'+esc(x[6])+'" target="_blank" rel="noopener" aria-label="Koupit vstupenky na akci '+esc(x[2])+'">Koupit vstupenky ›</a></div>'
+    : '<div class="vlny-ticket"><a class="vlny-info" href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener" aria-label="Informace o akci '+esc(x[2])+' u partnera Agentura VLNY">Info u partnera ›</a></div>';
+  return '<article class="vlny-card">'+
+    '<div class="vlny-art"><img src="assets/vlny/'+x[4]+'.jpg" alt="Plakát akce: '+esc(x[2])+'" loading="lazy" />'+
+    '<span class="vlny-badge">Partner • Agentura VLNY</span>'+
+    '<span class="vlny-date-pill">'+esc(x[1])+'</span></div>'+
+    '<div class="vlny-body"><h3>'+esc(x[2])+'</h3>'+
+    '<p class="vlny-venue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>'+esc(x[3])+'</span></p>'+
+    (x[5]
+      ? '<span class="vlny-where cinema">Partnerská akce v našem kině</span>'
+      : '<span class="vlny-where external">Partnerská akce mimo naše kina</span>')+
+    ticket+
+    '</div></article>';
+}
+function renderVlny(){
+  var items = vlnyUpcoming().filter(function(x){
+    if (vlnyFilter === "cinema") return !!x[5];
+    if (vlnyFilter === "external") return !x[5];
+    return true;
+  });
+  document.getElementById("vlny-count").textContent =
+    items.length + (items.length === 1 ? " partnerská akce" : (items.length < 5 ? " partnerské akce" : " partnerských akcí")) +
+    (vlnyFilter === "cinema" ? " v Kino Čas a Kino Drahomíra" :
+     vlnyFilter === "external" ? " na dalších místech partnera" : " · prosinec 2026 až srpen 2027");
+  document.getElementById("vlny-list").innerHTML = items.length
+    ? items.map(vlnyCard).join("")
+    : '<div class="empty"><strong>Další akce Agentury VLNY právě chystáme</strong>Nejnovější nabídku najdete na vlny-musicag.cz.</div>';
+  document.getElementById("vlny-home-list").innerHTML = vlnyUpcoming().slice(0, 4).map(vlnyCard).join("");
+}
+document.querySelectorAll("[data-vlny-filter]").forEach(function(el){
+  el.addEventListener("click", function(){
+    vlnyFilter = el.getAttribute("data-vlny-filter");
+    document.querySelectorAll("[data-vlny-filter]").forEach(function(c){
+      c.setAttribute("aria-pressed", c === el ? "true" : "false");
+    });
+    renderVlny();
+  });
+});
+
+/* ================= Soutěže ================= */
+function renderCompetitions(){
+  var box = document.getElementById("comp-list");
+  if (!COMPETITIONS.length){
+    box.innerHTML =
+      '<div class="comp-hero">'+
+      '<div class="trophy" aria-hidden="true"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></div>'+
+      '<h3>Další soutěž právě chystáme</h3>'+
+      '<p>Právě teď žádná soutěž neběží. Až novou vyhlásíme, najdete ji tady. Mezitím si vyberte z aktuálního programu — a k filmu si dejte Popcorn menu za 100 Kč.</p>'+
+      '<button class="btn-light" type="button" data-goto="program">Zobrazit program</button>'+
+      '</div>';
+  } else {
+    box.innerHTML = COMPETITIONS.map(function(k){
+      return '<article class="comp-card"><h3>'+esc(k.title)+'</h3>'+
+        (k.prize ? '<p class="comp-prize">Výhra: '+esc(k.prize)+'</p>' : '')+
+        (k.description ? '<p>'+esc(k.description)+'</p>' : '')+
+        (k.howToEnter ? '<p><strong>Jak se zapojit:</strong> '+esc(k.howToEnter)+'</p>' : '')+
+        (k.endsAt ? '<p><strong>Soutěž běží do:</strong> '+esc(fmtDay(k.endsAt))+'</p>' : '')+
+        (k.entryUrl ? '<p><a class="btn-dark" href="'+esc(k.entryUrl)+'" target="_blank" rel="noopener">Zapojit se do soutěže</a></p>' : '')+
+        '</article>';
+    }).join("");
+  }
+  box.querySelectorAll("[data-goto]").forEach(function(el){
+    el.addEventListener("click", function(){ showView(el.getAttribute("data-goto")); });
+  });
+}
+
+/* ================= Detail ================= */
+function openDetail(id){
+  var s = SCREENINGS[id]; if (!s) return;
+  var c = CINEMAS[s.cinema];
+  var rows =
+    '<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>'+esc(fmtDay(s.date).charAt(0).toUpperCase()+fmtDay(s.date).slice(1))+' v '+esc(s.time)+'</span></div>'+
+    '<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>'+esc(c.name)+' · '+esc(c.address)+'</span></div>';
+  if (s.version) rows += '<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span>'+esc(s.version)+'</span></div>';
+  if (s.note) rows += '<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>'+esc(s.note)+'</span></div>';
+  if (s.special) rows += '<div><span class="ua-flag" style="margin-top:0"><span class="ua" aria-hidden="true"><i></i><i></i></span>Promítání v ukrajinštině · Показ українською мовою</span></div>';
+
+  var sameTitle = SCREENINGS.filter(function(x){ return x.title === s.title; })
+    .sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
+  var nextHtml = sameTitle.length > 1
+    ? '<div class="detail-next"><h4>Další časy tohoto titulu</h4><div class="next-chips">'+
+      sameTitle.map(function(x){
+        return '<button type="button" class="next-chip" data-next="'+x.id+'" aria-pressed="'+(x.id===s.id)+'">'+
+          esc(fmtShort(x.date))+" "+esc(x.time)+" · "+esc(CINEMAS[x.cinema].short)+'</button>';
+      }).join("")+'</div></div>' : "";
+  var slug = POSTERS[s.title];
+  var heroArt = slug
+    ? '<div class="detail-hero"><img src="assets/posters/'+slug+'.jpg" alt="Plakát: '+esc(s.title)+'" />'
+    : '<div class="detail-hero typo"><span class="big">'+esc(s.title)+'</span>';
+  document.getElementById("detail-body").innerHTML =
+    heroArt +
+    '<span class="hero-cinema"><span class="cdot '+(s.cinema==="drahomira"?"d":"c")+'"></span>'+esc(c.name)+'</span></div>'+
+    '<div class="dialog-body">'+
+    '<div class="detail-time">'+esc(s.time)+'</div>'+
+    '<h3 class="detail-title" id="detail-title">'+esc(s.title)+'</h3>'+
+    '<div class="detail-rows">'+rows+'</div>'+
+    '<button class="detail-offer" type="button" data-open-voucher><div class="price">100 Kč</div><div><strong>Popcorn menu</strong><span>3 l popcorn + nápoj · otevřít voucher</span></div></button>'+
+    '<div class="detail-actions">'+
+      (s.ticketUrl
+        ? '<a class="btn-dark" href="'+esc(s.ticketUrl)+'" target="_blank" rel="noopener">ZAKOUPIT VSTUPENKY</a>'
+        : '<span class="btn-dark" aria-disabled="true">Vstupenky na pokladně kina</span>')+
+      '<a class="btn-ghost" href="'+c.map+'" target="_blank" rel="noopener">Mapa a cesta</a>'+
+    '</div>'+nextHtml+'</div>';
+  document.querySelectorAll("[data-next]").forEach(function(el){
+    el.addEventListener("click", function(){ openDetail(+el.getAttribute("data-next")); });
+  });
+  var voucherBtn = document.querySelector("[data-open-voucher]");
+  if (voucherBtn) voucherBtn.addEventListener("click", function(){
+    closeModal(document.getElementById("detail-dialog"));
+    showView("vouchery");
+  });
+  openModal("detail-dialog");
+}
+
+/* ================= Navigace ================= */
+function showView(view, navKey, scrollId){
+  state.view = view;
+  ["program","kalendar","vlny","vouchery","souteze"].forEach(function(v){
+    document.getElementById("view-"+v).hidden = v !== view;
+  });
+  /* Přilepený datový pruh patří jen na obrazovku Program. */
+  var stripBar = document.getElementById("strip-bar");
+  if (stripBar) stripBar.hidden = view !== "program";
+  if (view === "program") requestAnimationFrame(centerStrip);
+  document.querySelectorAll(".tab[data-view]").forEach(function(el){
+    el.setAttribute("aria-selected", el.getAttribute("data-view") === view ? "true" : "false");
+  });
+  var activeNav = navKey || (view === "program" ? "moje" : view);
+  document.querySelectorAll(".bottomnav [data-nav]").forEach(function(el){
+    el.setAttribute("aria-selected", el.getAttribute("data-nav") === activeNav ? "true" : "false");
+  });
+  if (location.hash !== "#"+view) history.replaceState(null, "", "#"+view);
+  if (scrollId){
+    var target = document.getElementById(scrollId);
+    if (target){ target.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  }
+  document.documentElement.style.scrollBehavior = "auto";
+  window.scrollTo({ top: 0, behavior: "instant" });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  requestAnimationFrame(function(){ document.documentElement.style.scrollBehavior = ""; });
+}
+document.querySelectorAll("[data-view]").forEach(function(el){
+  el.addEventListener("click", function(){
+    showView(el.getAttribute("data-view"), el.getAttribute("data-nav"), el.getAttribute("data-scroll"));
+  });
+});
+document.querySelectorAll("[data-more]").forEach(function(el){
+  el.addEventListener("click", function(){ openModal("more-dialog"); });
+});
+
+/* Výběr kina v hlavičce – řídí feed, program i kalendář */
+var CINEMA_ADDRESSES = {
+  all: "Karlovy Vary · Vítězná 50 + T. G. Masaryka 541/3",
+  drahomira: "Kino Drahomíra · Vítězná 50, Karlovy Vary",
+  cas: "Kino Čas · T. G. Masaryka 541/3, Karlovy Vary"
+};
+function setCinema(value){
+  state.programFilter = value;
+  state.calFilter = value;
+  document.querySelectorAll("[data-cinema-select]").forEach(function(el){
+    el.setAttribute("aria-pressed", el.getAttribute("data-cinema-select") === value ? "true" : "false");
+  });
+  ["program-chips","cal-chips"].forEach(function(id){
+    document.querySelectorAll("#"+id+" .chip").forEach(function(el){
+      el.setAttribute("aria-pressed", el.getAttribute("data-filter") === value ? "true" : "false");
+    });
+  });
+  document.getElementById("cinema-address").textContent = CINEMA_ADDRESSES[value];
+  renderDateStrip();
+  renderFeed();
+  renderProgram();
+  renderCalendar();
+}
+document.querySelectorAll("[data-cinema-select]").forEach(function(el){
+  el.addEventListener("click", function(){ setCinema(el.getAttribute("data-cinema-select")); });
+});
+
+/* Filtry */
+function bindChips(id, key, render){
+  document.querySelectorAll("#"+id+" .chip").forEach(function(el){
+    el.addEventListener("click", function(){
+      var value = el.getAttribute("data-filter");
+      if (["all","drahomira","cas"].indexOf(value) !== -1){ setCinema(value); return; }
+      state[key] = value;
+      document.querySelectorAll("#"+id+" .chip").forEach(function(c){
+        c.setAttribute("aria-pressed", c === el ? "true" : "false");
+      });
+      render();
+    });
+  });
+}
+bindChips("program-chips", "programFilter", renderProgram);
+bindChips("cal-chips", "calFilter", renderCalendar);
+document.getElementById("search").addEventListener("input", function(e){
+  state.search = e.target.value; renderProgram();
+});
+
+/* Kalendář – ovládání */
+document.getElementById("cal-prev").addEventListener("click", function(){
+  state.calMonth--; if (state.calMonth < 0){ state.calMonth = 11; state.calYear--; }
+  renderCalendar();
+});
+document.getElementById("cal-next").addEventListener("click", function(){
+  state.calMonth++; if (state.calMonth > 11){ state.calMonth = 0; state.calYear++; }
+  renderCalendar();
+});
+document.getElementById("cal-today").addEventListener("click", function(){
+  var d = new Date();
+  state.calYear = d.getFullYear(); state.calMonth = d.getMonth(); state.selected = iso(d);
+  state.feedDate = state.selected;
+  renderDateStrip();
+  renderFeed();
+  renderCalendar();
+});
+
+/* ================= Instalace =================
+   Důležité: uvnitř Muse/Facebooku (in-app prohlížeč, iframe) systémová
+   instalace nefunguje – proto návod vždy vede přes Chrome/Safari a kopii odkazu. */
+var PUBLIC_APP_URL = "https://marianstycha.github.io/karlovarska-kina/?install=1";
+var deferredInstall = null;
+var installDone = false;
+
+function isStandalone(){
+  return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+function installContext(){
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var inAppName = "";
+  if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)) inAppName = "Facebooku";
+  else if (/Instagram/i.test(ua)) inAppName = "Instagramu";
+  else if (/Messenger/i.test(ua)) inAppName = "Messengeru";
+  else if (/TikTok|musical_ly/i.test(ua)) inAppName = "TikToku";
+  else if (/WhatsApp/i.test(ua)) inAppName = "WhatsAppu";
+  else if (/Telegram/i.test(ua)) inAppName = "Telegramu";
+  else if (/Line\//i.test(ua)) inAppName = "LINE";
+  else if (/;\s*wv\)/i.test(ua)) inAppName = "jiné aplikace";
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  var isSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+  var isChrome = isAndroid && /Chrome\//i.test(ua) && !inAppName;
+  return { isIOS:isIOS, isAndroid:isAndroid, inAppName:inAppName, framed:framed,
+           isSafari:isSafari, isChrome:isChrome };
+}
+
+function applyInstallLabels(){
+  var ctx = installContext();
+  var standalone = installDone || isStandalone();
+  var main = "Stáhnout do mobilu";
+  var sub = "Ikona na ploše jako appka · zdarma · bez registrace";
+  var short = "Stáhnout";
+  var moreSub = "Ikona na ploše jako appka · zdarma · návod krok za krokem";
+  var title = "Stáhnout do mobilu";
+  var lead = "Kina budete mít na ploše telefonu jako appku. Zdarma, bez registrace a bez obchodu s aplikacemi.";
+  var note = "<strong>Po instalaci</strong> se na ploše telefonu objeví ikona kin. Klepnutím na ni se program otevře jako běžná appka.";
+
+  if (standalone){
+    main = "Máte kina na ploše";
+    sub = "Program máte uložený jako appku";
+    short = "Na ploše";
+    moreSub = "Ikona kin je na ploše telefonu";
+    title = "Máte kina na ploše";
+    lead = "Program máte uložený jako appku. Ikonu kin najdete na ploše telefonu.";
+  } else if (ctx.isIOS){
+    main = "Přidat na plochu iPhonu";
+    short = "Na plochu";
+    title = "Přidat na plochu iPhonu";
+    lead = "Na iPhonu se nic nestahuje z App Store. V Safari si vytvoříte ikonu „Kina KV“ na ploše a program se pak otevře jako appka. Zdarma a bez registrace.";
+    note = "<strong>Po přidání</strong> se na ploše iPhonu objeví ikona „Kina KV“. Klepnutím na ni se program otevře jako běžná appka.";
+    if (ctx.inAppName){
+      sub = "Nejdřív otevřete odkaz v Safari · návod krok za krokem";
+      moreSub = "Nejdřív zkopírovat odkaz a otevřít v Safari";
+    } else if (!ctx.isSafari){
+      sub = "Nejdřív otevřete odkaz v Safari · návod krok za krokem";
+      moreSub = "Funguje v Safari · návod krok za krokem";
+    } else {
+      sub = "Safari → Sdílet → Přidat na plochu · zdarma";
+      moreSub = "Safari → Sdílet → Přidat na plochu · návod krok za krokem";
+    }
+  } else if (deferredInstall && !ctx.inAppName){
+    sub = "Klepněte a potvrďte instalaci · zdarma";
+  }
+
+  document.querySelectorAll("[data-install-main]").forEach(function(el){ el.textContent = main; });
+  document.querySelectorAll("[data-install-sub]").forEach(function(el){ el.textContent = sub; });
+  document.querySelectorAll("[data-install-short]").forEach(function(el){ el.textContent = short; });
+  document.querySelectorAll("[data-install-more-sub]").forEach(function(el){ el.textContent = moreSub; });
+  document.querySelectorAll(".install-icon-download").forEach(function(el){ el.hidden = ctx.isIOS; });
+  document.querySelectorAll(".install-icon-share").forEach(function(el){ el.hidden = !ctx.isIOS; });
+
+  var introBtn = document.querySelector(".intro-install");
+  if (introBtn) introBtn.setAttribute("aria-label", main + " – " + sub);
+  var titleEl = document.getElementById("install-title");
+  if (titleEl) titleEl.textContent = title;
+  var leadEl = document.getElementById("install-lead");
+  if (leadEl) leadEl.textContent = lead;
+  var noteEl = document.getElementById("install-note");
+  if (noteEl) noteEl.innerHTML = note;
+
+  var iosOpen = document.getElementById("ios-step-open");
+  if (iosOpen){
+    iosOpen.innerHTML = ctx.isIOS && ctx.isSafari && !ctx.inAppName
+      ? "<strong>Jste v Safari – zůstaňte na této stránce.</strong><small>Další krok uděláte přímo v panelu Safari.</small>"
+      : "<strong>Otevřete tento odkaz v Safari.</strong><small>Ne uvnitř Muse, Facebooku ani jiné aplikace. Pomůže tlačítko „Zkopírovat odkaz“ níže.</small>";
+  }
+  var copyHelp = document.getElementById("copy-help");
+  if (copyHelp){
+    copyHelp.innerHTML = ctx.isIOS
+      ? "Zkopírujte odkaz, otevřete <strong style=\"color:#fff\">Safari</strong>, vložte ho do adresního řádku a pokračujte podle kroků výše."
+      : "Zkopírujte odkaz, otevřete <strong style=\"color:#fff\">Chrome</strong> (Android) nebo <strong style=\"color:#fff\">Safari</strong> (iPhone), vložte ho do adresního řádku a pokračujte podle kroků výše.";
+  }
+  return ctx;
+}
+
+function renderInstallSheet(){
+  var ctx = applyInstallLabels();
+  var status = document.getElementById("install-status");
+  var nativeBtn = document.getElementById("btn-native-install");
+  var manual = document.getElementById("install-manual");
+  var note = document.getElementById("install-note");
+  var android = document.getElementById("install-android");
+  var ios = document.getElementById("install-ios");
+  var other = document.getElementById("install-other");
+  var otherSlot = document.getElementById("install-other-slot");
+  var otherSummary = document.getElementById("install-other-summary");
+  var stepsBox = document.getElementById("install-steps-box");
+
+  /* Vrátit oba návody na výchozí místo (při opakovaném otevření). */
+  if (android.parentNode !== stepsBox) stepsBox.appendChild(android);
+  if (ios.parentNode !== stepsBox) stepsBox.appendChild(ios);
+  android.hidden = false; ios.hidden = false; other.hidden = true; other.open = false;
+  status.hidden = true; status.className = "install-status";
+  nativeBtn.hidden = true; manual.hidden = false; note.hidden = false;
+
+  if (installDone || isStandalone()){
+    status.hidden = false;
+    status.className = "install-status success";
+    status.innerHTML = "<strong>Hotovo – kina máte na ploše ✓</strong>" +
+      "Ikonu „Kina KV“ najdete na ploše telefonu. Klepnutím na ni se program otevře jako běžná appka.";
+    manual.hidden = true;
+    note.hidden = true;
+    return ctx;
+  }
+
+  if (deferredInstall && !ctx.inAppName){
+    nativeBtn.hidden = false;
+    status.hidden = false;
+    status.className = "install-status success";
+    status.innerHTML = "<strong>Telefon instalaci nabízí přímo.</strong>" +
+      "Klepněte na červené tlačítko „Instalovat teď“ a potvrďte. Kdyby se nic nestalo, použijte návod níže.";
+  } else if (ctx.inAppName){
+    status.hidden = false;
+    status.innerHTML = "<strong>Teď jste uvnitř " + ctx.inAppName + " – tady instalace nejde.</strong>" +
+      "Nejdřív zkopírujte odkaz níže a otevřete ho v " +
+      (ctx.isIOS ? "Safari" : "Chrome") + ". Pak pokračujte podle kroků.";
+  } else if (ctx.isIOS && !ctx.isSafari){
+    status.hidden = false;
+    status.innerHTML = "<strong>Na iPhonu přidání na plochu funguje jen v Safari.</strong>" +
+      "Zkopírujte odkaz níže, otevřete Safari, vložte odkaz a pokračujte podle kroků.";
+  } else if (ctx.isIOS && ctx.isSafari){
+    status.hidden = false;
+    status.className = "install-status success";
+    status.innerHTML = "<strong>Jste v Safari – můžete pokračovat.</strong>" +
+      "Klepněte na Sdílet v panelu Safari a potom zvolte „Přidat na plochu“.";
+  } else if (ctx.framed){
+    status.hidden = false;
+    status.innerHTML = "<strong>Když v nabídce prohlížeče neuvidíte „Instalovat aplikaci“,</strong>" +
+      "zkopírujte odkaz níže a otevřete ho přímo v " + (ctx.isIOS ? "Safari" : "Chrome") +
+      " (ne uvnitř Muse ani Facebooku). Pak pokračujte podle kroků.";
+  }
+
+  /* Relevantní návod nahoře, druhý schovaný pod rozbalovačem. */
+  if (ctx.isAndroid){
+    otherSlot.appendChild(ios);
+    otherSummary.textContent = "Mám iPhone – ukázat návod pro Safari";
+    other.hidden = false;
+  } else if (ctx.isIOS){
+    otherSlot.appendChild(android);
+    otherSummary.textContent = "Mám Android – ukázat návod pro Chrome";
+    other.hidden = false;
+  }
+  return ctx;
+}
+
+function openInstallSheet(){
+  renderInstallSheet();
+  var more = document.getElementById("more-dialog");
+  if (more && !more.hidden) more.hidden = true;
+  /* Focus nahoru, aby se návod neotevřel odscrollovaný ke kopírování odkazu. */
+  openModal("install-dialog",
+    (deferredInstall && !installContext().inAppName && !installDone && !isStandalone())
+      ? "#btn-native-install" : "[data-close]");
+  document.getElementById("install-dialog").scrollTop = 0;
+}
+
+function runNativeInstall(){
+  if (!deferredInstall) { openInstallSheet(); return; }
+  var promptEvent = deferredInstall;
+  deferredInstall = null;
+  try {
+    promptEvent["prompt"]();
+  } catch (e) {
+    openInstallSheet();
+    return;
+  }
+  if (promptEvent.userChoice && promptEvent.userChoice.then){
+    promptEvent.userChoice.then(function(choice){
+      if (!choice || choice.outcome !== "accepted"){
+        /* Uživatel nabídku zavřel – ukázat ruční návod, ne mrtvé tlačítko. */
+        openInstallSheet();
+      }
+    }).catch(function(){ openInstallSheet(); });
+  }
+}
+
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredInstall = e;
+  applyInstallLabels();
+  if (!document.getElementById("install-dialog").hidden) renderInstallSheet();
+});
+window.addEventListener("appinstalled", function(){
+  deferredInstall = null;
+  installDone = true;
+  openInstallSheet();
+});
+
+applyInstallLabels();
+document.querySelectorAll("[data-install]").forEach(function(el){
+  el.addEventListener("click", function(){
+    if (installDone || isStandalone()){ openInstallSheet(); return; }
+    if (deferredInstall && !installContext().inAppName){ runNativeInstall(); return; }
+    openInstallSheet();
+  });
+});
+document.getElementById("btn-native-install").addEventListener("click", runNativeInstall);
+
+document.getElementById("btn-copy-link").addEventListener("click", function(){
+  var input = document.getElementById("install-link");
+  var status = document.getElementById("copy-status");
+  var label = document.getElementById("btn-copy-label");
+  function done(){
+    label.textContent = "Zkopírováno ✓";
+    var ctx = installContext();
+    status.textContent = "Odkaz je zkopírovaný. Teď otevřete " +
+      (ctx.isIOS ? "Safari" : "Chrome") +
+      ", klepněte do adresního řádku, vložte odkaz a pokračujte podle kroků výše." +
+      (ctx.isIOS ? " V Safari potom klepněte na Sdílet → Přidat na plochu → Přidat." : "");
+    window.setTimeout(function(){ label.textContent = "Zkopírovat odkaz"; }, 4000);
+  }
+  function fallback(){
+    input.focus(); input.select();
+    try { input.setSelectionRange(0, input.value.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    if (ok) done();
+    else status.textContent = "Odkaz je označený – podržte na něm prst a zvolte „Kopírovat“. Pak ho vložte do Chrome/Safari.";
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(PUBLIC_APP_URL).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+});
+document.getElementById("install-link").addEventListener("click", function(){
+  this.select();
+});
+
+/* Modální panely */
+function openModal(id, focusSelector){
+  var m = document.getElementById(id);
+  m.hidden = false;
+  document.body.style.overflow = "hidden";
+  var target = focusSelector ? m.querySelector(focusSelector) : null;
+  if (!target || target.hidden) target = m.querySelector("[data-close]");
+  if (target) target.focus();
+}
+function closeModal(m){
+  m.hidden = true;
+  if (!document.body.classList.contains("intro-open")) document.body.style.overflow = "";
+}
+document.querySelectorAll(".modal").forEach(function(m){
+  m.querySelectorAll("[data-close]").forEach(function(btn){
+    btn.addEventListener("click", function(){ closeModal(m); });
+  });
+  m.addEventListener("click", function(e){ if (e.target === m) closeModal(m); });
+});
+document.addEventListener("keydown", function(e){
+  if (e.key !== "Escape") return;
+  document.querySelectorAll(".modal:not([hidden])").forEach(closeModal);
+});
+
+
+/* ================= Domovské kategorie ================= */
+function miniCard(title, badge){
+  var n = nextScreening(title); if (!n) return "";
+  var c = CINEMAS[n.cinema];
+  var slug = POSTERS[title];
+  var poster = slug
+    ? '<span class="poster"><img src="assets/posters/'+slug+'.jpg" alt="Plakát: '+esc(title)+'" loading="lazy" />'+
+      '<span class="mini-overlay"><h3>'+esc(title)+'</h3></span></span>'
+    : '<span class="poster typo"><span class="pk">Kino Drahomíra · Kino Čas</span><span class="pt">'+esc(title)+'</span></span>';
+  return '<div class="mini-card">'+
+    '<button type="button" class="mini-main" data-detail="'+n.id+'" aria-label="Detail: '+esc(title)+', nejbližší '+esc(fmtDay(n.date))+' v '+esc(n.time)+', '+esc(c.name)+'">'+
+    (badge ? '<span class="top-badge">'+esc(badge)+'</span>' : '')+
+    poster+
+    '<p class="mini-next"><strong>'+esc(n.time)+'</strong> · '+esc(fmtShort(n.date))+'<br />'+esc(c.name)+'</p>'+
+    (n.version ? '<span class="dabing-badge">'+esc(n.version)+'</span>' : '')+
+    '</button>'+
+    (n.ticketUrl
+      ? '<a class="mini-ticket" href="'+esc(n.ticketUrl)+'" target="_blank" rel="noopener" '+
+        'aria-label="Zakoupit vstupenky na '+esc(title)+', '+esc(c.name)+', '+esc(fmtDay(n.date))+' v '+esc(n.time)+'">Zakoupit vstupenky</a>'
+      : '<span class="mini-ticket ticket-none">Vstupenky na pokladně</span>')+
+    '</div>';
+}
+function renderFeed(){
+  var items = SCREENINGS.filter(function(x){
+    return x.date === state.feedDate &&
+      (state.programFilter === "all" || x.cinema === state.programFilter);
+  }).sort(function(a,b){ return a.time.localeCompare(b.time); });
+  var today = todayIso();
+  var tomorrow = iso(new Date(Date.now() + 864e5));
+  var title = document.getElementById("feed-title");
+  var sub = document.getElementById("feed-sub");
+  title.textContent = state.feedDate === today ? "Dnes v kinech"
+    : state.feedDate === tomorrow ? "Zítra v kinech" : fmtDay(state.feedDate);
+  var scope = state.programFilter === "all" ? "v obou kinech" : "· " + CINEMAS[state.programFilter].name;
+  sub.textContent = items.length
+    ? items.length + (items.length === 1 ? " projekce a akce " : items.length < 5 ? " projekce a akce " : " projekcí a akcí ") + scope
+    : "Tento den " + scope + " nic nehrajeme";
+  var box = document.getElementById("feed-list");
+  if (!items.length){
+    var next = programmeDates().filter(function(ds){
+      return ds > state.feedDate && SCREENINGS.some(function(x){
+        return x.date === ds && (state.programFilter === "all" || x.cinema === state.programFilter);
+      });
+    })[0];
+    box.innerHTML = '<div class="empty"><strong>Tento den máme zavřeno</strong>'+
+      'Vyberte si jiný den v pruhu nahoře, nebo mrkněte do kalendáře.'+
+      (next ? '<br /><button class="btn-zakoupit" type="button" data-feed-next="'+next+'">Nejbližší program: '+esc(fmtDay(next))+'</button>' : '')+
+      (state.programFilter !== "all" ? '<br /><button class="btn-zakoupit" type="button" data-feed-all>Zobrazit obě kina</button>' : '')+
+      '</div>';
+    var nb = box.querySelector("[data-feed-next]");
+    if (nb) nb.addEventListener("click", function(){
+      state.feedDate = nb.getAttribute("data-feed-next");
+      renderDateStrip(); renderFeed();
+    });
+    var ab = box.querySelector("[data-feed-all]");
+    if (ab) ab.addEventListener("click", function(){ setCinema("all"); });
+    return;
+  }
+  /* Seskupit projekce téhož filmu v témže kině do jedné karty s časy. */
+  var groups = [], byKey = {};
+  items.forEach(function(x){
+    var key = x.cinema + "|" + x.title;
+    if (!byKey[key]){ byKey[key] = { list: [] }; groups.push(byKey[key]); }
+    byKey[key].list.push(x);
+  });
+  box.innerHTML = groups.map(immersiveCard).join("");
+  bindCards(box);
+  bindTimeChips(box);
+}
+function renderHome(){
+  var cultural = SCREENINGS.filter(isCultural)
+    .sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); })
+    .slice(0, 4);
+  document.getElementById("culture-list").innerHTML = cultural.length
+    ? cultural.map(function(x){
+        return '<div><p class="culture-date">'+esc(fmtDay(x.date))+'</p>'+screeningCard(x)+'</div>';
+      }).join("")
+    : '<div class="empty"><strong>Další kulturní akce právě chystáme</strong>Nejnovější program najdete na webech obou kin.</div>';
+  document.getElementById("topky-rail").innerHTML = TOP_TITLES.map(function(t){ return miniCard(t, "Topka"); }).join("");
+  document.getElementById("kids-grid").innerHTML = KIDS_TITLES.map(function(t){ return miniCard(t, ""); }).join("");
+  var seniors = SCREENINGS.filter(isSenior).sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
+  document.getElementById("senior-list").innerHTML = seniors.map(function(x){
+    return '<div><p class="agenda-sub" style="margin:0 0 8px">'+esc(fmtDay(x.date).charAt(0).toUpperCase()+fmtDay(x.date).slice(1))+'</p>'+screeningCard(x)+'</div>';
+  }).join("");
+  bindCards(document.getElementById("culture-list"));
+  bindCards(document.getElementById("topky-rail"));
+  bindCards(document.getElementById("kids-grid"));
+  bindCards(document.getElementById("senior-list"));
+}
+function setCategory(cat, scroll){
+  state.category = cat;
+  document.querySelectorAll("#category-chips .chip[data-category]").forEach(function(c){
+    c.setAttribute("aria-pressed", c.getAttribute("data-category") === cat ? "true" : "false");
+  });
+  var titles = {
+    all: "Celý program kin",
+    kulturni: "Kulturní akce",
+    topky: "Naše topky",
+    senior: "Bio senior",
+    kids: "Děti v kině"
+  };
+  var subs = {
+    all: "Nadcházející projekce a akce obou kin. U každé projekce stačí kliknout na „Zakoupit vstupenky“ — otevře se přímo výběr sedadel pro daný termín.",
+    kulturni: "Stand-up, divadlo, koncerty, LiStOVáNí, poezie, kvízy, přednášky a přímé přenosy obou kin. Vstupenky vedou přímo na přesný termín.",
+    topky: "Filmy, na které se u nás nejvíc těšíme. Vstupenky vedou přímo na přesný termín.",
+    senior: "Klidné projekce pro seniory v obou kinech. Vstupenky vedou přímo na přesný termín.",
+    kids: "Rodinné filmy pro malé i velké diváky. Vstupenky vedou přímo na přesný termín."
+  };
+  document.getElementById("program-title").textContent = titles[cat] || titles.all;
+  document.getElementById("program-sub").textContent = subs[cat] || subs.all;
+  renderProgram();
+  if (scroll){
+    document.documentElement.style.scrollBehavior = "auto";
+    document.getElementById("program-title").scrollIntoView({ behavior: "instant", block: "start" });
+    requestAnimationFrame(function(){ document.documentElement.style.scrollBehavior = ""; });
+  }
+}
+document.querySelectorAll("#category-chips .chip[data-category]").forEach(function(el){
+  el.addEventListener("click", function(){ setCategory(el.getAttribute("data-category"), false); });
+});
+document.querySelectorAll("[data-category-jump]").forEach(function(el){
+  el.addEventListener("click", function(){ setCategory(el.getAttribute("data-category-jump"), true); });
+});
+document.querySelectorAll("[data-goto-view]").forEach(function(el){
+  el.addEventListener("click", function(){
+    document.querySelectorAll(".modal:not([hidden])").forEach(closeModal);
+    showView(el.getAttribute("data-goto-view"));
+  });
+});
+
+/* QR režim (?install=1): hned otevřít návod ke stažení */
+if (document.documentElement.classList.contains("qr-install")){
+  var qrNote = document.getElementById("qr-note");
+  if (qrNote) qrNote.hidden = false;
+  window.setTimeout(function(){
+    if (!installDone && !isStandalone()) openInstallSheet();
+  }, 450);
+}
+
+/* ================= Úvodní obrazovka ================= */
+(function initIntro(){
+  var intro = document.getElementById("intro");
+  var skipped = document.documentElement.classList.contains("skip-intro");
+  if (!skipped) document.body.classList.add("intro-open");
+  document.getElementById("btn-enter").addEventListener("click", function(){
+    try { window.localStorage.setItem("kina-kv-entered", "1"); } catch (e) {}
+    intro.classList.add("leaving");
+    document.body.classList.remove("intro-open");
+    window.setTimeout(function(){
+      intro.style.display = "none";
+      intro.classList.remove("leaving");
+    }, 520);
+    showView("program");
+  });
+  document.getElementById("back-to-intro").addEventListener("click", function(){
+    document.documentElement.classList.remove("skip-intro");
+    intro.style.display = "";
+    intro.scrollTop = 0;
+    document.body.classList.add("intro-open");
+    document.getElementById("btn-enter").focus();
+  });
+})();
+
+document.querySelectorAll("[data-refresh-programme]").forEach(function(el){
+  el.addEventListener("click", function(){
+    try { history.replaceState(null, "", location.pathname + "#program"); } catch (e) {}
+    location.reload();
+  });
+});
+
+/* ================= Start ================= */
+renderProgrammeVerified();
+renderDateStrip();
+renderFeed();
+renderHome();
+renderProgram();
+renderCalendar();
+renderVlny();
+renderCompetitions();
+var startView = (location.hash || "").replace("#","");
+if (["kalendar","vlny","vouchery","souteze"].indexOf(startView) !== -1) showView(startView);
+</script>
+</body>
+</html>

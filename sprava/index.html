@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pokladní správa — Kino Drahomíra &amp; Kino Čas</title>
+<style>
+:root{
+  --bg:#0b0b10; --bg2:#12121a; --card:#17171f; --card2:#1e1e28; --line:#2b2b38;
+  --text:#f5f2ea; --muted:#a7a3b5; --red:#e23636; --red2:#b91c1c; --gold:#e8b64c;
+  --green:#35c759; --amber:#ffb340; --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 50% -10%, #241019 0%, var(--bg) 55%);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;background:#0f0f16;color:var(--text);border:1px solid var(--line);
+  border-radius:12px;padding:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
+label{font-size:.85rem;color:var(--muted);display:block;margin:12px 0 6px}
+.wrap{max-width:1060px;margin:0 auto;padding:16px 14px 90px}
+.hidden{display:none!important}
+.logos{display:flex;gap:12px;justify-content:center;align-items:center;margin:10px 0 4px}
+.logos .plate{background:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center}
+.logos img{height:44px;width:auto;display:block}
+h1{font-size:1.35rem;text-align:center;margin:8px 0 2px}
+.sub{text-align:center;color:var(--muted);margin:0 0 14px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;
+  padding:15px 20px;font-weight:700;font-size:1rem;min-height:54px;text-decoration:none}
+.btn-red{background:linear-gradient(180deg,#f04444,var(--red2));color:#fff;width:100%}
+.btn-gold{background:linear-gradient(180deg,#f2c96b,#d99a26);color:#231a05}
+.btn-ghost{background:#23232f;color:var(--text);border:1px solid var(--line)}
+.btn-green{background:linear-gradient(180deg,#3ed671,#1f9d4d);color:#06280f}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn-row .btn{flex:1 1 160px}
+.msg{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.95rem}
+.msg.err{background:#3a1420;border:1px solid #7f1d2e;color:#ffb4c0}
+.msg.ok{background:#0f2e1a;border:1px solid #1f7a3d;color:#a7f3c0}
+.msg.warn{background:#33250a;border:1px solid #8a6414;color:#ffd88a}
+.msg.info{background:#14202e;border:1px solid #2b4a63;color:#b9d9f2}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.userbox{font-size:.9rem;color:var(--muted)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.04em}
+.badge-admin{background:var(--gold);color:#231a05}
+.badge-cashier{background:#2b4a63;color:#b9d9f2}
+.badge-off{background:#3a1420;color:#ffb4c0}
+.badge-test{background:#4c2b63;color:#e3c8ff}
+.seg{display:flex;background:#0f0f16;border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:13px 10px;border-radius:10px;font-weight:700;min-height:50px}
+.seg button.on{background:linear-gradient(180deg,#f04444,var(--red2));color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.tabs button{border:1px solid var(--line);background:#14141c;color:var(--muted);border-radius:999px;
+  padding:12px 18px;font-weight:700;min-height:48px}
+.tabs button.on{background:#fff;color:#111;border-color:#fff}
+.stamps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stamp{width:52px;height:52px;border-radius:50%;border:2px dashed #4a4a5c;display:flex;align-items:center;
+  justify-content:center;font-size:1.3rem;color:#55556a;background:#101018}
+.stamp.full{border:2px solid var(--gold);background:radial-gradient(circle at 35% 30%,#f7d774,#c8890a);color:#3a2703}
+.bigcode{font-size:1.9rem;font-weight:800;letter-spacing:.08em;text-align:center;margin:6px 0}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:58px;height:58px;border-radius:14px;border:1px solid var(--line);background:#23232f;color:#fff;font-size:1.6rem}
+.stepper output{flex:1;text-align:center;font-size:2rem;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.list-item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#13131b;cursor:pointer}
+.list-item:hover{border-color:var(--gold)}
+.list-item.sel{border-color:var(--red);background:#1d1218}
+.list-item h3{margin:0 0 4px;font-size:1.05rem}
+.meta{color:var(--muted);font-size:.85rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.stamp{width:44px;height:44px}}
+.stat{display:flex;gap:10px;flex-wrap:wrap}
+.stat .box{flex:1 1 140px;background:#101018;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat .num{font-size:1.7rem;font-weight:800;color:var(--gold)}
+#scanOverlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#scanVideo{width:min(92vw,480px);border-radius:16px;border:2px solid var(--gold)}
+.tokenbox{background:#0f2e1a;border:1px dashed var(--green);border-radius:12px;padding:12px;word-break:break-all;font-family:ui-monospace,monospace;font-size:.9rem}
+footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ AUTH ============ -->
+  <section id="authScreen">
+    <div class="logos">
+      <div class="plate"><img src="assets/logo-drahomira-transparent.png" alt="Kino Drahomíra"></div>
+      <div class="plate"><img src="assets/logo-cas-transparent.png" alt="Kino Čas"></div>
+    </div>
+    <h1>Pokladní správa kin</h1>
+    <p class="sub">Kino Drahomíra &amp; Kino Čas — kartičky, razítka a vouchery</p>
+    <div id="authMsg"></div>
+    <div class="card" id="loginCard">
+      <h2 style="margin-top:0">Přihlášení obsluhy</h2>
+      <label for="loginEmail">E-mail</label>
+      <input id="loginEmail" type="email" autocomplete="username" placeholder="jmeno@kino.cz">
+      <label for="loginPass">Heslo</label>
+      <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••">
+      <div class="btn-row"><button class="btn btn-red" id="btnLogin">Přihlásit se</button></div>
+      <p class="meta" style="margin-top:14px">Nemáte účet? <a href="#" id="showRegister" style="color:var(--gold)">Zaregistrovat se</a> — účet musí poté aktivovat správce. První registrovaný účet v systému se stává správcem.</p>
+    </div>
+    <div class="card hidden" id="registerCard">
+      <h2 style="margin-top:0">Registrace obsluhy</h2>
+      <label for="regName">Jméno a příjmení</label>
+      <input id="regName" type="text" autocomplete="name" placeholder="Např. Jana Pokladní">
+      <label for="regEmail">E-mail</label>
+      <input id="regEmail" type="email" autocomplete="email" placeholder="jmeno@kino.cz">
+      <label for="regPass">Heslo (min. 6 znaků)</label>
+      <input id="regPass" type="password" autocomplete="new-password" placeholder="••••••••">
+      <div class="btn-row"><button class="btn btn-gold" id="btnRegister">Vytvořit účet</button>
+      <button class="btn btn-ghost" id="showLogin">Zpět na přihlášení</button></div>
+      <p class="meta" style="margin-top:12px">Po registraci přijde potvrzovací e-mail — klikněte na odkaz v něm. Účet pak aktivuje správce (Marian), teprve potom lze pracovat na pokladně.</p>
+    </div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <section id="appScreen" class="hidden">
+    <div class="topbar">
+      <div class="logos" style="margin:0">
+        <div class="plate"><img src="assets/logo-drahomira-transparent.png" alt="Kino Drahomíra" style="height:34px"></div>
+        <div class="plate"><img src="assets/logo-cas-transparent.png" alt="Kino Čas" style="height:34px"></div>
+      </div>
+      <div class="userbox"><span id="userInfo"></span> <span id="roleBadge"></span><br>
+      <button class="btn btn-ghost" id="btnLogout" style="min-height:40px;padding:8px 14px;margin-top:6px">Odhlásit se</button></div>
+    </div>
+
+    <label>Pracuji v kině</label>
+    <div class="seg" id="cinemaSeg">
+      <button data-cinema="drahomira" class="on">Kino Drahomíra</button>
+      <button data-cinema="cas">Kino Čas</button>
+    </div>
+
+    <div id="pendingBox" class="hidden"></div>
+    <div id="appMsg"></div>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="till" class="on">🎟️ Pokladna</button>
+      <button data-tab="vouchers">🎫 Vouchery</button>
+      <button data-tab="history">📊 Přehledy</button>
+      <button data-tab="admin" id="tabAdmin" class="hidden">⚙️ Správa</button>
+    </nav>
+
+    <!-- POKLADNA -->
+    <div id="tab-till">
+      <div class="card">
+        <h2 style="margin-top:0">Věrnostní kartička</h2>
+        <label for="cardInput">Kód kartičky (KV-XXXX-XXXX) nebo obsah QR kódu</label>
+        <input id="cardInput" type="text" placeholder="KV-ABCD-1234" autocomplete="off" style="text-transform:uppercase">
+        <div class="btn-row">
+          <button class="btn btn-red" id="btnFindCard">Načíst kartičku</button>
+          <button class="btn btn-gold" id="btnScan">📷 Skenovat QR</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btnNewCard">+ Nová kartička</button>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:14px">
+          <input type="checkbox" id="newCardTest" style="width:auto"> Nová kartička je TESTOVACÍ (označená, nepočítá se do ostrých dat)
+        </label>
+        <div id="newCardOut"></div>
+      </div>
+
+      <div class="card hidden" id="cardPanel">
+        <div class="bigcode" id="cardCode"></div>
+        <div style="text-align:center"><span id="cardBadges"></span></div>
+        <div class="stamps" id="cardStamps"></div>
+        <p class="meta" id="cardMeta" style="text-align:center"></p>
+        <div id="freeEntryBox"></div>
+        <hr style="border-color:var(--line)">
+        <label>Počet zakoupených vstupenek (= počet razítek)</label>
+        <div class="stepper">
+          <button id="tkMinus" aria-label="mínus">−</button>
+          <output id="tkCount">1</output>
+          <button id="tkPlus" aria-label="plus">+</button>
+        </div>
+        <label for="stampNote">Poznámka (nepovinné)</label>
+        <input id="stampNote" type="text" placeholder="">
+        <div class="btn-row"><button class="btn btn-red" id="btnAddStamps">Přidat razítka</button></div>
+        <div id="stampMsg"></div>
+        <div class="btn-row"><button class="btn btn-green hidden" id="btnRedeemFree">🎉 Uplatnit vstup zdarma (9 razítek)</button></div>
+        <div id="adminCorrect" class="hidden">
+          <hr style="border-color:var(--line)">
+          <h3>Oprava razítek (jen správce)</h3>
+          <div class="grid2">
+            <div><label for="corrBalance">Nový počet razítek (0–9)</label>
+            <input id="corrBalance" type="number" min="0" max="9" step="1"></div>
+            <div><label for="corrReason">Důvod opravy (povinný)</label>
+            <input id="corrReason" type="text" placeholder="Např. omylem přidáno dvakrát"></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-gold" id="btnCorrect">Uložit opravu</button></div>
+        </div>
+        <h3 style="margin-bottom:4px">Historie kartičky</h3>
+        <div id="cardHistory" class="meta">—</div>
+      </div>
+    </div>
+
+    <!-- VOUCHERY -->
+    <div id="tab-vouchers" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0">Ověření voucheru</h2>
+        <p class="meta">Vyberte voucher ze seznamu níže, nebo zadejte kód jednorázového/osobního voucheru. Ověření probíhá pro zvolené kino<span id="voucherCardHint"></span>.</p>
+        <label for="voucherCode">Kód voucheru (u jednorázových / osobních)</label>
+        <input id="voucherCode" type="text" placeholder="Kód z voucheru" autocomplete="off">
+        <div class="btn-row"><button class="btn btn-ghost" id="btnFindByCode">Najít podle kódu</button></div>
+        <div id="voucherCheckOut"></div>
+      </div>
+      <div id="voucherList"></div>
+    </div>
+
+    <!-- PŘEHLEDY -->
+    <div id="tab-history" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0">Dnešní přehled</h2>
+        <div class="stat" id="todayStats"><div class="box"><div class="num">…</div>načítám</div></div>
+        <div class="btn-row"><button class="btn btn-ghost" id="btnRefreshHistory">Obnovit přehledy</button></div>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Poslední pohyby razítek</h3><div id="stampHistory">—</div></div>
+      <div class="card"><h3 style="margin-top:0">Poslední uplatnění voucherů</h3><div id="redemptionHistory">—</div></div>
+      <div class="card hidden" id="auditCard"><h3 style="margin-top:0">Auditní záznamy (jen správce)</h3><div id="auditList">—</div></div>
+    </div>
+
+    <!-- SPRÁVA -->
+    <div id="tab-admin" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0">Nový / úprava voucheru</h2>
+        <input type="hidden" id="vId">
+        <div class="grid2">
+          <div><label>Název *</label><input id="vTitle" type="text"></div>
+          <div><label>Popis</label><input id="vDesc" type="text"></div>
+          <div><label>Cena (Kč)</label><input id="vPrice" type="number" step="0.01" min="0"></div>
+          <div><label>Text slevy</label><input id="vDiscount" type="text" placeholder="Např. −20 %"></div>
+          <div><label>Druh</label><select id="vKind">
+            <option value="general">Obecná akční nabídka (pro všechny)</option>
+            <option value="one_time">Jednorázový (unikátní kód)</option>
+            <option value="personal">Osobní (vázaný na kartičku)</option></select></div>
+          <div><label>Kód (u jednorázových/osobních)</label><input id="vCode" type="text"></div>
+          <div><label>Platí v kině</label><select id="vScope">
+            <option value="both">Obě kina</option><option value="drahomira">Kino Drahomíra</option><option value="cas">Kino Čas</option></select></div>
+          <div><label>Stav</label><select id="vStatus">
+            <option value="active">Aktivní</option><option value="paused">Pozastavený</option><option value="ended">Ukončený</option></select></div>
+          <div><label>Platnost od</label><input id="vFrom" type="datetime-local"></div>
+          <div><label>Platnost do</label><input id="vTo" type="datetime-local"></div>
+          <div><label>Limit celkem</label><input id="vTotalLimit" type="number" min="1"></div>
+          <div><label>Limit na kartičku</label><input id="vPerCard" type="number" min="1"></div>
+          <div><label>Limit na den</label><input id="vPerDay" type="number" min="1"></div>
+          <div><label>Text pro návštěvníky v appce</label><input id="vVisitor" type="text"></div>
+        </div>
+        <label>URL obrázku</label><input id="vImage" type="url" placeholder="https://…">
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vCombinable" style="width:auto" checked> Lze kombinovat s jinou nabídkou</label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="vTest" style="width:auto"> Testovací voucher</label>
+        <div class="btn-row"><button class="btn btn-red" id="btnSaveVoucher">Uložit voucher</button>
+        <button class="btn btn-ghost" id="btnResetVoucher">Vyčistit formulář</button></div>
+        <div id="adminVoucherList"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Reklamní okno (promo popup) pro návštěvnickou appku</h2>
+        <input type="hidden" id="pId">
+        <div class="grid2">
+          <div><label>Titulek *</label><input id="pTitle" type="text"></div>
+          <div><label>Podtitulek / text</label><input id="pSubtitle" type="text"></div>
+          <div><label>Odznáček (badge)</label><input id="pBadge" type="text" placeholder="Např. 100 Kč"></div>
+          <div><label>Text tlačítka</label><input id="pBtnText" type="text" placeholder="Např. Koupit vstupenky"></div>
+          <div><label>Cíl tlačítka</label><select id="pTarget">
+            <option value="ticket_url">Konkrétní odkaz (vstupenky)</option>
+            <option value="programme">Program kin</option>
+            <option value="vouchers">Vouchery</option>
+            <option value="external">Externí odkaz</option></select></div>
+          <div><label>URL cíle</label><input id="pUrl" type="url" placeholder="https://…"></div>
+          <div><label>Zobrazit v kině</label><select id="pScope">
+            <option value="both">Obě kina</option><option value="drahomira">Kino Drahomíra</option><option value="cas">Kino Čas</option></select></div>
+          <div><label>Jak často ukazovat</label><select id="pFreq">
+            <option value="once_per_day">Jednou denně</option>
+            <option value="every_entry">Při každém vstupu</option>
+            <option value="once_ever">Jen jednou</option></select></div>
+          <div><label>Začátek zobrazení</label><input id="pFrom" type="datetime-local"></div>
+          <div><label>Konec zobrazení</label><input id="pTo" type="datetime-local"></div>
+          <div><label>Priorita (vyšší = přednější)</label><input id="pPriority" type="number" step="1" value="0"></div>
+          <div><label>URL obrázku / plakátu</label><input id="pImage" type="url" placeholder="https://…"></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pActive" style="width:auto"> Aktivní (návštěvníkům se zobrazuje)</label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pExample" style="width:auto"> Ukázka (návštěvníkům se nezobrazuje)</label>
+        <div class="btn-row"><button class="btn btn-red" id="btnSavePromo">Uložit reklamní okno</button>
+        <button class="btn btn-ghost" id="btnResetPromo">Vyčistit formulář</button></div>
+        <div id="adminPromoList"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Účty obsluhy</h2>
+        <p class="meta">Nový účet vznikne registrací na přihlašovací obrazovce. Správce ho zde aktivuje a může změnit roli. Neaktivní účet se na pokladně nepřihlásí k žádné práci.</p>
+        <div id="staffList">—</div>
+      </div>
+    </div>
+
+    <footer>Pokladní správa • Kino Drahomíra (Vítězná 50) • Kino Čas (T. G. Masaryka 541/3) • Razítka a vouchery se ukládají do zabezpečené databáze kin.</footer>
+  </section>
+</div>
+
+<div id="scanOverlay" class="hidden">
+  <h2 style="margin-top:0">Namiřte kameru na QR kód kartičky</h2>
+  <video id="scanVideo" playsinline muted></video>
+  <canvas id="scanCanvas" class="hidden"></canvas>
+  <p class="meta" id="scanMsg">Kamera se spouští…</p>
+  <button class="btn btn-ghost" id="btnStopScan" style="width:auto">Zrušit skenování</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="config.js"></script>
+<script>
+"use strict";
+/* ================= Supabase mini-klient (REST + Auth, bez závislostí) ================= */
+const CFG = window.KINO_CONFIG || {};
+const SB = CFG.SUPABASE_URL, ANON = CFG.SUPABASE_ANON_KEY;
+const LS_KEY = "kino_staff_session_v1";
+let session = null;
+try { session = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch(e){ session = null; }
+let me = null;            // {profile, role}
+let cinema = localStorage.getItem("kino_staff_cinema") || "drahomira";
+let currentCard = null;   // card_json z backendu
+let vouchersCache = [];
+let profilesCache = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDT = iso => iso ? new Date(iso).toLocaleString("cs-CZ",{day:"numeric",month:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "—";
+const fmtD = iso => iso ? new Date(iso).toLocaleDateString("cs-CZ") : "bez omezení";
+const cinemaName = s => s === "cas" ? "Kino Čas" : s === "drahomira" ? "Kino Drahomíra" : "Obě kina";
+
+function msg(el, kind, text){ el.innerHTML = text ? `<div class="msg ${kind}">${text}</div>` : ""; }
+function saveSession(){ if(session) localStorage.setItem(LS_KEY, JSON.stringify(session)); else localStorage.removeItem(LS_KEY); }
+
+async function sbFetch(path, opts = {}){
+  const headers = Object.assign({"apikey": ANON, "Content-Type":"application/json"}, opts.headers||{});
+  if(session && session.access_token) headers["Authorization"] = "Bearer " + session.access_token;
+  else headers["Authorization"] = "Bearer " + ANON;
+  let res = await fetch(SB + path, Object.assign({}, opts, {headers}));
+  if(res.status === 401 && session && session.refresh_token && !opts._retry){
+    if(await refreshSession()) return sbFetch(path, Object.assign({}, opts, {_retry:true}));
+  }
+  return res;
+}
+async function parseErr(res){
+  let t = ""; try { t = await res.text(); } catch(e){}
+  try { const j = JSON.parse(t); return j.message || j.error_description || j.error || t; } catch(e){ return t || ("Chyba " + res.status); }
+}
+async function rpc(name, args){
+  const res = await sbFetch("/rest/v1/rpc/" + name, {method:"POST", body: JSON.stringify(args||{})});
+  if(!res.ok) throw new Error(await parseErr(res));
+  const t = await res.text(); return t ? JSON.parse(t) : null;
+}
+async function restGet(path){
+  const res = await sbFetch("/rest/v1/" + path);
+  if(!res.ok) throw new Error(await parseErr(res));
+  return res.json();
+}
+async function restWrite(method, path, body){
+  const res = await sbFetch("/rest/v1/" + path, {method, body: JSON.stringify(body),
+    headers:{"Prefer":"return=representation"}});
+  if(!res.ok) throw new Error(await parseErr(res));
+  const t = await res.text(); return t ? JSON.parse(t) : null;
+}
+
+/* ================= Auth ================= */
+async function authCall(path, body){
+  const res = await fetch(SB + "/auth/v1/" + path, {method:"POST",
+    headers:{"apikey": ANON, "Content-Type":"application/json"}, body: JSON.stringify(body)});
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.error_description || data.message || data.msg || data.error || ("Chyba " + res.status));
+  return data;
+}
+function setSessionFromAuth(data){
+  if(!data || !data.access_token) return false;
+  session = {access_token:data.access_token, refresh_token:data.refresh_token,
+    expires_at: Date.now() + (data.expires_in||3600)*1000, user:data.user};
+  saveSession(); return true;
+}
+async function refreshSession(){
+  try{
+    const data = await authCall("token?grant_type=refresh_token", {refresh_token: session.refresh_token});
+    return setSessionFromAuth(data);
+  }catch(e){ session = null; saveSession(); return false; }
+}
+async function loadMe(){
+  if(!session) return null;
+  const uid = session.user && session.user.id;
+  const profs = await restGet("profiles?select=id,email,display_name,active,created_at&id=eq." + uid);
+  const roles = await restGet("user_roles?select=role&user_id=eq." + uid);
+  if(!profs.length) return null;
+  return {profile: profs[0], role: roles.length ? roles[0].role : "cashier"};
+}
+</script>
+<script>
+"use strict";
+/* ================= Obrazovky / stav ================= */
+function showAuth(){ $("authScreen").classList.remove("hidden"); $("appScreen").classList.add("hidden"); }
+function showApp(){
+  $("authScreen").classList.add("hidden"); $("appScreen").classList.remove("hidden");
+  const p = me.profile;
+  $("userInfo").textContent = (p.display_name || p.email) + " • " + p.email;
+  const rb = $("roleBadge");
+  rb.textContent = me.role === "admin" ? "SPRÁVCE" : "POKLADNÍ";
+  rb.className = "badge " + (me.role === "admin" ? "badge-admin" : "badge-cashier");
+  $("tabAdmin").classList.toggle("hidden", me.role !== "admin");
+  $("auditCard").classList.toggle("hidden", me.role !== "admin");
+  $("adminCorrect").classList.toggle("hidden", me.role !== "admin");
+  const pb = $("pendingBox");
+  if(!p.active){
+    pb.classList.remove("hidden");
+    pb.innerHTML = `<div class="msg warn"><strong>Účet zatím není aktivní.</strong> Správce (Marian) vás musí v sekci Správa → Účty obsluhy aktivovat. Do té doby pokladní funkce nefungují — backend je odmítne.</div>`;
+  } else pb.classList.add("hidden");
+  document.querySelectorAll("#cinemaSeg button").forEach(b => b.classList.toggle("on", b.dataset.cinema === cinema));
+}
+async function enterApp(){
+  try{
+    me = await loadMe();
+    if(!me){ msg($("authMsg"), "err", "Účet existuje, ale nepodařilo se načíst profil. Zkuste se odhlásit a přihlásit znovu."); return; }
+    showApp();
+    loadVouchers(); loadHistory(); if(me.role === "admin") loadAdmin();
+  }catch(e){ msg($("authMsg"), "err", esc(e.message)); }
+}
+async function boot(){
+  if(!SB || !ANON){ msg($("authMsg"), "err", "Chybí konfigurace připojení k databázi (config.js)."); return; }
+  if(session && session.access_token){
+    if(session.expires_at && session.expires_at < Date.now() + 60000) await refreshSession();
+    if(session) { await enterApp(); return; }
+  }
+  showAuth();
+}
+
+/* ================= Přihlášení / registrace ================= */
+$("showRegister").addEventListener("click", e => { e.preventDefault(); $("loginCard").classList.add("hidden"); $("registerCard").classList.remove("hidden"); msg($("authMsg"), "", ""); });
+$("showLogin").addEventListener("click", () => { $("registerCard").classList.add("hidden"); $("loginCard").classList.remove("hidden"); msg($("authMsg"), "", ""); });
+$("btnLogin").addEventListener("click", async () => {
+  msg($("authMsg"), "", "");
+  try{
+    const data = await authCall("token?grant_type=password", {email: $("loginEmail").value.trim(), password: $("loginPass").value});
+    if(!setSessionFromAuth(data)) throw new Error("Přihlášení se nezdařilo.");
+    await enterApp();
+  }catch(e){ msg($("authMsg"), "err", esc(e.message)); }
+});
+$("btnRegister").addEventListener("click", async () => {
+  msg($("authMsg"), "", "");
+  const name = $("regName").value.trim(), email = $("regEmail").value.trim(), pass = $("regPass").value;
+  if(!name || !email || pass.length < 6){ msg($("authMsg"), "err", "Vyplňte prosím jméno, e-mail a heslo alespoň 6 znaků."); return; }
+  try{
+    const data = await authCall("signup", {email, password: pass, data:{display_name: name}});
+    if(data && data.access_token && setSessionFromAuth(data)){ await enterApp(); return; }
+    $("registerCard").classList.add("hidden"); $("loginCard").classList.remove("hidden");
+    msg($("authMsg"), "ok", "<strong>Účet byl vytvořen.</strong> Teď prosím potvrďte registraci odkazem v e-mailu, který jsme vám poslali, a potom se přihlaste. Účet ještě musí aktivovat správce.");
+  }catch(e){ msg($("authMsg"), "err", esc(e.message)); }
+});
+$("btnLogout").addEventListener("click", async () => {
+  try{ await sbFetch("/auth/v1/logout", {method:"POST"}); }catch(e){}
+  session = null; me = null; currentCard = null; saveSession(); location.reload();
+});
+
+/* ================= Kino + záložky ================= */
+$("cinemaSeg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  cinema = b.dataset.cinema; localStorage.setItem("kino_staff_cinema", cinema);
+  document.querySelectorAll("#cinemaSeg button").forEach(x => x.classList.toggle("on", x === b));
+  msg($("appMsg"), "info", "Pracujete v kině: <strong>" + cinemaName(cinema) + "</strong>");
+});
+$("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["till","vouchers","history","admin"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+  if(b.dataset.tab === "history") loadHistory();
+  if(b.dataset.tab === "vouchers") loadVouchers();
+});
+
+/* ================= Pokladna: kartička ================= */
+function renderCard(card){
+  currentCard = card;
+  $("cardPanel").classList.remove("hidden");
+  $("cardCode").textContent = card.short_code;
+  $("cardBadges").innerHTML =
+    (card.is_test ? '<span class="badge badge-test">TESTOVACÍ</span> ' : "") +
+    (card.status === "blocked" ? '<span class="badge badge-off">ZABLOKOVANÁ</span>' : '<span class="badge badge-cashier">AKTIVNÍ</span>');
+  let s = "";
+  for(let i = 0; i < 9; i++) s += `<div class="stamp ${i < card.stamps ? "full" : ""}">${i < card.stamps ? "★" : (i + 1)}</div>`;
+  $("cardStamps").innerHTML = s;
+  $("cardMeta").textContent = `Razítka: ${card.stamps} / 9 • Celkem získáno: ${card.total_stamps_earned} • Vstupů zdarma: ${card.total_free_entries} • Vytvořena: ${fmtDT(card.created_at)}`;
+  $("freeEntryBox").innerHTML = card.stamps >= 9
+    ? `<div class="msg ok" style="text-align:center;font-size:1.1rem"><strong>🎉 Kartička má 9 razítek — návštěvník má vstup na projekci zdarma!</strong></div>` : "";
+  $("btnRedeemFree").classList.toggle("hidden", card.stamps < 9);
+  $("corrBalance").value = card.stamps;
+  loadCardHistory(card.id);
+  const hint = $("voucherCardHint");
+  if(hint) hint.textContent = ` Načtená kartička ${card.short_code} se použije u voucherů s limitem na kartičku.`;
+}
+async function loadCardHistory(cardId){
+  try{
+    const rows = await restGet("stamp_transactions?select=type,delta,balance_before,balance_after,ticket_count,cinema,reason,note,created_at,staff_id&card_id=eq." + cardId + "&order=created_at.desc&limit=20");
+    if(!rows.length){ $("cardHistory").textContent = "Zatím žádné pohyby."; return; }
+    await ensureProfiles(rows.map(r => r.staff_id));
+    $("cardHistory").innerHTML = rows.map(r => {
+      const who = r.staff_id && profilesCache[r.staff_id] ? esc(profilesCache[r.staff_id]) : "";
+      const label = r.type === "add" ? `+${r.delta} razítek (${r.ticket_count} vstupenek)` : r.type === "redeem" ? "Uplatněn vstup zdarma" : `Oprava ${r.delta > 0 ? "+" : ""}${r.delta}`;
+      return `<div>• ${fmtDT(r.created_at)} — ${esc(label)} → stav ${r.balance_after}/9 • ${esc(cinemaName(r.cinema))}${who ? " • " + who : ""}${r.reason ? " • důvod: " + esc(r.reason) : ""}${r.note ? " • " + esc(r.note) : ""}</div>`;
+    }).join("");
+  }catch(e){ $("cardHistory").textContent = "Historii se nepodařilo načíst: " + e.message; }
+}
+async function ensureProfiles(ids){
+  const missing = [...new Set(ids.filter(Boolean))].filter(id => !profilesCache[id]);
+  if(!missing.length) return;
+  try{
+    const rows = await restGet("profiles?select=id,email,display_name&id=in.(" + missing.join(",") + ")");
+    rows.forEach(p => profilesCache[p.id] = p.display_name || p.email);
+  }catch(e){}
+}
+$("btnFindCard").addEventListener("click", async () => {
+  msg($("appMsg"), "", ""); $("newCardOut").innerHTML = "";
+  const input = $("cardInput").value.trim();
+  if(!input){ msg($("appMsg"), "err", "Zadejte kód kartičky, nebo naskenujte QR kód."); return; }
+  try{
+    const card = await rpc("find_loyalty_card", {p_input: input});
+    if(!card){ msg($("appMsg"), "err", "Kartička s tímto kódem nebyla nalezena."); $("cardPanel").classList.add("hidden"); return; }
+    renderCard(card);
+  }catch(e){ msg($("appMsg"), "err", esc(e.message)); }
+});
+$("btnNewCard").addEventListener("click", async () => {
+  msg($("appMsg"), "", "");
+  try{
+    const card = await rpc("create_loyalty_card", {p_cinema: cinema, p_is_test: $("newCardTest").checked});
+    renderCard(card);
+    $("newCardOut").innerHTML = `<div class="msg ok"><strong>Nová kartička ${esc(card.short_code)}</strong> byla vytvořena pro ${esc(cinemaName(cinema))}${card.is_test ? " (testovací)" : ""}.</div>
+    <p class="meta">Tajný token kartičky pro spárování s návštěvnickou appkou — zobrazuje se <strong>jen teď při vytvoření</strong>, uložte si ho:</p>
+    <div class="tokenbox">${esc(card.secret_token || "")}</div>`;
+  }catch(e){ msg($("appMsg"), "err", esc(e.message)); }
+});
+
+/* Počet vstupenek */
+let tickets = 1;
+function setTickets(n){ tickets = Math.max(1, Math.min(50, n)); $("tkCount").textContent = tickets; }
+$("tkPlus").addEventListener("click", () => setTickets(tickets + 1));
+$("tkMinus").addEventListener("click", () => setTickets(tickets - 1));
+
+$("btnAddStamps").addEventListener("click", async () => {
+  if(!currentCard) return;
+  msg($("stampMsg"), "", "");
+  const doAdd = async confirmDup => {
+    const r = await rpc("add_stamps", {p_card_id: currentCard.id, p_ticket_count: tickets, p_cinema: cinema,
+      p_confirm_duplicate: !!confirmDup, p_note: $("stampNote").value.trim() || null});
+    return r;
+  };
+  try{
+    let r = await doAdd(false);
+    if(r.status === "duplicate_warning"){
+      const when = fmtDT(r.last_at);
+      if(!confirm(`Pozor: této kartičce už bylo před chvílí přidáno ${r.last_delta} razítek (${when}, ${r.last_staff || "obsluha"}, ${cinemaName(r.last_cinema)}).\n\nOpravdu chcete přidat další razítka?`)) {
+        msg($("stampMsg"), "warn", "Přidání bylo zrušeno kvůli možnému dvojímu načtení."); return;
+      }
+      r = await doAdd(true);
+    }
+    if(r.status === "full"){ msg($("stampMsg"), "warn", "Kartička už má 9 razítek — nejdřív uplatněte vstup zdarma."); return; }
+    if(r.status === "ok"){
+      let t = `<strong>Přidáno ${r.added} razítek.</strong> Nový stav: ${r.card.stamps}/9.`;
+      if(r.remainder > 0) t += ` ${r.remainder} razítek přesahuje maximum 9 — po uplatnění vstupu zdarma je můžete přidat do nového cyklu.`;
+      msg($("stampMsg"), "ok", t);
+      $("stampNote").value = ""; renderCard(r.card);
+    }
+  }catch(e){ msg($("stampMsg"), "err", esc(e.message)); }
+});
+$("btnRedeemFree").addEventListener("click", async () => {
+  if(!currentCard) return;
+  if(!confirm("Opravdu uplatnit vstup zdarma? Kartička se vrátí na 0 razítek a uplatnění zůstane v historii.")) return;
+  try{
+    const r = await rpc("redeem_free_entry", {p_card_id: currentCard.id, p_cinema: cinema, p_note: $("stampNote").value.trim() || null});
+    msg($("stampMsg"), "ok", "<strong>Vstup zdarma byl uplatněn.</strong> Kartička pokračuje od 0 razítek.");
+    renderCard(r.card);
+  }catch(e){ msg($("stampMsg"), "err", esc(e.message)); }
+});
+$("btnCorrect").addEventListener("click", async () => {
+  if(!currentCard) return;
+  const nb = parseInt($("corrBalance").value, 10), reason = $("corrReason").value.trim();
+  if(isNaN(nb) || nb < 0 || nb > 9){ msg($("stampMsg"), "err", "Nový počet razítek musí být 0–9."); return; }
+  if(reason.length < 3){ msg($("stampMsg"), "err", "Důvod opravy je povinný."); return; }
+  try{
+    const r = await rpc("correct_stamps", {p_card_id: currentCard.id, p_new_balance: nb, p_reason: reason, p_cinema: cinema});
+    msg($("stampMsg"), "ok", "<strong>Oprava byla uložena</strong> včetně důvodu do auditní historie.");
+    $("corrReason").value = ""; renderCard(r.card);
+  }catch(e){ msg($("stampMsg"), "err", esc(e.message)); }
+});
+
+/* ================= QR skenování ================= */
+let scanStream = null, scanTimer = null;
+function stopScan(){
+  if(scanTimer) cancelAnimationFrame(scanTimer), scanTimer = null;
+  if(scanStream){ scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+  $("scanOverlay").classList.add("hidden");
+}
+$("btnStopScan").addEventListener("click", stopScan);
+$("btnScan").addEventListener("click", async () => {
+  if(typeof jsQR === "undefined"){ msg($("appMsg"), "err", "Knihovna pro skenování QR se nenačetla (je potřeba internet). Použijte prosím ruční zadání kódu."); return; }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ msg($("appMsg"), "err", "Tento prohlížeč kameru nepodporuje. Použijte prosím ruční zadání kódu."); return; }
+  $("scanOverlay").classList.remove("hidden");
+  $("scanMsg").textContent = "Kamera se spouští…";
+  try{
+    scanStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+    const video = $("scanVideo"); video.srcObject = scanStream; await video.play();
+    const canvas = $("scanCanvas"), ctx = canvas.getContext("2d", {willReadFrequently:true});
+    const tick = () => {
+      if(!scanStream) return;
+      if(video.readyState === video.HAVE_ENOUGH_DATA){
+        canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const code = jsQR(img.data, img.width, img.height, {inversionAttempts:"dontInvert"});
+        if(code && code.data){
+          $("cardInput").value = code.data.trim();
+          stopScan();
+          $("btnFindCard").click();
+          return;
+        }
+        $("scanMsg").textContent = "Hledám QR kód…";
+      }
+      scanTimer = requestAnimationFrame(tick);
+    };
+    tick();
+  }catch(e){
+    stopScan();
+    msg($("appMsg"), "err", "Kameru se nepodařilo spustit (" + esc(e.message) + "). Použijte prosím ruční zadání kódu.");
+  }
+});
+</script>
+<script>
+"use strict";
+/* ================= Vouchery (pokladna) ================= */
+let selectedVoucher = null;
+const kindLabel = k => k === "general" ? "Akční nabídka pro všechny" : k === "one_time" ? "Jednorázový" : "Osobní";
+const statusLabel = s => s === "active" ? "Aktivní" : s === "paused" ? "Pozastavený" : "Ukončený";
+
+function voucherItem(v, adminMode){
+  const div = document.createElement("div");
+  div.className = "list-item" + (selectedVoucher && selectedVoucher.id === v.id ? " sel" : "");
+  div.innerHTML = `<h3>${esc(v.title)} ${v.price_czk != null ? "• " + esc(Number(v.price_czk).toLocaleString("cs-CZ")) + " Kč" : ""} ${v.discount_text ? "• " + esc(v.discount_text) : ""}</h3>
+    <div class="meta">${esc(kindLabel(v.kind))} • ${esc(cinemaName(v.cinema_scope))} • ${esc(statusLabel(v.status))}${v.is_test ? ' • <span class="badge badge-test">TEST</span>' : ""}
+    <br>Platnost: ${v.valid_from ? fmtD(v.valid_from) : "od teď"} – ${v.valid_to ? fmtD(v.valid_to) : "bez omezení"}${v.code ? "<br>Kód: <strong>" + esc(v.code) + "</strong>" : ""}
+    ${v.description ? "<br>" + esc(v.description) : ""}</div>`;
+  div.addEventListener("click", () => { selectedVoucher = v; renderVoucherLists(); showVoucherCheck(v); });
+  return div;
+}
+function renderVoucherLists(){
+  const list = $("voucherList"); list.innerHTML = "<h2 style='margin:18px 0 4px'>Vouchery</h2>";
+  if(!vouchersCache.length) list.innerHTML += '<p class="meta">Zatím žádné vouchery.</p>';
+  vouchersCache.forEach(v => list.appendChild(voucherItem(v, false)));
+  if(me && me.role === "admin"){
+    const al = $("adminVoucherList"); al.innerHTML = "<h3 style='margin:18px 0 4px'>Existující vouchery (klik = upravit)</h3>";
+    vouchersCache.forEach(v => {
+      const d = voucherItem(v, true);
+      d.addEventListener("click", () => fillVoucherForm(v));
+      al.appendChild(d);
+    });
+  }
+}
+async function loadVouchers(){
+  try{
+    vouchersCache = await restGet("vouchers?select=*&order=created_at.desc");
+    renderVoucherLists();
+  }catch(e){ $("voucherList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+}
+async function showVoucherCheck(v){
+  const out = $("voucherCheckOut");
+  out.innerHTML = '<div class="msg info">Kontroluji voucher „' + esc(v.title) + '" pro ' + esc(cinemaName(cinema)) + "…</div>";
+  try{
+    const chk = await rpc("check_voucher", {p_voucher_id: v.id, p_cinema: cinema, p_card_id: currentCard ? currentCard.id : null});
+    const problems = (chk.problems || []).map(p => "• " + esc(p)).join("<br>");
+    out.innerHTML = `<div class="msg ${chk.ok ? "ok" : "err"}"><strong>${esc(v.title)}</strong> — ${chk.ok ? "voucher lze použít ✅" : "voucher NELZE použít ❌"}<br>
+      Použito celkem: ${chk.used_total}× • dnes: ${chk.used_today}×${currentCard ? " • touto kartičkou: " + chk.used_card + "×" : ""}${problems ? "<br>" + problems : ""}</div>
+      <div class="btn-row"><button class="btn btn-green" id="btnRedeemVoucher" ${chk.ok ? "" : "disabled"}>Zaznamenat použití voucheru</button></div>
+      <p class="meta">Použití se zapíše s časem, kinem a vaším účtem. Jednorázový/osobní voucher už potom nepůjde použít znovu.</p>`;
+    const btn = $("btnRedeemVoucher");
+    if(btn) btn.addEventListener("click", async () => {
+      if(!confirm("Opravdu zaznamenat použití voucheru „" + v.title + '" v kině ' + cinemaName(cinema) + "?")) return;
+      try{
+        await rpc("redeem_voucher", {p_voucher_id: v.id, p_cinema: cinema, p_card_id: currentCard ? currentCard.id : null, p_note: null});
+        out.innerHTML = '<div class="msg ok"><strong>Použití voucheru bylo zaznamenáno.</strong></div>';
+        loadHistory();
+      }catch(e){ out.innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+    });
+  }catch(e){ out.innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+}
+$("btnFindByCode").addEventListener("click", async () => {
+  const code = $("voucherCode").value.trim();
+  if(!code){ msg($("voucherCheckOut").parentElement ? $("appMsg") : $("appMsg"), "err", "Zadejte kód voucheru."); return; }
+  try{
+    const rows = await restGet("vouchers?select=*&code=eq." + encodeURIComponent(code));
+    if(!rows.length){ $("voucherCheckOut").innerHTML = '<div class="msg err">Voucher s tímto kódem nebyl nalezen.</div>'; return; }
+    selectedVoucher = rows[0];
+    if(!vouchersCache.find(v => v.id === rows[0].id)) vouchersCache.unshift(rows[0]);
+    renderVoucherLists(); showVoucherCheck(rows[0]);
+  }catch(e){ $("voucherCheckOut").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+});
+
+/* ================= Přehledy / historie ================= */
+function isToday(iso){ const d = new Date(iso), n = new Date(); return d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate(); }
+async function loadHistory(){
+  if(!me || !me.profile.active) return;
+  try{
+    const [stamps, reds] = await Promise.all([
+      restGet("stamp_transactions?select=type,delta,ticket_count,cinema,created_at,staff_id,card_id&order=created_at.desc&limit=100"),
+      restGet("voucher_redemptions?select=voucher_id,cinema,redeemed_at,staff_id,card_id&order=redeemed_at.desc&limit=100")
+    ]);
+    await ensureProfiles([...stamps, ...reds].map(r => r.staff_id));
+    const tAdd = stamps.filter(r => r.type === "add" && isToday(r.created_at));
+    const tFree = stamps.filter(r => r.type === "redeem" && isToday(r.created_at));
+    const tRed = reds.filter(r => isToday(r.redeemed_at));
+    const sumTickets = tAdd.reduce((a, r) => a + (r.delta || 0), 0);
+    $("todayStats").innerHTML =
+      `<div class="box"><div class="num">${sumTickets}</div>razítek přidáno dnes</div>
+       <div class="box"><div class="num">${tFree.length}</div>vstupů zdarma dnes</div>
+       <div class="box"><div class="num">${tRed.length}</div>použití voucherů dnes</div>
+       <div class="box"><div class="num">${tAdd.filter(r=>r.cinema==="drahomira").length + tRed.filter(r=>r.cinema==="drahomira").length}</div>akcí dnes Drahomíra</div>
+       <div class="box"><div class="num">${tAdd.filter(r=>r.cinema==="cas").length + tRed.filter(r=>r.cinema==="cas").length}</div>akcí dnes Čas</div>`;
+    const vTitle = id => { const v = vouchersCache.find(x => x.id === id); return v ? v.title : "Voucher"; };
+    $("stampHistory").innerHTML = stamps.slice(0, 30).map(r =>
+      `<div class="meta" style="padding:4px 0;border-bottom:1px solid var(--line)">${fmtDT(r.created_at)} — ${r.type === "add" ? "+" + r.delta + " razítek" : r.type === "redeem" ? "vstup zdarma" : "oprava " + (r.delta > 0 ? "+" : "") + r.delta} • ${esc(cinemaName(r.cinema))} • ${esc(r.staff_id && profilesCache[r.staff_id] || "")}</div>`).join("") || "—";
+    $("redemptionHistory").innerHTML = reds.slice(0, 30).map(r =>
+      `<div class="meta" style="padding:4px 0;border-bottom:1px solid var(--line)">${fmtDT(r.redeemed_at)} — ${esc(vTitle(r.voucher_id))} • ${esc(cinemaName(r.cinema))} • ${esc(r.staff_id && profilesCache[r.staff_id] || "")}</div>`).join("") || "—";
+    if(me.role === "admin"){
+      const audit = await restGet("audit_logs?select=action,entity_type,cinema,details,created_at,actor_id&order=created_at.desc&limit=50");
+      await ensureProfiles(audit.map(r => r.actor_id));
+      $("auditList").innerHTML = audit.map(r =>
+        `<div class="meta" style="padding:4px 0;border-bottom:1px solid var(--line)">${fmtDT(r.created_at)} — <strong>${esc(r.action)}</strong> (${esc(r.entity_type)})${r.cinema ? " • " + esc(cinemaName(r.cinema)) : ""} • ${esc(r.actor_id && profilesCache[r.actor_id] || "")}<br>${esc(JSON.stringify(r.details || {}))}</div>`).join("") || "—";
+    }
+  }catch(e){
+    $("todayStats").innerHTML = '<div class="msg err" style="flex:1">' + esc(e.message) + "</div>";
+  }
+}
+$("btnRefreshHistory").addEventListener("click", loadHistory);
+
+/* ================= Správa (admin) ================= */
+const dtLocal = iso => { if(!iso) return ""; const d = new Date(iso); const p = n => String(n).padStart(2,"0");
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes()); };
+const dtVal = id => { const v = $(id).value; return v ? new Date(v).toISOString() : null; };
+const numVal = id => { const v = $(id).value.trim(); return v === "" ? null : Number(v); };
+
+function fillVoucherForm(v){
+  $("vId").value = v.id; $("vTitle").value = v.title || ""; $("vDesc").value = v.description || "";
+  $("vPrice").value = v.price_czk ?? ""; $("vDiscount").value = v.discount_text || "";
+  $("vKind").value = v.kind; $("vCode").value = v.code || ""; $("vScope").value = v.cinema_scope;
+  $("vStatus").value = v.status; $("vFrom").value = dtLocal(v.valid_from); $("vTo").value = dtLocal(v.valid_to);
+  $("vTotalLimit").value = v.total_limit ?? ""; $("vPerCard").value = v.per_card_limit ?? ""; $("vPerDay").value = v.per_day_limit ?? "";
+  $("vVisitor").value = v.visitor_text || ""; $("vImage").value = v.image_url || "";
+  $("vCombinable").checked = !!v.combinable; $("vTest").checked = !!v.is_test;
+  window.scrollTo({top: $("tab-admin").offsetTop, behavior:"smooth"});
+}
+function resetVoucherForm(){ ["vId","vTitle","vDesc","vPrice","vDiscount","vCode","vFrom","vTo","vTotalLimit","vPerCard","vPerDay","vVisitor","vImage"].forEach(i => $(i).value = ""); $("vKind").value = "general"; $("vScope").value = "both"; $("vStatus").value = "active"; $("vCombinable").checked = true; $("vTest").checked = false; }
+$("btnResetVoucher").addEventListener("click", resetVoucherForm);
+$("btnSaveVoucher").addEventListener("click", async () => {
+  const title = $("vTitle").value.trim();
+  if(!title){ alert("Název voucheru je povinný."); return; }
+  const kind = $("vKind").value, code = $("vCode").value.trim();
+  if(kind !== "general" && !code && !$("vId").value){ alert("Jednorázový/osobní voucher musí mít unikátní kód."); return; }
+  const body = {title, description: $("vDesc").value.trim(), price_czk: numVal("vPrice"), discount_text: $("vDiscount").value.trim() || null,
+    kind, code: code || null, cinema_scope: $("vScope").value, status: $("vStatus").value,
+    valid_from: dtVal("vFrom"), valid_to: dtVal("vTo"), total_limit: numVal("vTotalLimit"),
+    per_card_limit: numVal("vPerCard"), per_day_limit: numVal("vPerDay"), combinable: $("vCombinable").checked,
+    image_url: $("vImage").value.trim() || null, visitor_text: $("vVisitor").value.trim() || null, is_test: $("vTest").checked};
+  try{
+    if($("vId").value) await restWrite("PATCH", "vouchers?id=eq." + $("vId").value, body);
+    else { body.created_by = me.profile.id; await restWrite("POST", "vouchers", body); }
+    alert("Voucher byl uložen."); resetVoucherForm(); loadVouchers();
+  }catch(e){ alert("Uložení se nezdařilo: " + e.message); }
+});
+
+let promosCache = [];
+function fillPromoForm(p){
+  $("pId").value = p.id; $("pTitle").value = p.title || ""; $("pSubtitle").value = p.subtitle || "";
+  $("pBadge").value = p.badge || ""; $("pBtnText").value = p.button_text || ""; $("pTarget").value = p.button_target_type;
+  $("pUrl").value = p.button_url || ""; $("pScope").value = p.cinema_scope; $("pFreq").value = p.frequency;
+  $("pFrom").value = dtLocal(p.starts_at); $("pTo").value = dtLocal(p.ends_at); $("pPriority").value = p.priority ?? 0;
+  $("pImage").value = p.image_url || ""; $("pActive").checked = !!p.active; $("pExample").checked = !!p.is_example;
+  window.scrollTo({top: $("tab-admin").offsetTop, behavior:"smooth"});
+}
+function renderPromos(){
+  const el = $("adminPromoList");
+  el.innerHTML = "<h3 style='margin:18px 0 4px'>Existující reklamní okna (klik = upravit)</h3>";
+  if(!promosCache.length){ el.innerHTML += '<p class="meta">Zatím žádné.</p>'; return; }
+  promosCache.forEach(p => {
+    const d = document.createElement("div"); d.className = "list-item";
+    d.innerHTML = `<h3>${esc(p.title)} ${p.active ? "" : '<span class="badge badge-off">NEAKTIVNÍ</span>'} ${p.is_example ? '<span class="badge badge-test">UKÁZKA</span>' : ""}</h3>
+      <div class="meta">${esc(p.subtitle || "")}<br>${esc(cinemaName(p.cinema_scope))} • ${esc(p.frequency)} • priorita ${p.priority} • ${p.starts_at ? fmtD(p.starts_at) : "od teď"} – ${p.ends_at ? fmtD(p.ends_at) : "bez konce"}${p.button_text ? "<br>Tlačítko: " + esc(p.button_text) + " → " + esc(p.button_target_type) : ""}</div>
+      <div class="btn-row"><button class="btn btn-ghost" data-del="${p.id}" style="min-height:44px">Smazat okno</button></div>`;
+    d.addEventListener("click", () => fillPromoForm(p));
+    d.querySelector("[data-del]").addEventListener("click", async ev => {
+      ev.stopPropagation();
+      if(!confirm("Opravdu smazat reklamní okno „" + p.title + '"?')) return;
+      try{ await restWrite("DELETE", "promo_popups?id=eq." + p.id); loadAdmin(); }catch(e){ alert(e.message); }
+    });
+    el.appendChild(d);
+  });
+}
+function resetPromoForm(){ ["pId","pTitle","pSubtitle","pBadge","pBtnText","pUrl","pFrom","pTo","pImage"].forEach(i => $(i).value = ""); $("pTarget").value = "ticket_url"; $("pScope").value = "both"; $("pFreq").value = "once_per_day"; $("pPriority").value = 0; $("pActive").checked = false; $("pExample").checked = false; }
+$("btnResetPromo").addEventListener("click", resetPromoForm);
+$("btnSavePromo").addEventListener("click", async () => {
+  const title = $("pTitle").value.trim();
+  if(!title){ alert("Titulek reklamního okna je povinný."); return; }
+  const body = {title, subtitle: $("pSubtitle").value.trim(), badge: $("pBadge").value.trim() || null,
+    button_text: $("pBtnText").value.trim() || null, button_target_type: $("pTarget").value,
+    button_url: $("pUrl").value.trim() || null, cinema_scope: $("pScope").value, frequency: $("pFreq").value,
+    starts_at: dtVal("pFrom"), ends_at: dtVal("pTo"), priority: Number($("pPriority").value || 0),
+    image_url: $("pImage").value.trim() || null, active: $("pActive").checked, is_example: $("pExample").checked};
+  try{
+    if($("pId").value) await restWrite("PATCH", "promo_popups?id=eq." + $("pId").value, body);
+    else { body.created_by = me.profile.id; await restWrite("POST", "promo_popups", body); }
+    alert("Reklamní okno bylo uloženo."); resetPromoForm(); loadAdmin();
+  }catch(e){ alert("Uložení se nezdařilo: " + e.message); }
+});
+
+async function loadAdmin(){
+  if(!me || me.role !== "admin") return;
+  try{
+    promosCache = await restGet("promo_popups?select=*&order=priority.desc,created_at.desc");
+    renderPromos();
+    const staff = await restGet("profiles?select=id,email,display_name,active,created_at&order=created_at.asc");
+    const roles = await restGet("user_roles?select=user_id,role");
+    const roleOf = id => { const r = roles.find(x => x.user_id === id); return r ? r.role : "cashier"; };
+    staff.forEach(p => profilesCache[p.id] = p.display_name || p.email);
+    $("staffList").innerHTML = staff.map(p => {
+      const role = roleOf(p.id), self = p.id === me.profile.id;
+      return `<div class="list-item" style="cursor:default"><h3>${esc(p.display_name || p.email)} ${p.active ? "" : '<span class="badge badge-off">NEAKTIVNÍ</span>'} <span class="badge ${role === "admin" ? "badge-admin" : "badge-cashier"}">${role === "admin" ? "SPRÁVCE" : "POKLADNÍ"}</span></h3>
+      <div class="meta">${esc(p.email)} • registrace ${fmtDT(p.created_at)}${self ? " • to jste vy" : ""}</div>
+      <div class="btn-row">
+        <button class="btn ${p.active ? "btn-ghost" : "btn-green"}" data-act="${p.id}" data-on="${p.active ? "0" : "1"}" style="min-height:46px">${p.active ? "Deaktivovat účet" : "Aktivovat účet"}</button>
+        ${self ? "" : `<button class="btn btn-ghost" data-role="${p.id}" data-newrole="${role === "admin" ? "cashier" : "admin"}" style="min-height:46px">Změnit roli na ${role === "admin" ? "pokladní" : "správce"}</button>`}
+      </div></div>`;
+    }).join("") || "Zatím žádné účty.";
+    $("staffList").querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", async () => {
+      if(b.dataset.on === "0" && !confirm("Deaktivovat tento účet? Obsluha se nebude moci přihlásit k práci.")) return;
+      try{ await restWrite("PATCH", "profiles?id=eq." + b.dataset.act, {active: b.dataset.on === "1"}); loadAdmin(); }
+      catch(e){ alert(e.message); }
+    }));
+    $("staffList").querySelectorAll("[data-role]").forEach(b => b.addEventListener("click", async () => {
+      if(!confirm("Opravdu změnit roli tohoto účtu?")) return;
+      try{ await rpc("set_staff_role", {p_user_id: b.dataset.role, p_role: b.dataset.newrole}); loadAdmin(); }
+      catch(e){ alert(e.message); }
+    }));
+  }catch(e){ $("staffList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+}
+
+boot();
+</script>
+</body>
+</html>
