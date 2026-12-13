@@ -396,6 +396,17 @@
   .card-link-form .btn-dark[disabled]{opacity:.6; cursor:wait}
   .card-error{margin:12px 0 0; background:rgba(232,17,45,.14); border:1px solid rgba(255,43,71,.45);
     color:#ffb3bc; font-weight:700; border-radius:14px; padding:12px 15px}
+  .card-register-form label{display:block; font-weight:800; margin-bottom:8px}
+  .card-register-form input{width:100%; border:1px solid var(--line-strong); border-radius:14px;
+    padding:13px 15px; font:inherit; font-size:16px; background:var(--surface2); color:var(--ink);
+    margin-bottom:14px}
+  .card-register-form input::placeholder{color:var(--faint)}
+  .card-register-form .btn-dark{width:100%; justify-content:center}
+  .card-register-form .btn-dark[disabled]{opacity:.6; cursor:wait}
+  .loyalty-status-banner{margin:16px 0 0; border-radius:14px; padding:14px 16px; font-weight:700; line-height:1.55}
+  .loyalty-status-banner.pending{background:rgba(242,176,30,.14); border:1px solid rgba(242,176,30,.55); color:#ffd97a}
+  .loyalty-status-banner.blocked{background:rgba(232,17,45,.14); border:1px solid rgba(255,43,71,.45); color:#ffb3bc}
+  .loyalty-holder{margin:10px 0 0; color:#d6d8df; font-weight:700}
   .card-connected-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px}
   .btn-disconnect{border:0; background:transparent; color:var(--muted); font-weight:700;
     text-decoration:underline; text-underline-offset:3px; padding:10px 6px; min-height:44px}
@@ -1326,11 +1337,13 @@
         <div class="stamp-slot"><span class="num">9</span><span class="lbl">razítko</span></div>
       </div>
       <p class="loyalty-caption">9 razítek = vstup na projekci zdarma</p>
-      <p class="loyalty-note" id="loyalty-note">Kartička zatím není propojená — políčka jsou prázdná. Propoj si ji níže kódem z pokladny a razítka se ti tu ukážou živě.</p>
+      <p class="loyalty-note" id="loyalty-note">Kartičku zatím nemáš založenou — políčka jsou prázdná. Založ si ji níže registrací, nebo si ji propoj kódem z pokladny, a razítka se ti tu ukážou živě.</p>
       <div class="loyalty-live" id="loyalty-live" hidden>
         <p class="loyalty-code-label">Kód tvé kartičky</p>
         <p class="loyalty-code" id="loyalty-code"></p>
+        <p class="loyalty-holder" id="loyalty-holder" hidden></p>
         <p class="loyalty-count" id="loyalty-count"></p>
+        <p class="loyalty-status-banner" id="loyalty-status-banner" hidden></p>
         <div class="loyalty-qr" id="loyalty-qr" hidden>
           <div class="qr-box" id="loyalty-qr-box" role="img" aria-label="QR kód s číslem tvé kartičky — ukaž ho na pokladně"></div>
           <p class="loyalty-qr-caption">Ukažte QR kód na pokladně</p>
@@ -1349,11 +1362,24 @@
         <li><span class="rule-dot" aria-hidden="true"></span><span><strong>1 razítko za každou zakoupenou vstupenku.</strong> Za každou vstupenku, kterou si koupíte, dostanete na pokladně jedno razítko.</span></li>
         <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Za 9 razítek vstup zdarma.</strong> Po nasbírání 9 razítek máte vstup na projekci zdarma — v Kině Drahomíra i v Kině Čas.</span></li>
         <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Razítka přidává jen obsluha kina.</strong> Razítko vám dá výhradně obsluha na pokladně — sami si je přidat nemůžete.</span></li>
-        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Kartičku získáte na pokladně.</strong> Vyzvedněte si ji a nechte si ji aktivovat na pokladně kteréhokoli z obou kin.</span></li>
+        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Kartičku si založíte přímo v appce.</strong> Stačí jméno a e-mail — kartičku vám pak aktivuje pokladní při prvním naskenování QR kódu v kterémkoli z obou kin.</span></li>
       </ul>
     </div>
+    <div class="card-panel" id="card-register-block">
+      <h3>Založit si kartičku</h3>
+      <p class="card-panel-text">Zaregistruj se jen jménem a e-mailem — bez hesla. Kartička se ti hned ukáže s QR kódem a pokladní ti ji aktivuje při prvním naskenování na pokladně kteréhokoli z obou kin.</p>
+      <form class="card-register-form" id="card-register-form" novalidate>
+        <label for="card-reg-name">Jméno</label>
+        <input id="card-reg-name" type="text" autocomplete="name" placeholder="Tvoje jméno" />
+        <label for="card-reg-email">E-mail</label>
+        <input id="card-reg-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="jmeno@email.cz" />
+        <p class="card-error" id="card-register-error" role="alert" hidden></p>
+        <button class="btn-dark" type="submit" id="card-register-btn">Zaregistrovat kartičku</button>
+      </form>
+    </div>
+
     <div class="card-panel" id="card-link-block">
-      <h3>Propojit kartičku z pokladny</h3>
+      <h3>Mám kód z pokladny</h3>
       <p class="card-panel-text">Kartičku ti vydá pokladna v Kině Drahomíra nebo v Kině Čas a dá ti k ní propojovací kód — po propojení se ti tu razítka ukážou živě.</p>
       <form class="card-link-form" id="card-link-form">
         <label for="card-token-input">Propojovací kód z pokladny</label>
@@ -2828,6 +2854,7 @@ document.querySelectorAll("[data-refresh-programme]").forEach(function(el){
 
 /* ================= Věrnostní kartička – živé propojení s pokladnou ================= */
 var LOYALTY_API_URL = "https://c--744cf569-aebf-4c1b-97ca-103a8d5ec523-prod.lovable.cloud/rest/v1/rpc/get_loyalty_card_status";
+var LOYALTY_REGISTER_URL = LOYALTY_API_URL.replace(/get_loyalty_card_status$/, "register_loyalty_card");
 var LOYALTY_API_KEY = "sb_publishable_szDTe2tRH1iceqZJ4dOdoQ_tAueJR9j";
 var loyaltyMemToken = null;
 var loyaltyMemStatus = null;
@@ -2877,6 +2904,71 @@ function loyaltyFetchStatus(token){
     if (Array.isArray(data)) return data.length ? data[0] : null;
     return data || null;
   });
+}
+function loyaltyRandomBytes(n){
+  var arr = new Uint8Array(n);
+  window.crypto.getRandomValues(arr);
+  return arr;
+}
+function loyaltyGenToken(){
+  var bytes = loyaltyRandomBytes(24);
+  var hex = "";
+  for (var i = 0; i < bytes.length; i++){
+    var h = bytes[i].toString(16);
+    if (h.length < 2) h = "0" + h;
+    hex += h;
+  }
+  return "kvt_" + hex;
+}
+function loyaltyGenShortCode(){
+  var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  var bytes = loyaltyRandomBytes(8);
+  var chars = "";
+  for (var i = 0; i < 8; i++) chars += alphabet.charAt(bytes[i] % alphabet.length);
+  return "KV-" + chars.slice(0, 4) + "-" + chars.slice(4);
+}
+function loyaltyRegisterCall(name, email, token, shortCode){
+  return fetch(LOYALTY_REGISTER_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": LOYALTY_API_KEY,
+      "Authorization": "Bearer " + LOYALTY_API_KEY
+    },
+    body: JSON.stringify({ p_name: name, p_email: email, p_secret_token: token, p_short_code: shortCode, p_is_test: false })
+  }).then(function(res){
+    return res.json().catch(function(){ return null; }).then(function(data){
+      if (Array.isArray(data)) return data.length ? data[0] : null;
+      return data || null;
+    });
+  });
+}
+function loyaltyRegisterErrorText(code){
+  if (code === "invalid_email") return "Neplatný e-mail — zkontroluj prosím adresu a zkus to znovu.";
+  if (code === "email_has_active_card") return "Na tento e-mail už existuje aktivní kartička.";
+  if (code === "email_has_pending_card") return "Na tento e-mail už kartička čeká na aktivaci na pokladně.";
+  return "Registraci se nepodařilo dokončit. Zkus to prosím znovu.";
+}
+function loyaltyRegister(name, email){
+  var token = loyaltyGenToken();
+  var attempts = 0;
+  function attempt(){
+    attempts++;
+    var shortCode = loyaltyGenShortCode();
+    return loyaltyRegisterCall(name, email, token, shortCode).then(function(data){
+      if (data && data.ok){
+        var status = { short_code: shortCode, stamps: 0, status: "pending", holder_name: name };
+        loyaltySave(token, status);
+        return status;
+      }
+      var errCode = data && data.error ? String(data.error) : "";
+      if (errCode === "short_code_taken" && attempts < 6) return attempt();
+      var err = new Error(loyaltyRegisterErrorText(errCode));
+      err.userMessage = loyaltyRegisterErrorText(errCode);
+      throw err;
+    });
+  }
+  return attempt();
 }
 function loyaltyCinemaName(entry){
   var raw = entry.cinema || entry.cinema_name || entry.venue || entry.location || entry.cinema_code || "";
@@ -2945,6 +3037,7 @@ function renderLoyaltyCard(status, offline){
   var grid = document.getElementById("stamp-grid");
   var live = document.getElementById("loyalty-live");
   var note = document.getElementById("loyalty-note");
+  var regBlock = document.getElementById("card-register-block");
   var linkBlock = document.getElementById("card-link-block");
   var connBlock = document.getElementById("card-connected-block");
   if (!status){
@@ -2953,16 +3046,19 @@ function renderLoyaltyCard(status, offline){
     grid.innerHTML = emptyHtml;
     live.hidden = true;
     renderLoyaltyQr("");
-    note.textContent = "Kartička zatím není propojená — políčka jsou prázdná. Propoj si ji níže kódem z pokladny a razítka se ti tu ukážou živě.";
+    note.textContent = "Kartičku zatím nemáš založenou — políčka jsou prázdná. Založ si ji níže registrací, nebo si ji propoj kódem z pokladny, a razítka se ti tu ukážou živě.";
+    regBlock.hidden = false;
     linkBlock.hidden = false;
     connBlock.hidden = true;
     return;
   }
   var max = Number(status.max_stamps) || 9;
   if (max < 1) max = 9;
+  var cardStatus = status.status || "active";
   var stamps = Number(status.stamps) || 0;
   if (stamps < 0) stamps = 0;
   if (stamps > max) stamps = max;
+  if (cardStatus === "pending") stamps = 0;
   var html = "";
   for (var j = 1; j <= max; j++){
     if (j <= stamps) html += '<div class="stamp-slot filled"><span class="num">✓</span><span class="lbl">razítko</span></div>';
@@ -2970,13 +3066,31 @@ function renderLoyaltyCard(status, offline){
   }
   grid.innerHTML = html;
   document.getElementById("loyalty-code").textContent = status.short_code || "";
+  var holderEl = document.getElementById("loyalty-holder");
+  if (status.holder_name){ holderEl.textContent = status.holder_name; holderEl.hidden = false; }
+  else { holderEl.textContent = ""; holderEl.hidden = true; }
   renderLoyaltyQr(status.short_code);
   document.getElementById("loyalty-count").textContent = "Razítka: " + stamps + " / " + max;
+  var banner = document.getElementById("loyalty-status-banner");
+  if (cardStatus === "pending"){
+    banner.textContent = "Kartička čeká na aktivaci — ukažte QR kód na pokladně v kterémkoli z obou kin, pokladní kartičku aktivuje a razítka se vám tu pak ukážou živě.";
+    banner.className = "loyalty-status-banner pending";
+    banner.hidden = false;
+  } else if (cardStatus === "blocked"){
+    banner.textContent = "Kartička je zablokovaná — obraťte se prosím na pokladnu.";
+    banner.className = "loyalty-status-banner blocked";
+    banner.hidden = false;
+  } else {
+    banner.textContent = "";
+    banner.hidden = true;
+  }
   document.getElementById("free-entry-banner").hidden = !status.free_entry_available;
   document.getElementById("loyalty-offline").hidden = !offline;
-  note.textContent = offline
-    ? "Kartička je propojená. Níže je poslední stav, který se podařilo načíst z pokladny."
-    : "Kartička je propojená s pokladnou — razítka níže jsou živě z pokladny obou kin.";
+  note.textContent = cardStatus === "pending"
+    ? "Kartička je založená a čeká na aktivaci na pokladně."
+    : (offline
+      ? "Kartička je propojená. Níže je poslední stav, který se podařilo načíst z pokladny."
+      : "Kartička je propojená s pokladnou — razítka níže jsou živě z pokladny obou kin.");
   var hist = Array.isArray(status.history) ? status.history.slice(0, 5) : [];
   var list = document.getElementById("card-history");
   list.innerHTML = "";
@@ -2989,6 +3103,7 @@ function renderLoyaltyCard(status, offline){
   });
   document.getElementById("card-history-empty").hidden = list.children.length > 0;
   live.hidden = false;
+  regBlock.hidden = true;
   linkBlock.hidden = true;
   connBlock.hidden = false;
 }
@@ -3018,6 +3133,35 @@ function refreshLoyaltyCard(){
   });
 }
 (function initLoyaltyCard(){
+  var regForm = document.getElementById("card-register-form");
+  var regName = document.getElementById("card-reg-name");
+  var regEmail = document.getElementById("card-reg-email");
+  var regBtn = document.getElementById("card-register-btn");
+  regForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = (regName.value || "").trim();
+    var email = (regEmail.value || "").trim();
+    loyaltyShowError("card-register-error", "");
+    if (name.length < 2){
+      loyaltyShowError("card-register-error", "Zadej prosím své jméno (alespoň 2 znaky).");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      loyaltyShowError("card-register-error", "Neplatný e-mail — zkontroluj prosím adresu a zkus to znovu.");
+      return;
+    }
+    regBtn.disabled = true;
+    var regOriginalText = regBtn.textContent;
+    regBtn.textContent = "Registruji…";
+    loyaltyRegister(name, email).then(function(status){
+      regBtn.disabled = false; regBtn.textContent = regOriginalText;
+      regName.value = ""; regEmail.value = "";
+      renderLoyaltyCard(status, false);
+    }).catch(function(err){
+      regBtn.disabled = false; regBtn.textContent = regOriginalText;
+      loyaltyShowError("card-register-error", (err && err.userMessage) || "Nepodařilo se připojit k serveru. Zkontroluj internet a zkus to znovu.");
+    });
+  });
   var form = document.getElementById("card-link-form");
   var input = document.getElementById("card-token-input");
   var btn = document.getElementById("card-link-btn");
@@ -3049,6 +3193,7 @@ function refreshLoyaltyCard(){
   document.getElementById("card-refresh-btn").addEventListener("click", function(){ refreshLoyaltyCard(); });
   document.getElementById("card-disconnect-btn").addEventListener("click", function(){
     loyaltyClear();
+    loyaltyShowError("card-register-error", "");
     loyaltyShowError("card-link-error", "");
     loyaltyShowError("card-refresh-error", "");
     renderLoyaltyCard(null, false);
