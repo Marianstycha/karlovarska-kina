@@ -356,8 +356,45 @@
     justify-content:center; gap:1px; text-align:center; padding:4px}
   .stamp-slot .num{font-family:"Archivo","Manrope",sans-serif; font-weight:800; font-size:1.05rem; color:#d7d9df}
   .stamp-slot .lbl{font-size:.56rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#8f939f}
+  .stamp-slot.filled{border:2px solid var(--gold); background:linear-gradient(145deg,#ffd34d,var(--gold) 55%,#d97706);
+    box-shadow:0 8px 20px rgba(242,176,30,.35)}
+  .stamp-slot.filled .num{color:#241a00; font-size:1.25rem}
+  .stamp-slot.filled .lbl{color:rgba(36,26,0,.75)}
   .loyalty-caption{margin:18px 0 0; font-weight:700; color:#f3d489}
   .loyalty-note{margin:8px 0 0; color:var(--muted); font-weight:600; font-size:.94rem}
+  .loyalty-live{margin-top:22px; border-top:1px solid var(--line); padding-top:20px}
+  .loyalty-code-label{margin:0; color:var(--muted); font-weight:700; font-size:.9rem}
+  .loyalty-code{font-family:"Archivo","Manrope",sans-serif; font-size:clamp(1.9rem,7vw,2.6rem);
+    font-weight:800; letter-spacing:.04em; line-height:1.1; margin:4px 0 0; word-break:break-all}
+  .loyalty-count{font-family:"Archivo","Manrope",sans-serif; font-size:1.25rem; font-weight:800; margin:10px 0 0}
+  .free-entry-banner{margin:16px 0 0; background:linear-gradient(135deg,#ffd34d,var(--gold));
+    color:#241a00; font-weight:800; font-size:1.12rem; border-radius:16px; padding:15px 18px;
+    box-shadow:0 12px 28px rgba(242,176,30,.35)}
+  .offline-note{margin:14px 0 0; display:inline-flex; background:var(--surface3); border:1px solid var(--line-strong);
+    color:#d6d8df; font-weight:700; font-size:.9rem; border-radius:999px; padding:6px 14px}
+  .history-title{font-family:"Archivo","Manrope",sans-serif; font-size:1.05rem; font-weight:800; margin:22px 0 10px}
+  .history-list{margin:0; padding:0; list-style:none; display:grid; gap:8px}
+  .history-list li{background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:14px;
+    padding:11px 14px; font-weight:600; color:#e6e7ec; font-size:.95rem}
+  .history-list li strong{color:#fff}
+  .history-empty{margin:0; color:var(--muted); font-weight:600}
+  .card-panel{margin-top:18px; background:var(--surface); border:1px solid var(--line);
+    border-radius:24px; padding:24px}
+  .card-panel h3{font-family:"Archivo","Manrope",sans-serif; font-size:1.35rem; margin:0 0 10px}
+  .card-panel-text{color:#d6d8df; font-weight:600; margin:0 0 16px}
+  .card-link-form label{display:block; font-weight:800; margin-bottom:8px}
+  .card-link-form textarea{width:100%; border:1px solid var(--line-strong); border-radius:14px;
+    padding:13px 15px; font:inherit; font-size:16px; background:var(--surface2); color:var(--ink);
+    resize:vertical; min-height:76px}
+  .card-link-form textarea::placeholder{color:var(--faint)}
+  .card-link-form .btn-dark{margin-top:14px; width:100%; justify-content:center}
+  .card-link-form .btn-dark[disabled]{opacity:.6; cursor:wait}
+  .card-error{margin:12px 0 0; background:rgba(232,17,45,.14); border:1px solid rgba(255,43,71,.45);
+    color:#ffb3bc; font-weight:700; border-radius:14px; padding:12px 15px}
+  .card-connected-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px}
+  .btn-disconnect{border:0; background:transparent; color:var(--muted); font-weight:700;
+    text-decoration:underline; text-underline-offset:3px; padding:10px 6px; min-height:44px}
+  .btn-disconnect:hover{color:#fff}
   .card-rules{margin-top:18px; background:var(--surface); border:1px solid var(--line);
     border-radius:24px; padding:24px}
   .card-rules h3{font-family:"Archivo","Manrope",sans-serif; font-size:1.35rem; margin:0 0 14px}
@@ -1260,7 +1297,7 @@
     <h2 class="section-title">Věrnostní kartička</h2>
     <p class="section-sub">Jedna kartička pro obě kina — razítka z Kina Drahomíra i Kina Čas se sčítají na jedné kartičce a vstup zdarma platí v obou kinech.</p>
 
-    <article class="loyalty-card" aria-label="Ukázka věrnostní kartičky s devíti prázdnými políčky pro razítka">
+    <article class="loyalty-card" aria-label="Věrnostní kartička pro obě kina">
       <div class="loyalty-head">
         <div>
           <h3 class="loyalty-title">Kartička věrného diváka</h3>
@@ -1272,7 +1309,7 @@
           <img class="logo-c" src="assets/logo-cas.png" alt="Kino Čas Karlovy Vary" />
         </div>
       </div>
-      <div class="stamp-grid" aria-hidden="true">
+      <div class="stamp-grid" id="stamp-grid" aria-hidden="true">
         <div class="stamp-slot"><span class="num">1</span><span class="lbl">razítko</span></div>
         <div class="stamp-slot"><span class="num">2</span><span class="lbl">razítko</span></div>
         <div class="stamp-slot"><span class="num">3</span><span class="lbl">razítko</span></div>
@@ -1284,7 +1321,17 @@
         <div class="stamp-slot"><span class="num">9</span><span class="lbl">razítko</span></div>
       </div>
       <p class="loyalty-caption">9 razítek = vstup na projekci zdarma</p>
-      <p class="loyalty-note">Políčka výše jsou jen ukázka kartičky. Skutečný počet razítek na vaší kartičce eviduje pokladna kina, v appce se proto žádný stav nezobrazuje.</p>
+      <p class="loyalty-note" id="loyalty-note">Kartička zatím není propojená — políčka jsou prázdná. Propoj si ji níže kódem z pokladny a razítka se ti tu ukážou živě.</p>
+      <div class="loyalty-live" id="loyalty-live" hidden>
+        <p class="loyalty-code-label">Kód tvé kartičky</p>
+        <p class="loyalty-code" id="loyalty-code"></p>
+        <p class="loyalty-count" id="loyalty-count"></p>
+        <p class="free-entry-banner" id="free-entry-banner" hidden>Máš vstup na projekci zdarma!</p>
+        <p class="offline-note" id="loyalty-offline" hidden>Bez připojení — poslední známý stav.</p>
+        <h4 class="history-title">Poslední pohyby</h4>
+        <ul class="history-list" id="card-history"></ul>
+        <p class="history-empty" id="card-history-empty" hidden>Zatím tu nejsou žádné pohyby.</p>
+      </div>
     </article>
 
     <div class="card-rules">
@@ -1296,6 +1343,27 @@
         <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Kartičku získáte na pokladně.</strong> Vyzvedněte si ji a nechte si ji aktivovat na pokladně kteréhokoli z obou kin.</span></li>
       </ul>
     </div>
+    <div class="card-panel" id="card-link-block">
+      <h3>Propojit kartičku z pokladny</h3>
+      <p class="card-panel-text">Kartičku ti vydá pokladna v Kině Drahomíra nebo v Kině Čas a dá ti k ní propojovací kód — po propojení se ti tu razítka ukážou živě.</p>
+      <form class="card-link-form" id="card-link-form">
+        <label for="card-token-input">Propojovací kód z pokladny</label>
+        <textarea id="card-token-input" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Vlož sem propojovací kód, který jsi dostal/a na pokladně"></textarea>
+        <p class="card-error" id="card-link-error" role="alert" hidden></p>
+        <button class="btn-dark" type="submit" id="card-link-btn">Propojit kartičku</button>
+      </form>
+    </div>
+
+    <div class="card-panel" id="card-connected-block" hidden>
+      <h3>Moje kartička je propojená</h3>
+      <p class="card-panel-text">Stav výše se načítá živě z pokladny. Po přidání razítka na pokladně si ho tu můžeš kdykoli znovu načíst.</p>
+      <p class="card-error" id="card-refresh-error" role="alert" hidden></p>
+      <div class="card-connected-actions">
+        <button class="btn-dark" type="button" id="card-refresh-btn">Obnovit</button>
+        <button class="btn-disconnect" type="button" id="card-disconnect-btn">Odpojit kartičku</button>
+      </div>
+    </div>
+
     <div class="voucher-actions">
       <button class="btn-dark" type="button" data-goto-view="program">Vybrat film a vstupenky</button>
       <button class="btn-ghost" type="button" data-goto-view="kalendar">Otevřít kalendář</button>
@@ -2176,6 +2244,7 @@ function showView(view, navKey, scrollId){
   var stripBar = document.getElementById("strip-bar");
   if (stripBar) stripBar.hidden = view !== "program";
   if (view === "program") requestAnimationFrame(centerStrip);
+  if (view === "karticka" && typeof refreshLoyaltyCard === "function") refreshLoyaltyCard();
   document.querySelectorAll(".tab[data-view]").forEach(function(el){
     el.setAttribute("aria-selected", el.getAttribute("data-view") === view ? "true" : "false");
   });
@@ -2716,6 +2785,217 @@ document.querySelectorAll("[data-refresh-programme]").forEach(function(el){
     location.reload();
   });
 });
+
+/* ================= Věrnostní kartička – živé propojení s pokladnou ================= */
+var LOYALTY_API_URL = "https://c--744cf569-aebf-4c1b-97ca-103a8d5ec523-prod.lovable.cloud/rest/v1/rpc/get_loyalty_card_status";
+var LOYALTY_API_KEY = "sb_publishable_szDTe2tRH1iceqZJ4dOdoQ_tAueJR9j";
+var loyaltyMemToken = null;
+var loyaltyMemStatus = null;
+
+function loyaltyGetToken(){
+  try { return window.localStorage.getItem("kinoCardToken") || loyaltyMemToken; }
+  catch (e) { return loyaltyMemToken; }
+}
+function loyaltyGetStatus(){
+  try {
+    var raw = window.localStorage.getItem("kinoCardStatus");
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return loyaltyMemStatus;
+}
+function loyaltySave(token, status){
+  loyaltyMemToken = token; loyaltyMemStatus = status;
+  try {
+    window.localStorage.setItem("kinoCardToken", token);
+    window.localStorage.setItem("kinoCardStatus", JSON.stringify(status));
+  } catch (e) {}
+}
+function loyaltySaveStatus(status){
+  loyaltyMemStatus = status;
+  try { window.localStorage.setItem("kinoCardStatus", JSON.stringify(status)); } catch (e) {}
+}
+function loyaltyClear(){
+  loyaltyMemToken = null; loyaltyMemStatus = null;
+  try {
+    window.localStorage.removeItem("kinoCardToken");
+    window.localStorage.removeItem("kinoCardStatus");
+  } catch (e) {}
+}
+function loyaltyFetchStatus(token){
+  return fetch(LOYALTY_API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": LOYALTY_API_KEY,
+      "Authorization": "Bearer " + LOYALTY_API_KEY
+    },
+    body: JSON.stringify({ p_secret_token: token })
+  }).then(function(res){
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).then(function(data){
+    if (Array.isArray(data)) return data.length ? data[0] : null;
+    return data || null;
+  });
+}
+function loyaltyCinemaName(entry){
+  var raw = entry.cinema || entry.cinema_name || entry.venue || entry.location || entry.cinema_code || "";
+  if (!raw) return "";
+  var s = String(raw).toLowerCase();
+  if (s.indexOf("drahom") !== -1 || s === "d") return "Kino Drahomíra";
+  if (s.indexOf("cas") !== -1 || s.indexOf("čas") !== -1 || s === "c") return "Kino Čas";
+  return String(raw);
+}
+function loyaltyHistoryText(entry){
+  if (!entry || typeof entry !== "object") return String(entry || "");
+  var parts = [];
+  var dateRaw = entry.created_at || entry.date || entry.inserted_at || entry.at || entry.timestamp || "";
+  if (dateRaw){
+    var d = new Date(dateRaw);
+    if (!isNaN(d.getTime())){
+      parts.push(d.toLocaleDateString("cs-CZ") + " " + d.toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" }));
+    } else parts.push(String(dateRaw));
+  }
+  var delta = entry.stamps_delta;
+  if (delta === undefined) delta = entry.delta;
+  if (delta === undefined) delta = entry.stamps_change;
+  if (delta === undefined) delta = entry.change;
+  if (delta === undefined) delta = entry.amount;
+  var type = entry.type || entry.action || entry.kind || "";
+  if (delta !== undefined && delta !== null && delta !== ""){
+    var n = Number(delta);
+    if (!isNaN(n)) parts.push((n > 0 ? "+" : "") + n + (Math.abs(n) === 1 ? " razítko" : (Math.abs(n) >= 2 && Math.abs(n) <= 4 ? " razítka" : " razítek")));
+    else parts.push(String(delta));
+  } else if (type){
+    var t = String(type).toLowerCase();
+    if (t.indexOf("redeem") !== -1 || t.indexOf("free") !== -1 || t.indexOf("vstup") !== -1) parts.push("vstup zdarma");
+    else if (t.indexOf("stamp") !== -1 || t.indexOf("add") !== -1) parts.push("přidání razítka");
+    else parts.push(String(type));
+  }
+  var note = entry.note || entry.description || entry.label || "";
+  if (note && String(note).toLowerCase() !== String(type).toLowerCase()) parts.push(String(note));
+  var cinema = loyaltyCinemaName(entry);
+  if (cinema) parts.push(cinema);
+  return parts.join(" · ");
+}
+function renderLoyaltyCard(status, offline){
+  var grid = document.getElementById("stamp-grid");
+  var live = document.getElementById("loyalty-live");
+  var note = document.getElementById("loyalty-note");
+  var linkBlock = document.getElementById("card-link-block");
+  var connBlock = document.getElementById("card-connected-block");
+  if (!status){
+    var emptyHtml = "";
+    for (var i = 1; i <= 9; i++) emptyHtml += '<div class="stamp-slot"><span class="num">' + i + '</span><span class="lbl">razítko</span></div>';
+    grid.innerHTML = emptyHtml;
+    live.hidden = true;
+    note.textContent = "Kartička zatím není propojená — políčka jsou prázdná. Propoj si ji níže kódem z pokladny a razítka se ti tu ukážou živě.";
+    linkBlock.hidden = false;
+    connBlock.hidden = true;
+    return;
+  }
+  var max = Number(status.max_stamps) || 9;
+  if (max < 1) max = 9;
+  var stamps = Number(status.stamps) || 0;
+  if (stamps < 0) stamps = 0;
+  if (stamps > max) stamps = max;
+  var html = "";
+  for (var j = 1; j <= max; j++){
+    if (j <= stamps) html += '<div class="stamp-slot filled"><span class="num">✓</span><span class="lbl">razítko</span></div>';
+    else html += '<div class="stamp-slot"><span class="num">' + j + '</span><span class="lbl">razítko</span></div>';
+  }
+  grid.innerHTML = html;
+  document.getElementById("loyalty-code").textContent = status.short_code || "";
+  document.getElementById("loyalty-count").textContent = "Razítka: " + stamps + " / " + max;
+  document.getElementById("free-entry-banner").hidden = !status.free_entry_available;
+  document.getElementById("loyalty-offline").hidden = !offline;
+  note.textContent = offline
+    ? "Kartička je propojená. Níže je poslední stav, který se podařilo načíst z pokladny."
+    : "Kartička je propojená s pokladnou — razítka níže jsou živě z pokladny obou kin.";
+  var hist = Array.isArray(status.history) ? status.history.slice(0, 5) : [];
+  var list = document.getElementById("card-history");
+  list.innerHTML = "";
+  hist.forEach(function(entry){
+    var text = loyaltyHistoryText(entry);
+    if (!text) return;
+    var li = document.createElement("li");
+    li.textContent = text;
+    list.appendChild(li);
+  });
+  document.getElementById("card-history-empty").hidden = list.children.length > 0;
+  live.hidden = false;
+  linkBlock.hidden = true;
+  connBlock.hidden = false;
+}
+function loyaltyShowError(id, msg){
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (msg){ el.textContent = msg; el.hidden = false; }
+  else { el.textContent = ""; el.hidden = true; }
+}
+function refreshLoyaltyCard(){
+  var token = loyaltyGetToken();
+  if (!token){ renderLoyaltyCard(null, false); return; }
+  var cached = loyaltyGetStatus();
+  if (cached) renderLoyaltyCard(cached, false);
+  loyaltyShowError("card-refresh-error", "");
+  loyaltyFetchStatus(token).then(function(data){
+    if (!data){
+      loyaltyShowError("card-refresh-error", "Tento kód se nenašel. Zkontroluj, jestli je opsaný celý a správně — případně se zeptej na pokladně.");
+      if (!cached) renderLoyaltyCard(null, false);
+      return;
+    }
+    loyaltySaveStatus(data);
+    renderLoyaltyCard(data, false);
+  }).catch(function(){
+    if (cached) renderLoyaltyCard(cached, true);
+    else loyaltyShowError("card-refresh-error", "Nepodařilo se připojit k serveru. Zkontroluj internet a zkus to znovu.");
+  });
+}
+(function initLoyaltyCard(){
+  var form = document.getElementById("card-link-form");
+  var input = document.getElementById("card-token-input");
+  var btn = document.getElementById("card-link-btn");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = (input.value || "").replace(/\s+/g, "");
+    loyaltyShowError("card-link-error", "");
+    if (!code){
+      loyaltyShowError("card-link-error", "Tento kód se nenašel. Zkontroluj, jestli je opsaný celý a správně — případně se zeptej na pokladně.");
+      return;
+    }
+    btn.disabled = true;
+    var originalText = btn.textContent;
+    btn.textContent = "Propojuji…";
+    loyaltyFetchStatus(code).then(function(data){
+      btn.disabled = false; btn.textContent = originalText;
+      if (!data){
+        loyaltyShowError("card-link-error", "Tento kód se nenašel. Zkontroluj, jestli je opsaný celý a správně — případně se zeptej na pokladně.");
+        return;
+      }
+      loyaltySave(code, data);
+      input.value = "";
+      renderLoyaltyCard(data, false);
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = originalText;
+      loyaltyShowError("card-link-error", "Nepodařilo se připojit k serveru. Zkontroluj internet a zkus to znovu.");
+    });
+  });
+  document.getElementById("card-refresh-btn").addEventListener("click", function(){ refreshLoyaltyCard(); });
+  document.getElementById("card-disconnect-btn").addEventListener("click", function(){
+    loyaltyClear();
+    loyaltyShowError("card-link-error", "");
+    loyaltyShowError("card-refresh-error", "");
+    renderLoyaltyCard(null, false);
+  });
+  var token = loyaltyGetToken();
+  if (token){
+    var cached = loyaltyGetStatus();
+    if (cached) renderLoyaltyCard(cached, false);
+  } else {
+    renderLoyaltyCard(null, false);
+  }
+})();
 
 /* ================= Start ================= */
 renderProgrammeVerified();
