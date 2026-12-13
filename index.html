@@ -955,6 +955,26 @@
     html{scroll-behavior:auto}
     #intro,.intro-inner,.modal-card,.hero-card .art img,.mini-main .poster{animation:none; transition:none}
   }
+
+  /* ===== Detail filmu: popis, meta, trailery, hodnocení ===== */
+  .detail-desc{margin:16px 0 0; line-height:1.55; color:#dfe1e8; font-size:.98rem}
+  .detail-trailers{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+  .detail-trailers a{flex:1; justify-content:center; white-space:nowrap}
+  .rating-block{margin-top:24px; border-top:1px solid rgba(255,255,255,.12); padding-top:16px}
+  .rating-block h4{margin:0 0 8px; font-size:.95rem; font-weight:800}
+  .stars{display:flex; gap:6px}
+  .stars button{background:none; border:0; padding:2px; font-size:1.7rem; line-height:1;
+    color:rgba(255,255,255,.28); cursor:pointer}
+  .stars button.on{color:#f5b301}
+  .rating-own,.rating-agg{margin:8px 0 0; color:#cfd2da; font-size:.9rem}
+  /* ===== Přepínač jazyka CZ/EN ===== */
+  .lang-switch{display:inline-flex; gap:2px; background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:2px; flex:none}
+  .lang-switch button{border:0; background:transparent; color:#cfd2da; font-weight:800;
+    font-size:.8rem; padding:6px 10px; border-radius:999px; cursor:pointer}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent,#e50914); color:#fff}
+  .lang-row{display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:12px 4px; font-weight:700}
 </style>
 </head>
 <body>
@@ -1007,6 +1027,10 @@
         <button class="tab" type="button" role="tab" data-view="souteze" aria-selected="false">Soutěže</button>
       </div>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Jazyk / Language">
+      <button type="button" data-lang="cs" aria-pressed="true">CZ</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
     <button class="btn-install-small" type="button" data-install>
       <svg class="install-icon-download" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
       <svg class="install-icon-share" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
@@ -1467,6 +1491,12 @@
     <div class="dialog-body">
       <h3 class="dialog-title" id="more-title">Naše kina</h3>
       <p class="lead">Dvě kina v Karlových Varech, jeden společný program.</p>
+      <div class="lang-row"><span>Jazyk aplikace</span>
+        <span class="lang-switch" role="group" aria-label="Jazyk / Language">
+          <button type="button" data-lang="cs" aria-pressed="true">CZ</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </span>
+      </div>
       <div class="more-list">
         <button class="more-item install-highlight" type="button" data-install>
           <svg class="install-icon-download" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
@@ -1648,7 +1678,10 @@ var CINEMAS = {
     instagram: "https://www.instagram.com/kino.cas/",
     map: "https://www.google.com/maps/dir/?api=1&destination=Kino+%C4%8Cas+T.+G.+Masaryka+541%2F3+Karlovy+Vary" }
 };
-/* [kino, datum, čas, název, verze, poznámka, speciální, přímý odkaz na vstupenky pro tuto projekci] */
+/* [kino, datum, čas, název, verze, poznámka, speciální, přímý odkaz na vstupenky pro tuto projekci,
+   NEPOVINNÉ (chybí-li, řádek se v detailu nezobrazí): 8 popis, 9 délka v minutách, 10 přístupnost,
+   11 žánry (pole nebo text), 12 režie, 13 hrají (pole nebo text), 14 trailerUrl (oficiální YouTube
+   odkaz z detailu filmu na webu kina), 15 trailerSearchUrl (odkaz na vyhledávání na YouTube)] */
 var SCREENINGS = [
   ["drahomira","2026-12-13","14:30","Asterix a Obelix: Království Núbie","2D, český dabing","",0,"https://shop.entradio.cz/event/142958?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
   ["cas","2026-12-13","15:00","Hexe: Magický svět","3D, český dabing","",0,"https://shop.entradio.cz/event/142858"],
@@ -1745,7 +1778,10 @@ var SCREENINGS = [
   var p = r[1].split("-"), t = r[2].split(":");
   return new Date(+p[0], +p[1] - 1, +p[2], +t[0], +t[1]) > new Date();
 }).map(function(r, i){
-  return { id:i, cinema:r[0], date:r[1], time:r[2], title:r[3], version:r[4], note:r[5], special:!!r[6], ticketUrl:r[7] || "" };
+  return { id:i, cinema:r[0], date:r[1], time:r[2], title:r[3], version:r[4], note:r[5], special:!!r[6], ticketUrl:r[7] || "",
+    description:r[8] || "", durationMin:r[9] || null, ageRating:r[10] || "",
+    genres:r[11] || "", director:r[12] || "", cast:r[13] || "",
+    trailerUrl:r[14] || "", trailerSearchUrl:r[15] || "" };
 });
 var COMPETITIONS = [];
 /* Partner Agentura VLNY music agency – akce ověřeny 13. 12. 2026 na vlny-musicag.cz.
@@ -1844,7 +1880,7 @@ function nextScreening(title){
   return SCREENINGS.filter(function(x){ return x.title === title; })
     .sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); })[0];
 }
-function fmtShort(ds){ var d=parseDate(ds); return DOW[d.getDay()].slice(0,2)+" "+d.getDate()+". "+(d.getMonth()+1)+"."; }
+function fmtShort(ds){ var d=parseDate(ds); if (APP_LANG === "en") return DOW[d.getDay()].slice(0,2)+" "+d.getDate()+" "+MONTHS[d.getMonth()].slice(0,3); return DOW[d.getDay()].slice(0,2)+" "+d.getDate()+". "+(d.getMonth()+1)+"."; }
 
 /* ================= Pomocné ================= */
 var DOW = ["neděle","pondělí","úterý","středa","čtvrtek","pátek","sobota"];
@@ -1853,7 +1889,7 @@ var MONTHS_NOM = ["leden","únor","březen","duben","květen","červen","červen
 function parseDate(s){ var p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
 function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function fmtDay(s){ var d=parseDate(s); return DOW[d.getDay()]+" "+d.getDate()+". "+MONTHS[d.getMonth()]+" "+d.getFullYear(); }
+function fmtDay(s){ var d=parseDate(s); if (APP_LANG === "en") return DOW[d.getDay()]+" "+d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear(); return DOW[d.getDay()]+" "+d.getDate()+". "+MONTHS[d.getMonth()]+" "+d.getFullYear(); }
 function todayIso(){ return iso(new Date()); }
 function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 
@@ -2182,7 +2218,7 @@ function vlnyCard(x){
      Akce bez ověřeného prodeje mají jen poctivé „Info u partnera" na hlavní web
      Agentury VLNY – detailní odkazy /akce/<id> se jako vstupenky nepoužívají. */
   var ticket = x[6]
-    ? '<div class="vlny-ticket"><a href="'+esc(x[6])+'" target="_blank" rel="noopener" aria-label="Koupit vstupenky na akci '+esc(x[2])+'">Koupit vstupenky ›</a></div>'
+    ? '<div class="vlny-ticket"><a href="'+esc(x[6])+'" target="_blank" rel="noopener" data-vlny-ticket="'+esc(x[2])+'" aria-label="Koupit vstupenky na akci '+esc(x[2])+'">Koupit vstupenky ›</a></div>'
     : '<div class="vlny-ticket"><a class="vlny-info" href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener" aria-label="Informace o akci '+esc(x[2])+' u partnera Agentura VLNY">Info u partnera ›</a></div>';
   return '<article class="vlny-card">'+
     '<div class="vlny-art"><img src="assets/vlny/'+x[4]+'.jpg" alt="Plakát akce: '+esc(x[2])+'" loading="lazy" />'+
@@ -2248,9 +2284,292 @@ function renderCompetitions(){
   });
 }
 
+
+/* ================= Jazyk CZ/EN =================
+   Volba se ukládá do localStorage (kinoAppLang) a platí i po opětovném
+   otevření. Překládají se texty rozhraní; názvy filmů a data programu
+   zůstávají beze změny. */
+var APP_LANG = "cs";
+try { APP_LANG = window.localStorage.getItem("kinoAppLang") === "en" ? "en" : "cs"; } catch (e) {}
+var I18N_EN = {
+  "Program":"Programme","Kalendář":"Calendar","Kartička":"Loyalty card","Vouchery":"Vouchers",
+  "Soutěže":"Competitions","Více":"More","Stáhnout":"Download","Stáhnout do mobilu":"Download to your phone",
+  "Obě kina":"Both cinemas","Vše":"All","Dnes":"Today","Dnes v kinech":"Today at the cinema",
+  "Zítra v kinech":"Tomorrow at the cinema","v obou kinech":"in both cinemas",
+  "Tento den":"On this day","nic nehrajeme":"we are not screening anything",
+  " projekce a akce ":" screenings & events ",
+  "Kulturní akce":"Cultural events","Naše topky":"Our top picks","Bio senior":"Bio Senior",
+  "Děti v kině":"Kids at the Cinema","Celý program kin":"Full cinema programme",
+  "Zakoupit vstupenky":"Buy tickets","ZAKOUPIT VSTUPENKY":"BUY TICKETS",
+  "Vstupenky na pokladně":"Tickets at the box office","VSTUPENKY NA POKLADNĚ":"TICKETS AT THE BOX OFFICE",
+  "Vstupenky na pokladně kina":"Tickets at the cinema box office",
+  "Mapa a cesta":"Map & directions","Navigace":"Directions","Další časy tohoto titulu":"More times for this title",
+  "Trailer":"Trailer","Vyhledat trailer na YouTube":"Search for the trailer on YouTube",
+  "Vaše hodnocení":"Your rating","Vaše hodnocení:":"Your rating:",
+  "Průměr diváků":"Audience average","hodnocení":"ratings",
+  "Režie":"Director","Hrají":"Cast","Žánr":"Genre","Délka":"Running time","Přístupnost":"Age rating",
+  "min":"min",
+  "Karlovy Vary · Dvě kina · Jeden program":"Karlovy Vary · Two cinemas · One programme",
+  "Filmový svět Karlovarských kin":"The film world of Karlovy Vary cinemas",
+  "Projekce, kulturní akce, kalendář, akce partnera Agentura VLNY, vouchery a soutěže na jednom místě.":"Screenings, cultural events, a calendar, Agentura VLNY partner events, vouchers and competitions in one place.",
+  "Ikona na ploše jako appka · zdarma · bez registrace":"Home-screen icon like an app · free · no registration",
+  "Vstoupit do filmového světa Karlovarských kin":"Enter the film world of Karlovy Vary cinemas",
+  "Naskenovali jste QR kód? Klepněte na červené tlačítko":"Scanned the QR code? Tap the red button",
+  "— ukáže se jednoduchý návod krok za krokem.":"— a simple step-by-step guide will appear.",
+  "Naše vouchery:":"Our vouchers:","– 3 l popcorn + nápoj jen za":"– 3 l of popcorn + a drink for just",
+  "Obnovit program":"Reload programme",
+  "Stand-up, divadlo, koncerty, LiStOVáNí a další živé akce obou kin.":"Stand-up, theatre, concerts, LiStOVáNí and other live events at both cinemas.",
+  "Zobrazit všechny kulturní akce":"Show all cultural events",
+  "Náš partner":"Our partner",
+  "Koncerty, stand-up, divadlo a velké open-air akce našeho partnera — v našich kinech i na dalších místech v regionu. Tlačítko Koupit vstupenky u každé akce vede rovnou na prodej vstupenek té akce; kde předprodej zatím neběží, najdete odkaz na info u partnera.":"Concerts, stand-up, theatre and big open-air events by our partner — at our cinemas and other venues in the region. The Buy tickets button on each event goes straight to that event's ticket sales; where presale is not running yet, you will find a link to the partner's info.",
+  "Zobrazit všechny akce VLNY":"Show all VLNY events",
+  "★ Naše vouchery · Akční nabídka":"★ Our vouchers · Special offer",
+  "3 l popcorn + nápoj":"3 l of popcorn + a drink",
+  "Klepněte a ukažte voucher na pokladně ›":"Tap and show the voucher at the box office ›",
+  "Filmy, na které se u nás nejvíc těšíme.":"The films we are most looking forward to.",
+  "Klidné projekce pro seniory. Velká písmena, jasné časy, žádný spěch.":"Relaxed screenings for seniors. Large type, clear times, no rush.",
+  "Zobrazit Bio senior v programu":"Show Bio Senior in the programme",
+  "Rodinné filmy pro malé i velké diváky, většinou s českým dabingem.":"Family films for younger and older audiences, mostly dubbed into Czech.",
+  "Zobrazit Děti v kině v programu":"Show Kids at the Cinema in the programme",
+  "Nadcházející projekce a akce obou kin do 25. dubna 2027 — celý zveřejněný program včetně ledna, února, března a dubna. U každé projekce stačí kliknout na „Zakoupit vstupenky“ — otevře se přímo výběr sedadel pro daný termín.":"Upcoming screenings and events at both cinemas until 25 April 2027 — the full published programme including January, February, March and April. Just tap “Buy tickets” on any screening — seat selection for that exact date and time opens directly.",
+  "Oficiální web · kinodrahomira.cz":"Official website · kinodrahomira.cz",
+  "Oficiální web · kinocas.eu":"Official website · kinocas.eu",
+  "Klikněte na datum a hned uvidíte, co se ten den hraje v obou kinech. Tečky v kalendáři ukazují, ve kterém kině se promítá.":"Tap a date to see what is on that day at both cinemas. The dots in the calendar show which cinema is screening.",
+  "Číslo u teček = počet projekcí":"The number by the dots = number of screenings",
+  "Náš partner · VLNY – KONCERTY":"Our partner · VLNY – CONCERTS",
+  "Partnerské akce Agentury VLNY od prosince 2026 do srpna 2027. Některé se konají přímo v Kino Čas a Kino Drahomíra, další v Lidovém domě, Amfiteátru Loket a na dalších místech — u každé akce je místo jasně uvedené.":"Agentura VLNY partner events from December 2026 to August 2027. Some take place right at Kino Čas and Kino Drahomíra, others at Lidový dům, the Loket Amphitheatre and other venues — the venue is clearly listed for every event.",
+  "Web Agentury VLNY":"Agentura VLNY website",
+  "Všechny akce VLNY":"All VLNY events","V našich kinech":"At our cinemas","Další místa partnera":"Other partner venues",
+  "Naše vouchery":"Our vouchers",
+  "Akční nabídka Kina Drahomíra a Kina Čas. Voucher stačí ukázat v appce.":"Special offer from Kino Drahomíra and Kino Čas. Just show the voucher in the app.",
+  "★ Akční nabídka · Výhodný voucher":"★ Special offer · Great-value voucher",
+  "Ukažte voucher v appce na pokladně / u občerstvení.":"Show the voucher in the app at the box office / refreshments counter.",
+  "Jak voucher použít":"How to use the voucher",
+  "Otevřete Naše vouchery v appce.":"Open Our vouchers in the app.",
+  "Užijte si film i popcorn menu.":"Enjoy the film and the popcorn menu.",
+  "Vybrat film a vstupenky":"Choose a film and tickets","Otevřít kalendář":"Open the calendar",
+  "Když vyhlásíme soutěž o vstupenky nebo filmové zážitky, najdete ji tady.":"When we announce a competition for tickets or film experiences, you will find it here.",
+  "Další soutěž právě chystáme":"We are preparing the next competition",
+  "Právě teď žádná soutěž neběží. Až novou vyhlásíme, najdete ji tady. Mezitím si vyberte z aktuálního programu — a k filmu si dejte Popcorn menu za 100 Kč.":"No competition is running right now. When we announce a new one, you will find it here. Meanwhile, pick something from the current programme — and treat yourself to the Popcorn menu for 100 Kč with your film.",
+  "Zobrazit program":"Show the programme",
+  "Výhra:":"Prize:","Jak se zapojit:":"How to enter:","Soutěž běží do:":"The competition runs until:",
+  "Zapojit se do soutěže":"Enter the competition",
+  "Věrnostní kartička":"Loyalty card",
+  "Jedna kartička pro obě kina — razítka z Kina Drahomíra i Kina Čas se sčítají na jedné kartičce a vstup zdarma platí v obou kinech.":"One card for both cinemas — stamps from Kino Drahomíra and Kino Čas add up on a single card and the free entry is valid at both cinemas.",
+  "Kartička věrného diváka":"Loyal viewer's card",
+  "Sbírejte razítka v obou kinech — dohromady na jedné kartičce.":"Collect stamps at both cinemas — all together on one card.",
+  "razítko":"stamp","9 razítek = vstup na projekci zdarma":"9 stamps = one free screening entry",
+  "Kartičku zatím nemáš založenou — políčka jsou prázdná. Založ si ji níže registrací, nebo si ji propoj kódem z pokladny, a razítka se ti tu ukážou živě.":"You don't have a card yet — the boxes are empty. Create one below by registering, or link one with a code from the box office, and your stamps will show here live.",
+  "Kód tvé kartičky":"Your card code","Ukažte QR kód na pokladně":"Show the QR code at the box office",
+  "Máš vstup na projekci zdarma!":"You have a free screening entry!",
+  "Bez připojení — poslední známý stav.":"Offline — last known state.",
+  "Poslední pohyby":"Recent activity","Zatím tu nejsou žádné pohyby.":"No activity yet.",
+  "Jak kartička funguje":"How the card works",
+  "1 razítko za každou zakoupenou vstupenku.":"1 stamp for every ticket purchased.",
+  "Za každou vstupenku, kterou si koupíte, dostanete na pokladně jedno razítko.":"For every ticket you buy, you get one stamp at the box office.",
+  "Za 9 razítek vstup zdarma.":"Free entry for 9 stamps.",
+  "Po nasbírání 9 razítek máte vstup na projekci zdarma — v Kině Drahomíra i v Kině Čas.":"Once you collect 9 stamps, you get free entry to a screening — at Kino Drahomíra and at Kino Čas.",
+  "Razítka přidává jen obsluha kina.":"Only cinema staff add stamps.",
+  "Razítko vám dá výhradně obsluha na pokladně — sami si je přidat nemůžete.":"Stamps are given only by box-office staff — you cannot add them yourself.",
+  "Kartičku si založíte přímo v appce.":"You create your card right in the app.",
+  "Stačí jméno a e-mail — kartičku vám pak aktivuje pokladní při prvním naskenování QR kódu v kterémkoli z obou kin.":"All you need is your name and e-mail — the cashier then activates your card the first time your QR code is scanned at either cinema.",
+  "Založit si kartičku":"Create your card",
+  "Zaregistruj se jen jménem a e-mailem — bez hesla. Kartička se ti hned ukáže s QR kódem a pokladní ti ji aktivuje při prvním naskenování na pokladně kteréhokoli z obou kin.":"Register with just your name and e-mail — no password. Your card appears right away with a QR code, and the cashier activates it the first time it is scanned at the box office of either cinema.",
+  "Jméno":"Name","E-mail":"E-mail","Zaregistrovat kartičku":"Register my card",
+  "Mám kód z pokladny":"I have a code from the box office",
+  "Kartičku ti vydá pokladna v Kině Drahomíra nebo v Kině Čas a dá ti k ní propojovací kód — po propojení se ti tu razítka ukážou živě.":"The box office at Kino Drahomíra or Kino Čas will issue your card and give you a linking code — once linked, your stamps show here live.",
+  "Propojovací kód z pokladny":"Linking code from the box office","Propojit kartičku":"Link my card",
+  "Moje kartička je propojená":"My card is linked",
+  "Stav výše se načítá živě z pokladny. Po přidání razítka na pokladně si ho tu můžeš kdykoli znovu načíst.":"The status above loads live from the box office. After a stamp is added at the box office, you can reload it here any time.",
+  "Obnovit":"Refresh","Odpojit kartičku":"Unlink card",
+  "Naše kina":"Our cinemas","Dvě kina v Karlových Varech, jeden společný program.":"Two cinemas in Karlovy Vary, one shared programme.",
+  "Jazyk aplikace":"App language",
+  "Ikona na ploše jako appka · zdarma · návod krok za krokem":"Home-screen icon like an app · free · step-by-step guide",
+  "Věrnostní kartička":"Loyalty card",
+  "Jedna pro obě kina · 9 razítek = vstup zdarma":"One for both cinemas · 9 stamps = free entry",
+  "Popcorn menu · 3 l popcorn + nápoj · 100 Kč":"Popcorn menu · 3 l of popcorn + a drink · 100 Kč",
+  "Náš partner: Agentura VLNY":"Our partner: Agentura VLNY",
+  "VLNY – KONCERTY · akce VLNY music agency · vstupenky přímo u partnera":"VLNY – CONCERTS · Agentura VLNY events · tickets directly from the partner",
+  "Zavolat do Drahomíry":"Call Drahomíra","E-mail Drahomíry":"Drahomíra e-mail","Cesta do Drahomíry":"Directions to Drahomíra",
+  "Mapa a navigace":"Map and directions",
+  "Zavolat do Kina Čas":"Call Kino Čas","E-mail Kina Čas":"Kino Čas e-mail","Cesta do Kina Čas":"Directions to Kino Čas",
+  "3 l popcorn + nápoj · otevřít voucher":"3 l of popcorn + a drink · open the voucher",
+  "Kina budete mít na ploše telefonu jako appku. Zdarma, bez registrace a bez obchodu s aplikacemi.":"You will have the cinemas on your phone's home screen like an app. Free, no registration and no app store.",
+  "Instalovat teď":"Install now",
+  "Koupit vstupenky ›":"Buy tickets ›","Info u partnera ›":"Partner info ›",
+  "Partner • Agentura VLNY":"Partner • Agentura VLNY",
+  "Partnerská akce v našem kině":"Partner event at our cinema",
+  "Partnerská akce mimo naše kina":"Partner event outside our cinemas",
+  "Další akce Agentury VLNY právě chystáme":"We are preparing more Agentura VLNY events",
+  "Nejnovější nabídku najdete na vlny-musicag.cz.":"Find the latest offer at vlny-musicag.cz.",
+  "Další kulturní akce právě chystáme":"We are preparing more cultural events",
+  "Nejnovější program najdete na webech obou kin.":"Find the latest programme on both cinemas' websites.",
+  "Tento den máme zavřeno":"We are closed on this day",
+  "Vyberte si jiný den v pruhu nahoře, nebo mrkněte do kalendáře.":"Pick another day in the strip above, or check the calendar.",
+  "Zobrazit obě kina":"Show both cinemas","Nejbližší program:":"Next programme:",
+  "Promítání v ukrajinštině":"Screening in Ukrainian",
+  "Topka":"Top pick"
+};
+var I18N_CS = {};
+Object.keys(I18N_EN).forEach(function(k){ if (!(I18N_EN[k] in I18N_CS)) I18N_CS[I18N_EN[k]] = k; });
+function t(cz){ return APP_LANG === "en" ? (I18N_EN[cz] || cz) : cz; }
+var DOW_EN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DOW_CS = DOW.slice(), MONTHS_CS = MONTHS.slice(), MONTHS_NOM_CS = MONTHS_NOM.slice();
+function applyLangArrays(){
+  if (APP_LANG === "en"){ DOW = DOW_EN; MONTHS = MONTHS_EN; MONTHS_NOM = MONTHS_EN; }
+  else { DOW = DOW_CS; MONTHS = MONTHS_CS; MONTHS_NOM = MONTHS_NOM_CS; }
+}
+function translateTextNode(node){
+  var raw = node.nodeValue; if (!raw) return;
+  var core = raw.trim(); if (!core) return;
+  var dict = APP_LANG === "en" ? I18N_EN : I18N_CS;
+  var hit = dict[core];
+  if (hit) node.nodeValue = raw.replace(core, hit);
+}
+function translateTree(root){
+  if (!root) return;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n){
+      var p = n.parentElement;
+      if (!p || p.closest("script,style")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var nodes = [], n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(translateTextNode);
+  root.querySelectorAll("[placeholder]").forEach(function(el){
+    var dict = APP_LANG === "en" ? I18N_EN : I18N_CS;
+    var v = el.getAttribute("placeholder");
+    if (v && dict[v]) el.setAttribute("placeholder", dict[v]);
+  });
+}
+function applyLanguage(lang, skipSave){
+  APP_LANG = lang === "en" ? "en" : "cs";
+  if (!skipSave){ try { window.localStorage.setItem("kinoAppLang", APP_LANG); } catch (e) {} }
+  document.documentElement.lang = APP_LANG === "en" ? "en" : "cs";
+  document.querySelectorAll("[data-lang]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === APP_LANG ? "true" : "false");
+  });
+  applyLangArrays();
+  /* Statické texty přeloží pozorovatel níže; dynamické sekce překreslíme. */
+  translateTree(document.body);
+  [renderProgrammeVerified, renderDateStrip, renderFeed, renderHome, renderProgram,
+   renderCalendar, renderVlny, renderCompetitions].forEach(function(fn){
+    try { fn(); } catch (e) {}
+  });
+  translateTree(document.body);
+}
+document.querySelectorAll("[data-lang]").forEach(function(b){
+  b.addEventListener("click", function(){ applyLanguage(b.getAttribute("data-lang")); });
+});
+/* Nově vykreslený obsah (karty, kalendář, detail…) se přeloží automaticky. */
+if (window.MutationObserver){
+  var i18nObserver = new MutationObserver(function(muts){
+    if (APP_LANG === "cs") return;
+    muts.forEach(function(m){
+      m.addedNodes.forEach(function(node){
+        if (node.nodeType === 3) translateTextNode(node);
+        else if (node.nodeType === 1) translateTree(node);
+      });
+    });
+  });
+  i18nObserver.observe(document.body, { childList: true, subtree: true });
+}
+
+/* ================= Statistiky kliků a hodnocení — backend zatím není live =================
+   BACKEND_STATS_ENABLED: dokud není false, appka NEVOLÁ žádné RPC pro
+   statistiky ani hodnocení a NEZOBRAZUJE žádný souhrnný průměr diváků.
+   Po nasazení backendu (RPC log_click_event, get_film_rating_stats,
+   submit_film_rating ve stejném Supabase projektu jako kartička) stačí
+   přepnout na true. Osobní údaje se neposílají — jen typ události, název
+   filmu/akce a kino. */
+var BACKEND_STATS_ENABLED = false;
+function statsRpc(name, body){
+  if (!BACKEND_STATS_ENABLED) return Promise.resolve(null);
+  try {
+    return fetch(LOYALTY_API_URL.replace(/get_loyalty_card_status$/, name), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": LOYALTY_API_KEY, "Authorization": "Bearer " + LOYALTY_API_KEY },
+      body: JSON.stringify(body || {}),
+      keepalive: true
+    }).then(function(r){ return r.ok ? r.json().catch(function(){ return null; }) : null; })
+      .catch(function(){ return null; });
+  } catch (e) { return Promise.resolve(null); }
+}
+function logClickEvent(eventType, payload){
+  /* Fire-and-forget; při vypnutém flagu se nic neposílá. */
+  if (!BACKEND_STATS_ENABLED) return;
+  statsRpc("log_click_event", { p_event_type: eventType, p_payload: payload || {} });
+}
+document.addEventListener("click", function(e){
+  if (!e.target || !e.target.closest) return;
+  var ticketEl = e.target.closest("[data-ticket]");
+  if (ticketEl){ logClickEvent("ticket_click", { href: ticketEl.getAttribute("href") || "" }); return; }
+  var vlnyEl = e.target.closest("[data-vlny-ticket]");
+  if (vlnyEl){ logClickEvent("vlny_ticket_click", { title: vlnyEl.getAttribute("data-vlny-ticket") || "" }); return; }
+  if (e.target.closest("[data-open-voucher],[data-goto-view='vouchery']")) logClickEvent("voucher_view", {});
+});
+/* Hodnocení diváků: vlastní hodnocení návštěvníka se ukládá jen lokálně
+   v zařízení (localStorage, klíč kinoRating:<název filmu>). Souhrnný
+   průměr se zobrazí, jen když ho vrátí backend (viz flag výše). */
+function ratingGet(title){
+  try { var v = parseInt(window.localStorage.getItem("kinoRating:" + title) || "0", 10); return v >= 1 && v <= 5 ? v : 0; }
+  catch (e) { return 0; }
+}
+function ratingSet(title, value){
+  try {
+    if (value >= 1 && value <= 5) window.localStorage.setItem("kinoRating:" + title, String(value));
+    else window.localStorage.removeItem("kinoRating:" + title);
+  } catch (e) {}
+  if (value >= 1 && value <= 5) statsRpc("submit_film_rating", { p_title: title, p_rating: value });
+}
+function ratingBlockHtml(s){
+  var own = ratingGet(s.title);
+  var stars = "";
+  for (var i = 1; i <= 5; i++){
+    stars += '<button type="button" data-star="'+i+'" class="'+(i <= own ? "on" : "")+'" '+
+      'aria-label="'+i+' / 5" aria-pressed="'+(i === own)+'">★</button>';
+  }
+  return '<div class="rating-block"><h4>'+esc(t("Vaše hodnocení"))+'</h4>'+
+    '<div class="stars" role="group" aria-label="'+esc(t("Vaše hodnocení"))+'">'+stars+'</div>'+
+    '<p class="rating-own">'+(own ? esc(t("Vaše hodnocení:"))+" "+own+" / 5" : "")+'</p>'+
+    '<p class="rating-agg" hidden></p></div>';
+}
+function ratingBind(s){
+  var block = document.querySelector("#detail-body .rating-block");
+  if (!block) return;
+  block.querySelectorAll("[data-star]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var v = +btn.getAttribute("data-star");
+      if (ratingGet(s.title) === v) v = 0; /* opakovaný klep na stejnou hvězdu hodnocení zruší */
+      ratingSet(s.title, v);
+      block.querySelectorAll("[data-star]").forEach(function(b){
+        var n = +b.getAttribute("data-star");
+        b.classList.toggle("on", v > 0 && n <= v);
+        b.setAttribute("aria-pressed", n === v ? "true" : "false");
+      });
+      block.querySelector(".rating-own").textContent = v ? t("Vaše hodnocení:")+" "+v+" / 5" : "";
+    });
+  });
+  /* Souhrnný průměr diváků — jen z backendu, nikdy se nevymýšlí. */
+  if (BACKEND_STATS_ENABLED){
+    statsRpc("get_film_rating_stats", { p_title: s.title }).then(function(data){
+      var row = Array.isArray(data) ? data[0] : data;
+      if (row && typeof row.avg_rating === "number" && row.rating_count > 0){
+        var agg = block.querySelector(".rating-agg");
+        agg.hidden = false;
+        agg.textContent = t("Průměr diváků")+": "+row.avg_rating.toFixed(1).replace(".", ",")+" / 5 · "+row.rating_count+" "+t("hodnocení");
+      }
+    });
+  }
+}
+
 /* ================= Detail ================= */
 function openDetail(id){
   var s = SCREENINGS[id]; if (!s) return;
+  logClickEvent("film_open", { title: s.title, cinema: s.cinema, date: s.date, time: s.time });
   var c = CINEMAS[s.cinema];
   var rows =
     '<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>'+esc(fmtDay(s.date).charAt(0).toUpperCase()+fmtDay(s.date).slice(1))+' v '+esc(s.time)+'</span></div>'+
@@ -2258,6 +2577,18 @@ function openDetail(id){
   if (s.version) rows += '<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span>'+esc(s.version)+'</span></div>';
   if (s.note) rows += '<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>'+esc(s.note)+'</span></div>';
   if (s.special) rows += '<div><span class="ua-flag" style="margin-top:0"><span class="ua" aria-hidden="true"><i></i><i></i></span>Promítání v ukrajinštině · Показ українською мовою</span></div>';
+  /* Nepovinná pole z dat programu — řádek se ukáže, jen když ho data nesou. */
+  function listText(v){ return Array.isArray(v) ? v.join(", ") : String(v || ""); }
+  if (s.durationMin) rows += '<div><span><strong>'+esc(t("Délka"))+':</strong> '+esc(String(s.durationMin))+' '+esc(t("min"))+'</span></div>';
+  if (s.ageRating) rows += '<div><span><strong>'+esc(t("Přístupnost"))+':</strong> '+esc(String(s.ageRating))+'</span></div>';
+  if (listText(s.genres)) rows += '<div><span><strong>'+esc(t("Žánr"))+':</strong> '+esc(listText(s.genres))+'</span></div>';
+  if (s.director) rows += '<div><span><strong>'+esc(t("Režie"))+':</strong> '+esc(s.director)+'</span></div>';
+  if (listText(s.cast)) rows += '<div><span><strong>'+esc(t("Hrají"))+':</strong> '+esc(listText(s.cast))+'</span></div>';
+  var descHtml = s.description ? '<p class="detail-desc">'+esc(s.description)+'</p>' : '';
+  var trailerHtml = '';
+  if (s.trailerUrl) trailerHtml += '<a class="btn-dark" href="'+esc(s.trailerUrl)+'" target="_blank" rel="noopener">▶ '+esc(t("Trailer"))+'</a>';
+  if (s.trailerSearchUrl) trailerHtml += '<a class="btn-ghost" href="'+esc(s.trailerSearchUrl)+'" target="_blank" rel="noopener">'+esc(t("Vyhledat trailer na YouTube"))+'</a>';
+  if (trailerHtml) trailerHtml = '<div class="detail-trailers">'+trailerHtml+'</div>';
 
   var sameTitle = SCREENINGS.filter(function(x){ return x.title === s.title; })
     .sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
@@ -2277,14 +2608,14 @@ function openDetail(id){
     '<div class="dialog-body">'+
     '<div class="detail-time">'+esc(s.time)+'</div>'+
     '<h3 class="detail-title" id="detail-title">'+esc(s.title)+'</h3>'+
-    '<div class="detail-rows">'+rows+'</div>'+
+    '<div class="detail-rows">'+rows+'</div>'+descHtml+trailerHtml+
     '<button class="detail-offer" type="button" data-open-voucher><div class="price">100 Kč</div><div><strong>Popcorn menu</strong><span>3 l popcorn + nápoj · otevřít voucher</span></div></button>'+
     '<div class="detail-actions">'+
       (s.ticketUrl
-        ? '<a class="btn-dark" href="'+esc(s.ticketUrl)+'" target="_blank" rel="noopener">ZAKOUPIT VSTUPENKY</a>'
+        ? '<a class="btn-dark" href="'+esc(s.ticketUrl)+'" target="_blank" rel="noopener" data-ticket>ZAKOUPIT VSTUPENKY</a>'
         : '<span class="btn-dark" aria-disabled="true">Vstupenky na pokladně kina</span>')+
       '<a class="btn-ghost" href="'+c.map+'" target="_blank" rel="noopener">Mapa a cesta</a>'+
-    '</div>'+nextHtml+'</div>';
+    '</div>'+ratingBlockHtml(s)+nextHtml+'</div>';
   document.querySelectorAll("[data-next]").forEach(function(el){
     el.addEventListener("click", function(){ openDetail(+el.getAttribute("data-next")); });
   });
@@ -2293,6 +2624,7 @@ function openDetail(id){
     closeModal(document.getElementById("detail-dialog"));
     showView("vouchery");
   });
+  ratingBind(s);
   openModal("detail-dialog");
 }
 
@@ -2699,7 +3031,7 @@ function miniCard(title, badge){
     (n.version ? '<span class="dabing-badge">'+esc(n.version)+'</span>' : '')+
     '</button>'+
     (n.ticketUrl
-      ? '<a class="mini-ticket" href="'+esc(n.ticketUrl)+'" target="_blank" rel="noopener" '+
+      ? '<a class="mini-ticket" href="'+esc(n.ticketUrl)+'" target="_blank" rel="noopener" data-ticket '+
         'aria-label="Zakoupit vstupenky na '+esc(title)+', '+esc(c.name)+', '+esc(fmtDay(n.date))+' v '+esc(n.time)+'">Zakoupit vstupenky</a>'
       : '<span class="mini-ticket ticket-none">Vstupenky na pokladně</span>')+
     '</div>';
@@ -2713,12 +3045,12 @@ function renderFeed(){
   var tomorrow = iso(new Date(Date.now() + 864e5));
   var title = document.getElementById("feed-title");
   var sub = document.getElementById("feed-sub");
-  title.textContent = state.feedDate === today ? "Dnes v kinech"
-    : state.feedDate === tomorrow ? "Zítra v kinech" : fmtDay(state.feedDate);
-  var scope = state.programFilter === "all" ? "v obou kinech" : "· " + CINEMAS[state.programFilter].name;
+  title.textContent = state.feedDate === today ? t("Dnes v kinech")
+    : state.feedDate === tomorrow ? t("Zítra v kinech") : fmtDay(state.feedDate);
+  var scope = state.programFilter === "all" ? t("v obou kinech") : "· " + CINEMAS[state.programFilter].name;
   sub.textContent = items.length
-    ? items.length + (items.length === 1 ? " projekce a akce " : items.length < 5 ? " projekce a akce " : " projekcí a akcí ") + scope
-    : "Tento den " + scope + " nic nehrajeme";
+    ? items.length + t(" projekce a akce ") + scope
+    : t("Tento den") + " " + scope + " " + t("nic nehrajeme");
   var box = document.getElementById("feed-list");
   if (!items.length){
     var next = programmeDates().filter(function(ds){
@@ -3208,6 +3540,7 @@ function refreshLoyaltyCard(){
 })();
 
 /* ================= Start ================= */
+applyLanguage(APP_LANG, true);
 renderProgrammeVerified();
 renderDateStrip();
 renderFeed();
