@@ -153,6 +153,7 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
       <button data-tab="cards">🪪 Kartičky</button>
       <button data-tab="vouchers">🎫 Vouchery</button>
       <button data-tab="history">📊 Přehledy</button>
+      <button data-tab="stats">📊 Statistiky</button>
       <button data-tab="admin" id="tabAdmin" class="hidden">⚙️ Správa</button>
     </nav>
 
@@ -265,6 +266,16 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
       <div class="card"><h3 style="margin-top:0">Poslední pohyby razítek</h3><div id="stampHistory">—</div></div>
       <div class="card"><h3 style="margin-top:0">Poslední uplatnění voucherů</h3><div id="redemptionHistory">—</div></div>
       <div class="card hidden" id="auditCard"><h3 style="margin-top:0">Auditní záznamy (jen správce)</h3><div id="auditList">—</div></div>
+    </div>
+
+    <!-- STATISTIKY -->
+    <div id="tab-stats" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0">📊 Statistiky z návštěvnických appek</h2>
+        <p class="meta">Kliky z aplikací Karlovarská kina (Android + iPhone web): otevření filmů, kliky na vstupenky, vstupenky partnerských akcí VLNY a zobrazení voucherů. Sbírají se anonymně — bez osobních údajů návštěvníků.</p>
+        <div id="statsContent"><p class="meta">Zatím nenačteno — klepněte na Obnovit statistiky.</p></div>
+        <div class="btn-row"><button class="btn btn-ghost" id="btnRefreshStats">Obnovit statistiky</button></div>
+      </div>
     </div>
 
     <!-- SPRÁVA -->
@@ -512,8 +523,9 @@ $("cinemaSeg").addEventListener("click", e => {
 $("tabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  ["till","cards","vouchers","history","admin"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+  ["till","cards","vouchers","history","stats","admin"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
   if(b.dataset.tab === "history") loadHistory();
+  if(b.dataset.tab === "stats") loadStats();
   if(b.dataset.tab === "vouchers") loadVouchers();
   if(b.dataset.tab === "cards") loadCards();
 });
@@ -521,7 +533,7 @@ $("tabs").addEventListener("click", e => {
 /* ================= Pokladna: kartička ================= */
 function showTab(name){
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
-  ["till","cards","vouchers","history","admin"].forEach(t => { const el = $("tab-" + t); if(el) el.classList.toggle("hidden", t !== name); });
+  ["till","cards","vouchers","history","stats","admin"].forEach(t => { const el = $("tab-" + t); if(el) el.classList.toggle("hidden", t !== name); });
 }
 async function activateCardById(cardId){
   const r = await rpc("activate_loyalty_card", {p_card_id: cardId, p_cinema: cinema});
@@ -1057,6 +1069,58 @@ async function loadAdmin(){
     }));
   }catch(e){ $("staffList").innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
 }
+
+/* ================= Statistiky kliků z návštěvnických appek =================
+   Zdroj: RPC get_click_stats (jen přihlášená aktivní obsluha). Dokud databázová
+   část není nasazená, RPC vrací 404/chybu — pohled pak místo výpisu chyby
+   ukáže klidný zástupný text. */
+const EVENT_LABELS = {film_open: "Otevření filmu", ticket_click: "Kliky na vstupenky", vlny_ticket_click: "Vstupenky VLNY", voucher_view: "Zobrazení voucherů"};
+const fmtDay = ds => ds ? new Date(ds + "T12:00:00").toLocaleDateString("cs-CZ") : "—";
+function statsBoxes(totals){
+  if(!totals) return "";
+  return ["film_open","ticket_click","vlny_ticket_click","voucher_view"].map(k =>
+    `<div class="box"><div class="num">${Number(totals[k] || 0)}</div>${EVENT_LABELS[k]}</div>`).join("")
+    + `<div class="box"><div class="num">${Number(totals.total || 0)}</div>Celkem událostí</div>`;
+}
+function topFilmsList(items){
+  const arr = Array.isArray(items) ? items : [];
+  if(!arr.length) return '<p class="meta">Zatím žádné záznamy.</p>';
+  return "<table><tr><th>Film</th><th style=\"text-align:right\">Počet</th></tr>" + arr.map(r =>
+    `<tr><td>${esc(r.film_title)}</td><td style="text-align:right"><strong>${Number(r.count || 0)}</strong></td></tr>`).join("") + "</table>";
+}
+async function loadStats(){
+  const out = $("statsContent"); if(!out) return;
+  if(!me || !me.profile.active){
+    out.innerHTML = '<div class="msg warn">Statistiky jsou dostupné jen přihlášené aktivní obsluze.</div>';
+    return;
+  }
+  out.innerHTML = '<p class="meta">Načítám statistiky…</p>';
+  try{
+    const s = await rpc("get_click_stats", {p_days: 7});
+    if(!s || !s.today || !s.period || !s.today.totals || !s.period.totals) throw new Error("bad_shape");
+    const days = Number(s.days || 7);
+    const daily = (Array.isArray(s.daily) ? s.daily : []).slice().reverse();
+    const dailyRows = daily.map(d =>
+      `<tr><td>${esc(fmtDay(d.date))}</td><td>${Number(d.film_open || 0)}</td><td>${Number(d.ticket_click || 0)}</td><td>${Number(d.vlny_ticket_click || 0)}</td><td>${Number(d.voucher_view || 0)}</td><td><strong>${Number(d.total || 0)}</strong></td></tr>`).join("");
+    const tt = s.top_films_today || {}, tp = s.top_films_period || {};
+    out.innerHTML = `
+      <h3 style="margin:6px 0 8px">Dnes (${esc(fmtDay(s.today.date))})</h3>
+      <div class="stat">${statsBoxes(s.today.totals)}</div>
+      <h3 style="margin:22px 0 8px">Posledních ${days} dní (${esc(fmtDay(s.period.from))} – ${esc(fmtDay(s.period.to))})</h3>
+      <div class="stat">${statsBoxes(s.period.totals)}</div>
+      <h3 style="margin:22px 0 8px">Po dnech</h3>
+      <table><tr><th>Den</th><th>Otevření filmu</th><th>Vstupenky</th><th>VLNY</th><th>Vouchery</th><th>Celkem</th></tr>${dailyRows || '<tr><td colspan="6" class="meta">Zatím žádné záznamy.</td></tr>'}</table>
+      <div class="grid2" style="margin-top:10px">
+        <div><h3>Nejotevíranější filmy — dnes</h3>${topFilmsList(tt.opens)}</div>
+        <div><h3>Nejklikanější vstupenky — dnes</h3>${topFilmsList(tt.ticket_clicks)}</div>
+        <div><h3>Nejotevíranější filmy — ${days} dní</h3>${topFilmsList(tp.opens)}</div>
+        <div><h3>Nejklikanější vstupenky — ${days} dní</h3>${topFilmsList(tp.ticket_clicks)}</div>
+      </div>`;
+  }catch(e){
+    out.innerHTML = '<div class="msg info">Statistiky se připravují — databázová část zatím není nasazená.</div>';
+  }
+}
+$("btnRefreshStats").addEventListener("click", loadStats);
 
 boot();
 </script>
