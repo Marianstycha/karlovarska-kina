@@ -370,7 +370,7 @@
   .loyalty-qr{margin:20px 0 0; background:#fff; border-radius:20px; padding:20px 20px 16px;
     max-width:320px; box-shadow:0 14px 34px rgba(0,0,0,.38)}
   .loyalty-qr .qr-box{line-height:0}
-  .loyalty-qr svg{width:100%; height:auto; display:block}
+  .loyalty-qr svg{width:100%; height:auto; display:block; aspect-ratio:1 / 1}
   .loyalty-qr-caption{margin:14px 0 0; color:#17171c; font-weight:800; font-size:1.02rem; text-align:center}
   .free-entry-banner{margin:16px 0 0; background:linear-gradient(135deg,#ffd34d,var(--gold));
     color:#241a00; font-weight:800; font-size:1.12rem; border-radius:16px; padding:15px 18px;
@@ -1037,30 +1037,6 @@
     </button>
     <div class="feed" id="feed-list"></div>
 
-    <div class="offer">
-      <button class="offer-card" type="button" data-goto-view="vouchery" aria-label="Naše vouchery: Popcorn menu, 3 litry popcornu a nápoj za 100 Kč. Otevřít voucher">
-        <div class="offer-icon" aria-hidden="true">
-          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 26h24l-3.2 30H17.2L14 26Z"/>
-            <path d="M22 26l1.6 30M30 26l-.8 30"/>
-            <circle cx="18" cy="20" r="6"/>
-            <circle cx="27" cy="15" r="7"/>
-            <circle cx="36" cy="20" r="6"/>
-            <path d="M44 30h12l-1.8 26h-8.4L44 30Z"/>
-            <path d="M52 30l4-14"/>
-            <path d="M44.6 38h10.8"/>
-          </svg>
-        </div>
-        <div class="offer-text">
-          <div class="offer-kicker">★ Naše vouchery · Akční nabídka</div>
-          <div class="offer-title">Popcorn menu</div>
-          <p class="offer-desc">3&nbsp;l popcorn + nápoj</p>
-          <div class="offer-action">Klepněte a ukažte voucher na pokladně ›</div>
-        </div>
-        <div class="offer-price"><span class="num">100</span><span class="cur">Kč</span></div>
-      </button>
-    </div>
-
     <div class="home-sec" aria-label="Kulturní akce">
       <div class="home-sec-head"><h2>Kulturní akce</h2><p>Stand-up, divadlo, koncerty, LiStOVáNí a další živé akce obou kin.</p></div>
       <div class="culture-grid" id="culture-list"></div>
@@ -1086,6 +1062,30 @@
         </div>
       </div>
       <div class="vlny-home-list" id="vlny-home-list"></div>
+    </div>
+
+    <div class="offer">
+      <button class="offer-card" type="button" data-goto-view="vouchery" aria-label="Naše vouchery: Popcorn menu, 3 litry popcornu a nápoj za 100 Kč. Otevřít voucher">
+        <div class="offer-icon" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 26h24l-3.2 30H17.2L14 26Z"/>
+            <path d="M22 26l1.6 30M30 26l-.8 30"/>
+            <circle cx="18" cy="20" r="6"/>
+            <circle cx="27" cy="15" r="7"/>
+            <circle cx="36" cy="20" r="6"/>
+            <path d="M44 30h12l-1.8 26h-8.4L44 30Z"/>
+            <path d="M52 30l4-14"/>
+            <path d="M44.6 38h10.8"/>
+          </svg>
+        </div>
+        <div class="offer-text">
+          <div class="offer-kicker">★ Naše vouchery · Akční nabídka</div>
+          <div class="offer-title">Popcorn menu</div>
+          <p class="offer-desc">3&nbsp;l popcorn + nápoj</p>
+          <div class="offer-action">Klepněte a ukažte voucher na pokladně ›</div>
+        </div>
+        <div class="offer-price"><span class="num">100</span><span class="cur">Kč</span></div>
+      </button>
     </div>
 
     <div class="home-sec" aria-label="Naše topky">
@@ -2281,6 +2281,10 @@ function showView(view, navKey, scrollId){
   if (stripBar) stripBar.hidden = view !== "program";
   if (view === "program") requestAnimationFrame(centerStrip);
   if (view === "karticka" && typeof refreshLoyaltyCard === "function") refreshLoyaltyCard();
+  if (view === "karticka" && typeof renderLoyaltyQr === "function" && typeof loyaltyGetStatus === "function"){
+    var loyaltyStatus = loyaltyGetStatus();
+    if (loyaltyStatus && loyaltyStatus.short_code) renderLoyaltyQr(loyaltyStatus.short_code);
+  }
   document.querySelectorAll(".tab[data-view]").forEach(function(el){
     el.setAttribute("aria-selected", el.getAttribute("data-view") === view ? "true" : "false");
   });
@@ -2931,7 +2935,7 @@ function renderLoyaltyQr(code){
         if (qr.getModule(x, y)) path += "M" + (x + border) + "," + (y + border) + "h1v1h-1z";
       }
     }
-    box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + " " + total + '" aria-hidden="true"><rect width="100%" height="100%" fill="#ffffff"/><path d="' + path + '" fill="#000000"/></svg>';
+    box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + " " + total + '" width="' + total + '" height="' + total + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="100%" height="100%" fill="#ffffff"/><path d="' + path + '" fill="#000000"/></svg>';
     wrap.hidden = false;
   } catch (e) {
     wrap.hidden = true; box.innerHTML = "";
