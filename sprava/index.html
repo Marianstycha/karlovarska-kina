@@ -156,6 +156,7 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
     <div id="tab-till">
       <div class="card">
         <h2 style="margin-top:0">Věrnostní kartička</h2>
+        <p class="meta">Jedna kartička pro obě kina — razítka z Kina Drahomíra i Kina Čas se sčítají na jedné kartičce a vstup zdarma platí v obou kinech. Kino nahoře volte podle toho, kde právě pracujete: zapisuje se jen do historie a auditu, zůstatek kartičky je společný pro obě kina.</p>
         <label for="cardInput">Kód kartičky (KV-XXXX-XXXX) nebo obsah QR kódu</label>
         <input id="cardInput" type="text" placeholder="KV-ABCD-1234" autocomplete="off" style="text-transform:uppercase">
         <div class="btn-row">
@@ -535,7 +536,7 @@ $("btnNewCard").addEventListener("click", async () => {
   try{
     const card = await rpc("create_loyalty_card", {p_cinema: cinema, p_is_test: $("newCardTest").checked});
     renderCard(card);
-    $("newCardOut").innerHTML = `<div class="msg ok"><strong>Nová kartička ${esc(card.short_code)}</strong> byla vytvořena pro ${esc(cinemaName(cinema))}${card.is_test ? " (testovací)" : ""}.</div>
+    $("newCardOut").innerHTML = `<div class="msg ok"><strong>Nová kartička ${esc(card.short_code)}</strong> byla vytvořena (vydána v kině ${esc(cinemaName(cinema))}) a platí pro obě kina${card.is_test ? " (testovací)" : ""}.</div>
     <p class="meta">Tajný token kartičky pro spárování s návštěvnickou appkou — zobrazuje se <strong>jen teď při vytvoření</strong>, uložte si ho:</p>
     <div class="tokenbox">${esc(card.secret_token || "")}</div>`;
   }catch(e){ msg($("appMsg"), "err", esc(e.message)); }
