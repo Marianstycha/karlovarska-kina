@@ -7,7 +7,9 @@ Napojuje se přímo na hotovou databázi Lovable Cloud / Supabase z Lovable proj
 Umí: přihlášení a registraci obsluhy e-mailem, role pokladní/správce, výběr kina,
 práci s věrnostní kartičkou (vytvoření, načtení kódem i QR skenem, přidávání razítek
 1 vstupenka = 1 razítko, uplatnění vstupu zdarma po 9 razítkách, opravy razítek jen
-správce s povinným důvodem), ověření a uplatnění voucherů (jednorázové nejdou použít
+správce s povinným důvodem), přehled všech kartiček se vyhledáváním a filtrem stavu
+(záložka „🪪 Kartičky") včetně aktivace kartiček registrovaných návštěvníky
+z aplikace, ověření a uplatnění voucherů (jednorázové nejdou použít
 znovu), správu voucherů a reklamních oken (promo popupů) pro správce, přehledy dne,
 historii pohybů a auditní záznamy.
 
@@ -83,6 +85,27 @@ se k pokladním funkcím nedostane, ověřeno.
   backendové RPC `create_loyalty_card` je neumí přijmout, takže existují jen ve
   formuláři pro toto jedno odeslání. Nejde o automatické serverové rozesílání:
   zprávu vždy odesílá obsluha ze svého e-mailového programu/schránky.
+- **Přehled kartiček a aktivace (záložka „🪪 Kartičky"):** seznam všech kartiček
+  z RPC `list_loyalty_cards` — hledání podle jména / e-mailu / kódu, filtr stavu
+  (Vše / Čeká na aktivaci / Aktivní) a tlačítko Obnovit. Čekající kartičky jsou
+  první. Každý řádek ukazuje jméno držitele (nebo „— bez jména —"), krátký kód,
+  e-mail, razítka X/9, odznaky stavu (ČEKÁ NA AKTIVACI žlutě / AKTIVNÍ zeleně,
+  TESTOVACÍ, „z appky" u kartiček ze zdroje `app`) a datum registrace.
+  Klik na řádek přepne na Pokladnu a kartičku načte přes `find_loyalty_card`.
+  U čekající kartičky je v přehledu i přímo v panelu kartičky na Pokladně
+  tlačítko **Aktivovat** (`activate_loyalty_card` s aktuálně zvoleným kinem);
+  po aktivaci se seznam i panel kartičky obnoví.
+- **Registrace kartičky z návštěvnické appky a aktivační tok:** návštěvník si
+  může kartičku zaregistrovat přímo v návštěvnické aplikaci — vznikne ve stavu
+  `pending` (čeká na aktivaci) se jménem a e-mailem držitele. Taková kartička
+  se na pokladně pozná podle žlutého odznaku **ČEKÁ NA AKTIVACI** (v přehledu
+  kartiček, po ručním načtení kódu i po naskenování QR kódu — po naskenování
+  appka navíc ukáže hlášku „Kartička čeká na aktivaci — aktivujte ji tlačítkem
+  níže."). Dokud není aktivní, je přidávání razítek v panelu kartičky vypnuté
+  a backend (`add_stamps`) ho stejně odmítne. Obsluha kartičku aktivuje
+  tlačítkem „✅ Aktivovat kartičku" (RPC `activate_loyalty_card`, zapisuje se
+  kino, ve kterém obsluha právě pracuje) — pak je kartička `active`, v panelu
+  se ukazuje jméno držitele a razítka jdou přidávat jako obvykle.
 - **Vouchery:** záložka Vouchery → klik na voucher ukáže, zda lze v daném kině použít
   (platnost, limity, zda už byl jednorázový použit) → „Zaznamenat použití".
   Jednorázové/osobní vouchery se hledají i podle kódu.
@@ -119,7 +142,8 @@ Návštěvnické appky volají stejný backend — základní adresa je hodnota
    krátký kód sám k cizí kartičce přístup nedává — v databázi je jen SHA-256 hash tokenu.
 
 Razítka a vstupy zdarma mění výhradně přihlášená obsluha přes staff RPC
-(`create_loyalty_card`, `find_loyalty_card`, `add_stamps`, `redeem_free_entry`,
+(`create_loyalty_card`, `find_loyalty_card`, `list_loyalty_cards`,
+`activate_loyalty_card`, `add_stamps`, `redeem_free_entry`,
 `correct_stamps`, `check_voucher`, `redeem_voucher`, `set_staff_role`).
 
 ## Ověření (13. 12. 2026)

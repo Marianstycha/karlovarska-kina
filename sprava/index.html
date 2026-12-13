@@ -56,6 +56,9 @@ h1{font-size:1.35rem;text-align:center;margin:8px 0 2px}
 .badge-cashier{background:#2b4a63;color:#b9d9f2}
 .badge-off{background:#3a1420;color:#ffb4c0}
 .badge-test{background:#4c2b63;color:#e3c8ff}
+.badge-pending{background:var(--amber);color:#2b1d02}
+.badge-active{background:var(--green);color:#06280f}
+.badge-app{background:#2b4a63;color:#b9d9f2}
 .seg{display:flex;background:#0f0f16;border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
 .seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:13px 10px;border-radius:10px;font-weight:700;min-height:50px}
 .seg button.on{background:linear-gradient(180deg,#f04444,var(--red2));color:#fff}
@@ -147,6 +150,7 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
 
     <nav class="tabs" id="tabs">
       <button data-tab="till" class="on">🎟️ Pokladna</button>
+      <button data-tab="cards">🪪 Kartičky</button>
       <button data-tab="vouchers">🎫 Vouchery</button>
       <button data-tab="history">📊 Přehledy</button>
       <button data-tab="admin" id="tabAdmin" class="hidden">⚙️ Správa</button>
@@ -184,6 +188,8 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
         <div style="text-align:center"><span id="cardBadges"></span></div>
         <div class="stamps" id="cardStamps"></div>
         <p class="meta" id="cardMeta" style="text-align:center"></p>
+        <p class="meta" id="cardHolder" style="text-align:center"></p>
+        <div id="cardActivateBox"></div>
         <div id="freeEntryBox"></div>
         <hr style="border-color:var(--line)">
         <label>Počet zakoupených vstupenek (= počet razítek)</label>
@@ -210,6 +216,29 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
         </div>
         <h3 style="margin-bottom:4px">Historie kartičky</h3>
         <div id="cardHistory" class="meta">—</div>
+      </div>
+    </div>
+
+
+    <!-- KARTIČKY -->
+    <div id="tab-cards" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0">Přehled kartiček</h2>
+        <p class="meta">Seznam všech věrnostních kartiček. Kartičky registrované návštěvníky z aplikace čekají na aktivaci na pokladně — dokud nejsou aktivní, nelze jim přidávat razítka. Čekající kartičky jsou v seznamu první.</p>
+        <label for="cardsSearch">Hledat (jméno / e-mail / kód)</label>
+        <input id="cardsSearch" type="text" placeholder="Např. Novák, novak@email.cz nebo KV-ABCD-1234" autocomplete="off">
+        <label for="cardsStatus">Stav kartičky</label>
+        <select id="cardsStatus">
+          <option value="">Vše</option>
+          <option value="pending">Čeká na aktivaci</option>
+          <option value="active">Aktivní</option>
+        </select>
+        <div class="btn-row">
+          <button class="btn btn-red" id="btnSearchCards">Hledat</button>
+          <button class="btn btn-ghost" id="btnRefreshCards">Obnovit</button>
+        </div>
+        <div id="cardsMsg"></div>
+        <div id="cardsList"><p class="meta">Zatím nenačteno — klepněte na Obnovit.</p></div>
       </div>
     </div>
 
@@ -483,26 +512,63 @@ $("cinemaSeg").addEventListener("click", e => {
 $("tabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  ["till","vouchers","history","admin"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+  ["till","cards","vouchers","history","admin"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
   if(b.dataset.tab === "history") loadHistory();
   if(b.dataset.tab === "vouchers") loadVouchers();
+  if(b.dataset.tab === "cards") loadCards();
 });
 
 /* ================= Pokladna: kartička ================= */
+function showTab(name){
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
+  ["till","cards","vouchers","history","admin"].forEach(t => { const el = $("tab-" + t); if(el) el.classList.toggle("hidden", t !== name); });
+}
+async function activateCardById(cardId){
+  const r = await rpc("activate_loyalty_card", {p_card_id: cardId, p_cinema: cinema});
+  const card = r && r.short_code ? r : (r && r.card ? r.card : r);
+  return {result: r, card};
+}
 function renderCard(card){
   currentCard = card;
   $("cardPanel").classList.remove("hidden");
   $("cardCode").textContent = card.short_code;
+  const isPending = card.status === "pending";
   $("cardBadges").innerHTML =
     (card.is_test ? '<span class="badge badge-test">TESTOVACÍ</span> ' : "") +
-    (card.status === "blocked" ? '<span class="badge badge-off">ZABLOKOVANÁ</span>' : '<span class="badge badge-cashier">AKTIVNÍ</span>');
+    (card.source === "app" ? '<span class="badge badge-app">z appky</span> ' : "") +
+    (card.status === "blocked" ? '<span class="badge badge-off">ZABLOKOVANÁ</span>'
+      : isPending ? '<span class="badge badge-pending">ČEKÁ NA AKTIVACI</span>'
+      : '<span class="badge badge-active">AKTIVNÍ</span>');
+  const holderEl = $("cardHolder");
+  if(holderEl) holderEl.textContent = card.holder_name ? ("Držitel: " + card.holder_name + (card.holder_email ? " • " + card.holder_email : "")) : "";
+  const actBox = $("cardActivateBox");
+  if(actBox){
+    if(isPending){
+      actBox.innerHTML = '<div class="msg warn"><strong>Kartička čeká na aktivaci.</strong> Aktivujte ji, prosím, tlačítkem níže — teprve potom jí půjdou přidávat razítka.</div><div class="btn-row"><button class="btn btn-green" id="btnActivateCard">✅ Aktivovat kartičku</button></div><div id="activateMsg"></div>';
+      const ab = $("btnActivateCard");
+      if(ab) ab.addEventListener("click", async () => {
+        ab.disabled = true;
+        try{
+          const {result, card: activated} = await activateCardById(card.id);
+          if(result && result.already_active) msg($("appMsg"), "info", "Kartička už byla aktivní.");
+          if(activated && activated.short_code){ renderCard(activated); msg($("appMsg"), "ok", "Kartička byla aktivována."); }
+          else { const fresh = await rpc("find_loyalty_card", {p_input: card.short_code}); if(fresh) renderCard(fresh); }
+          if(!$("tab-cards").classList.contains("hidden")) loadCards();
+        }catch(e){ const m = $("activateMsg"); if(m) msg(m, "err", esc(e.message)); ab.disabled = false; }
+      });
+    } else actBox.innerHTML = "";
+  }
+  // Razítka lze přidávat jen aktivní kartičce (pending backend odmítne)
+  const addBtn = $("btnAddStamps"); if(addBtn) addBtn.disabled = isPending;
+  const noteEl = $("stampNote"); if(noteEl) noteEl.disabled = isPending;
+  const tkM = $("tkMinus"), tkP = $("tkPlus"); if(tkM) tkM.disabled = isPending; if(tkP) tkP.disabled = isPending;
   let s = "";
   for(let i = 0; i < 9; i++) s += `<div class="stamp ${i < card.stamps ? "full" : ""}">${i < card.stamps ? "★" : (i + 1)}</div>`;
   $("cardStamps").innerHTML = s;
   $("cardMeta").textContent = `Razítka: ${card.stamps} / 9 • Celkem získáno: ${card.total_stamps_earned} • Vstupů zdarma: ${card.total_free_entries} • Vytvořena: ${fmtDT(card.created_at)}`;
   $("freeEntryBox").innerHTML = card.stamps >= 9
     ? `<div class="msg ok" style="text-align:center;font-size:1.1rem"><strong>🎉 Kartička má 9 razítek — návštěvník má vstup na projekci zdarma!</strong></div>` : "";
-  $("btnRedeemFree").classList.toggle("hidden", card.stamps < 9);
+  $("btnRedeemFree").classList.toggle("hidden", card.stamps < 9 || isPending);
   $("corrBalance").value = card.stamps;
   loadCardHistory(card.id);
   const hint = $("voucherCardHint");
@@ -536,6 +602,7 @@ $("btnFindCard").addEventListener("click", async () => {
     const card = await rpc("find_loyalty_card", {p_input: input});
     if(!card){ msg($("appMsg"), "err", "Kartička s tímto kódem nebyla nalezena."); $("cardPanel").classList.add("hidden"); return; }
     renderCard(card);
+    if(card.status === "pending") msg($("appMsg"), "warn", "Kartička čeká na aktivaci — aktivujte ji tlačítkem níže.");
   }catch(e){ msg($("appMsg"), "err", esc(e.message)); }
 });
 /* E-mail s kódem nové kartičky pro návštěvníka (mailto + kopírování textu) */
@@ -621,6 +688,65 @@ $("btnNewCard").addEventListener("click", async () => {
     }
   }catch(e){ msg($("appMsg"), "err", esc(e.message)); }
 });
+
+/* ================= Přehled kartiček ================= */
+function cardStatusBadges(c){
+  return (c.is_test ? '<span class="badge badge-test">TESTOVACÍ</span> ' : "")
+    + (c.source === "app" ? '<span class="badge badge-app">z appky</span> ' : "")
+    + (c.status === "blocked" ? '<span class="badge badge-off">ZABLOKOVANÁ</span>'
+      : c.status === "pending" ? '<span class="badge badge-pending">ČEKÁ NA AKTIVACI</span>'
+      : '<span class="badge badge-active">AKTIVNÍ</span>');
+}
+async function loadCards(){
+  const list = $("cardsList"); if(!list) return;
+  const search = $("cardsSearch").value.trim();
+  const status = $("cardsStatus").value;
+  list.innerHTML = '<p class="meta">Načítám kartičky…</p>';
+  msg($("cardsMsg"), "", "");
+  try{
+    const cards = await rpc("list_loyalty_cards", {p_search: search || null, p_status: status || null, p_limit: 100});
+    const arr = Array.isArray(cards) ? cards : [];
+    if(!arr.length){ list.innerHTML = '<p class="meta">Žádné kartičky neodpovídají hledání.</p>'; return; }
+    list.innerHTML = "";
+    arr.forEach(c => {
+      const div = document.createElement("div");
+      div.className = "list-item";
+      div.innerHTML = `<h3>${esc(c.holder_name || "— bez jména —")} • ${esc(c.short_code)}</h3>
+        <div class="meta">${esc(c.holder_email || "— bez e-mailu —")} • Razítka: ${c.stamps}/9 • Celkem získáno: ${c.total_stamps_earned ?? 0} • Vstupů zdarma: ${c.total_free_entries ?? 0}<br>
+        ${cardStatusBadges(c)}<br>Registrace: ${fmtDT(c.created_at)}</div>
+        ${c.status === "pending" ? '<div class="btn-row"><button class="btn btn-green" data-activate-card="' + esc(c.id) + '" style="min-height:46px">✅ Aktivovat</button></div>' : ""}`;
+      div.addEventListener("click", async () => {
+        showTab("till");
+        msg($("appMsg"), "", "");
+        try{
+          const card = await rpc("find_loyalty_card", {p_input: c.short_code});
+          if(!card){ msg($("appMsg"), "err", "Kartičku se nepodařilo načíst."); return; }
+          $("cardInput").value = c.short_code;
+          renderCard(card);
+          if(card.status === "pending") msg($("appMsg"), "warn", "Kartička čeká na aktivaci — aktivujte ji tlačítkem níže.");
+          window.scrollTo({top: 0, behavior: "smooth"});
+        }catch(e){ msg($("appMsg"), "err", esc(e.message)); }
+      });
+      const ab = div.querySelector("[data-activate-card]");
+      if(ab) ab.addEventListener("click", async ev => {
+        ev.stopPropagation();
+        ab.disabled = true; ab.textContent = "Aktivuji…";
+        try{
+          const {result, card: activated} = await activateCardById(c.id);
+          if(result && result.already_active) msg($("cardsMsg"), "info", "Kartička " + esc(c.short_code) + " už byla aktivní.");
+          else msg($("cardsMsg"), "ok", "Kartička " + esc(c.short_code) + " byla aktivována.");
+          if(activated && activated.short_code && currentCard && currentCard.id === c.id) renderCard(activated);
+          loadCards();
+        }catch(e){ msg($("cardsMsg"), "err", esc(e.message)); ab.disabled = false; ab.textContent = "✅ Aktivovat"; }
+      });
+      list.appendChild(div);
+    });
+  }catch(e){ list.innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
+}
+$("btnRefreshCards").addEventListener("click", loadCards);
+$("btnSearchCards").addEventListener("click", loadCards);
+$("cardsStatus").addEventListener("change", loadCards);
+$("cardsSearch").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); loadCards(); } });
 
 /* Počet vstupenek */
 let tickets = 1;
