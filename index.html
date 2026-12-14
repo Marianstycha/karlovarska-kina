@@ -977,20 +977,26 @@
   #intro{position:fixed; inset:0; z-index:100; overflow-y:auto; color:#fff; background:#070708;
     transition:opacity .45s ease}
   #intro.leaving{opacity:0; pointer-events:none}
-  /* v27: bohatá plakátová stěna — hustá mozaika jedenácti plakátů
-     z aktuálního programu přes celou obrazovku, mírně nakloněná
-     (diagonální tok), přesahující okraje viewportu, s velmi pomalým
-     zoomem a driftem. První plakát je zvýrazněný přes dvě řady. */
+  /* v31: ŽIVÁ plakátová stěna (Marian: „Nějaký hejbací úvod") —
+     tři řady plakátů z aktuálního programu pomalu plynou vodorovně
+     ve střídavých směrech (vlevo, vpravo, vlevo) jako filmová
+     stěna. Každá dráha nese svou sekvenci plakátů dvakrát, takže
+     posun o −50 % a skok zpět je beze švu; rychlost je klidná
+     (jeden průchod cca 48–64 s). Stěna zůstává mírně nakloněná
+     a přesahuje okraje viewportu. Pohyb je jen v pozadí — panel
+     s logy, název, motto i tlačítko vstupu stojí staticky nad ním. */
   .intro-collage{position:absolute; inset:0; opacity:.62; filter:saturate(1.12); overflow:hidden}
   .intro-wall{position:absolute; left:-16%; top:-16%; width:132%; height:132%;
-    display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(3,1fr);
-    gap:6px; transform:rotate(-3deg);
-    animation:wall-drift 34s ease-in-out infinite alternate}
-  .intro-wall img{width:100%; height:100%; object-fit:cover; object-position:center top;
-    display:block; border-radius:6px}
-  .intro-wall img.feature{grid-row:1/3}
-  @keyframes wall-drift{from{transform:rotate(-3deg) scale(1) translate(0,0)}
-    to{transform:rotate(-3deg) scale(1.07) translate(-1.4%,-1%)}}
+    transform:rotate(-3deg);
+    display:flex; flex-direction:column; gap:6px}
+  .wall-row{flex:1; overflow:hidden}
+  .wall-track{display:flex; height:100%; width:max-content; will-change:transform;
+    animation:wall-scroll 56s linear infinite}
+  .wall-row.rev .wall-track{animation-direction:reverse; animation-duration:64s}
+  .wall-row.fast .wall-track{animation-duration:48s}
+  .wall-track img{height:100%; aspect-ratio:2/3; object-fit:cover; object-position:center top;
+    display:block; border-radius:6px; flex:none; margin-right:6px}
+  @keyframes wall-scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
   #intro::after{content:""; position:absolute; inset:0;
     background:linear-gradient(180deg, rgba(7,7,8,.5) 0%, rgba(7,7,8,.78) 46%, #070708 88%)}
   .intro-inner{position:relative; z-index:2; min-height:100%; display:flex; flex-direction:column;
@@ -1054,7 +1060,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    #intro,.intro-inner,.intro-collage,.intro-wall,.modal-card,.hero-card .art img,.mini-main .poster{animation:none; transition:none}
+    #intro,.intro-inner,.intro-collage,.intro-wall,.wall-track,.modal-card,.hero-card .art img,.mini-main .poster{animation:none; transition:none}
   }
 
   /* ===== Detail filmu: popis, meta, trailery, hodnocení ===== */
@@ -1084,17 +1090,56 @@
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
   <div class="intro-collage" aria-hidden="true">
     <div class="intro-wall">
-      <img class="feature" src="assets/posters/avengers.jpg" alt="" />
-      <img src="assets/posters/duna.jpg" alt="" />
-      <img src="assets/posters/lajna.jpg" alt="" />
-      <img src="assets/posters/hexe.jpg" alt="" />
-      <img src="assets/posters/laska-nebeska.jpg" alt="" />
-      <img src="assets/posters/sam-doma.jpg" alt="" />
-      <img src="assets/posters/spiderman.jpg" alt="" />
-      <img src="assets/posters/asterix.jpg" alt="" />
-      <img src="assets/posters/hamnet.jpg" alt="" />
-      <img src="assets/posters/poeta.jpg" alt="" />
-      <img src="assets/posters/jumanji.jpg" alt="" />
+      <div class="wall-row"><div class="wall-track">
+        <img src="assets/posters/avengers.jpg" alt="" />
+        <img src="assets/posters/duna.jpg" alt="" />
+        <img src="assets/posters/lajna.jpg" alt="" />
+        <img src="assets/posters/hexe.jpg" alt="" />
+        <img src="assets/posters/laska-nebeska.jpg" alt="" />
+        <img src="assets/posters/sam-doma.jpg" alt="" />
+        <img src="assets/posters/spiderman.jpg" alt="" />
+        <img src="assets/posters/asterix.jpg" alt="" />
+        <img src="assets/posters/avengers.jpg" alt="" />
+        <img src="assets/posters/duna.jpg" alt="" />
+        <img src="assets/posters/lajna.jpg" alt="" />
+        <img src="assets/posters/hexe.jpg" alt="" />
+        <img src="assets/posters/laska-nebeska.jpg" alt="" />
+        <img src="assets/posters/sam-doma.jpg" alt="" />
+        <img src="assets/posters/spiderman.jpg" alt="" />
+        <img src="assets/posters/asterix.jpg" alt="" />
+      </div></div>
+      <div class="wall-row rev"><div class="wall-track">
+        <img src="assets/posters/hamnet.jpg" alt="" />
+        <img src="assets/posters/poeta.jpg" alt="" />
+        <img src="assets/posters/jumanji.jpg" alt="" />
+        <img src="assets/posters/angry-birds.jpg" alt="" />
+        <img src="assets/posters/divoky-kun.jpg" alt="" />
+        <img src="assets/posters/drevorubec.jpg" alt="" />
+        <img src="assets/posters/kapsar.jpg" alt="" />
+        <img src="assets/posters/hamnet.jpg" alt="" />
+        <img src="assets/posters/poeta.jpg" alt="" />
+        <img src="assets/posters/jumanji.jpg" alt="" />
+        <img src="assets/posters/angry-birds.jpg" alt="" />
+        <img src="assets/posters/divoky-kun.jpg" alt="" />
+        <img src="assets/posters/drevorubec.jpg" alt="" />
+        <img src="assets/posters/kapsar.jpg" alt="" />
+      </div></div>
+      <div class="wall-row fast"><div class="wall-track">
+        <img src="assets/posters/mama-tata.jpg" alt="" />
+        <img src="assets/posters/mikulas.jpg" alt="" />
+        <img src="assets/posters/na-nove-zacatky.jpg" alt="" />
+        <img src="assets/posters/neco-jako-rodina.jpg" alt="" />
+        <img src="assets/posters/silena-noc.jpg" alt="" />
+        <img src="assets/posters/vivaldi.jpg" alt="" />
+        <img src="assets/posters/zeny-v-lihu.jpg" alt="" />
+        <img src="assets/posters/mama-tata.jpg" alt="" />
+        <img src="assets/posters/mikulas.jpg" alt="" />
+        <img src="assets/posters/na-nove-zacatky.jpg" alt="" />
+        <img src="assets/posters/neco-jako-rodina.jpg" alt="" />
+        <img src="assets/posters/silena-noc.jpg" alt="" />
+        <img src="assets/posters/vivaldi.jpg" alt="" />
+        <img src="assets/posters/zeny-v-lihu.jpg" alt="" />
+      </div></div>
     </div>
   </div>
   <div class="intro-inner">
