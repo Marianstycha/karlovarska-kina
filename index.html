@@ -23,7 +23,7 @@
     } else if (location.search.indexOf("install=1") !== -1) {
       document.documentElement.classList.add("qr-install");
     } else if (window.localStorage.getItem("kina-kv-entered") === "1" ||
-        ["#program","#kalendar","#vlny","#vouchery","#souteze","#karticka"].indexOf(location.hash) !== -1) {
+        ["#program","#kalendar","#vlny","#vouchery","#souteze","#karticka","#pripravujeme"].indexOf(location.hash) !== -1) {
       document.documentElement.classList.add("skip-intro");
     }
   } catch (e) { /* úložiště není dostupné – úvod se ukáže při každém otevření */ }
@@ -455,6 +455,16 @@
   .csfd-badge:hover{background:#b8000c}
   .btn-csfd{background:#e3000f; border-color:#e3000f; color:#fff; font-weight:800}
   .btn-csfd:hover{background:#b8000c}
+
+  /* ---------- v30: Film dne + Připravujeme ---------- */
+  .film-dne{margin:18px 0 4px}
+  .film-dne-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+  .film-dne-label{display:inline-flex; align-items:center; background:var(--gold,#f59e0b); color:#181004;
+    font-weight:800; border-radius:999px; padding:5px 13px; letter-spacing:.04em; font-size:.86rem}
+  .film-dne-when{color:var(--muted); font-weight:700}
+  .coming-item{margin:0 0 26px}
+  .coming-title{font-family:"Archivo","Manrope",sans-serif; font-size:1.3rem; margin:0 0 2px}
+  .coming-meta{color:var(--muted); margin:0 0 10px; white-space:pre-line}
 
   /* ---------- Partner: Agentura VLNY ---------- */
   .vlny-hero{position:relative; overflow:hidden; border-radius:26px; padding:30px;
@@ -1192,6 +1202,10 @@
       </div>
     </div>
 
+    <!-- v30: Film dne — zvýrazněná karta jedné skutečné dnešní projekce
+         (nebo nejbližšího hracího dne), hned pod datovým pruhem. -->
+    <div class="film-dne" id="film-dne" hidden></div>
+
     <div class="feed-head">
       <h2 id="feed-title">Dnes v kinech</h2>
       <p id="feed-sub"></p>
@@ -1288,6 +1302,7 @@
         <button class="chip" type="button" data-category="topky" aria-pressed="false">Naše topky</button>
         <button class="chip" type="button" data-category="senior" aria-pressed="false">Bio senior</button>
         <button class="chip" type="button" data-category="kids" aria-pressed="false">Děti v kině</button>
+        <button class="chip" type="button" data-goto-view="pripravujeme" aria-label="Otevřít sekci Připravujeme – premiéry, které teprve dorazí">Připravujeme ›</button>
         <button class="chip vlny-chip" type="button" data-goto-view="vlny" aria-label="Otevřít akce partnera Agentura VLNY">Partner • VLNY ›</button>
       </div>
       <div class="search">
@@ -1420,6 +1435,13 @@
     <p class="agenda-sub" id="vlny-count" aria-live="polite"></p>
     <div class="vlny-grid" id="vlny-list"></div>
     <p class="vlny-note">Akce ověřeny 13. 12. 2026 na <a href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener">vlny-musicag.cz</a>. Vstupenky, případné změny termínů a informace k partnerským akcím řeší Agentura VLNY.</p>
+  </section>
+
+  <!-- ============ PŘIPRAVUJEME (v30) ============ -->
+  <section class="view" id="view-pripravujeme" aria-label="Připravujeme" hidden>
+    <h2 class="section-title">Připravujeme</h2>
+    <p class="section-sub">Premiéry a filmové novinky, které teprve dorazí do obou kin. U každé najdeš první termín v každém kině a rovnou i vstupenky na první projekci.</p>
+    <div id="pripravujeme-list"></div>
   </section>
 
   <!-- ============ NAŠE VOUCHERY ============ -->
@@ -3254,7 +3276,7 @@ function openDetail(id){
 /* ================= Navigace ================= */
 function showView(view, navKey, scrollId){
   state.view = view;
-  ["program","kalendar","vlny","vouchery","souteze","karticka"].forEach(function(v){
+  ["program","kalendar","vlny","vouchery","souteze","karticka","pripravujeme"].forEach(function(v){
     document.getElementById("view-"+v).hidden = v !== view;
   });
   /* Přilepený datový pruh patří jen na obrazovku Program. */
@@ -3669,7 +3691,98 @@ function miniCard(title, badge){
       : '<span class="mini-ticket ticket-none">Vstupenky na pokladně</span>')+
     '</div>';
 }
+/* ================= v30: Film dne + Připravujeme ================= */
+/* Deterministický výběr Filmu dne jen ze skutečných dat programu:
+   z filmových projekcí (kulturní akce stranou) cílového dne — dneška,
+   nebo nejbližšího dalšího hracího dne, když dnes nic nehrajeme —
+   vyhrává Naše topka, pak nejvyšší ověřené hodnocení ČSFD, pak
+   nejpozdější (večerní) čas. Respektuje zvolené kino. Nic se nevymýšlí. */
+function filmDnePick(){
+  var today = todayIso();
+  var dates = programmeDates().filter(function(ds){ return ds >= today; });
+  var target = null;
+  for (var i = 0; i < dates.length; i++){
+    var ds = dates[i];
+    var any = SCREENINGS.some(function(x){
+      return x.date === ds && (state.programFilter === "all" || x.cinema === state.programFilter);
+    });
+    if (any){ target = ds; break; }
+  }
+  if (!target) return null;
+  function inScope(x){
+    return x.date === target && (state.programFilter === "all" || x.cinema === state.programFilter);
+  }
+  var pool = SCREENINGS.filter(function(x){ return inScope(x) && !isCultural(x); });
+  if (!pool.length) pool = SCREENINGS.filter(inScope);
+  if (!pool.length) return null;
+  pool.sort(function(a, b){
+    var at = isTop(a) ? 0 : 1, bt = isTop(b) ? 0 : 1;
+    if (at !== bt) return at - bt;
+    var ar = (CSFD_RATINGS[a.title] || {}).rating || 0;
+    var br = (CSFD_RATINGS[b.title] || {}).rating || 0;
+    if (ar !== br) return br - ar;
+    if (a.time !== b.time) return b.time.localeCompare(a.time);
+    return a.title.localeCompare(b.title);
+  });
+  return pool[0];
+}
+function renderFilmDne(){
+  var box = document.getElementById("film-dne");
+  if (!box) return;
+  var pick = filmDnePick();
+  if (!pick || state.feedDate !== pick.date){ box.hidden = true; box.innerHTML = ""; return; }
+  var isToday = pick.date === todayIso();
+  box.innerHTML = '<div class="film-dne-head"><span class="film-dne-label">★ '+
+    (isToday ? "FILM DNE" : "NEJBLIŽŠÍ FILM")+'</span>'+
+    (isToday ? "" : '<span class="film-dne-when">'+esc(fmtDay(pick.date))+'</span>')+
+    '</div>' + immersiveCard({ list: [pick] }, 0);
+  box.hidden = false;
+  bindCards(box);
+  bindTimeChips(box);
+}
+/* Připravujeme: filmy (kulturní akce stranou — stejné dělení jako
+   zbytek appky), jejichž PRVNÍ projekce je teprve před námi, řazené
+   podle premiéry. U každého první termín v každém kině a karta první
+   projekce s plakátem, ČSFD odznakem a tlačítkem vstupenek. */
+function comingTitles(){
+  var today = todayIso();
+  var byTitle = {};
+  SCREENINGS.slice().sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); })
+    .forEach(function(x){
+      if (isCultural(x)) return;
+      var ct = byTitle[x.title];
+      if (!ct){ ct = byTitle[x.title] = { title: x.title, first: x, byCinema: {} }; }
+      if (!ct.byCinema[x.cinema]) ct.byCinema[x.cinema] = x;
+    });
+  return Object.keys(byTitle).map(function(k){ return byTitle[k]; })
+    .filter(function(ct){ return ct.first.date > today; })
+    .sort(function(a, b){
+      var c = (a.first.date + a.first.time).localeCompare(b.first.date + b.first.time);
+      return c !== 0 ? c : a.title.localeCompare(b.title);
+    });
+}
+function renderPripravujeme(){
+  var box = document.getElementById("pripravujeme-list");
+  if (!box) return;
+  var list = comingTitles();
+  if (!list.length){
+    box.innerHTML = '<div class="empty"><strong>Zatím tu nic nového nechystáme</strong>Nejnovější program najdete na webech obou kin.</div>';
+    return;
+  }
+  box.innerHTML = list.map(function(ct){
+    var meta = "Premiéra: " + fmtDay(ct.first.date);
+    Object.keys(ct.byCinema).forEach(function(cn){
+      var x = ct.byCinema[cn];
+      meta += "\n" + CINEMAS[cn].name + " · od " + fmtDay(x.date) + " · " + x.time;
+    });
+    return '<div class="coming-item"><h3 class="coming-title">'+esc(ct.title)+'</h3>'+
+      '<p class="coming-meta">'+esc(meta)+'</p>'+screeningCard(ct.first)+'</div>';
+  }).join("");
+  bindCards(box);
+}
+
 function renderFeed(){
+  renderFilmDne();
   var items = SCREENINGS.filter(function(x){
     return x.date === state.feedDate &&
       (state.programFilter === "all" || x.cinema === state.programFilter);
@@ -4244,8 +4357,9 @@ renderProgram();
 renderCalendar();
 renderVlny();
 renderCompetitions();
+renderPripravujeme();
 var startView = (location.hash || "").replace("#","");
-if (["kalendar","vlny","vouchery","souteze","karticka"].indexOf(startView) !== -1) showView(startView);
+if (["kalendar","vlny","vouchery","souteze","karticka","pripravujeme"].indexOf(startView) !== -1) showView(startView);
 </script>
 </body>
 </html>
