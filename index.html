@@ -986,7 +986,11 @@
      a přesahuje okraje viewportu. Pohyb je jen v pozadí — panel
      s logy, název, motto i tlačítko vstupu stojí staticky nad ním. */
   .intro-collage{position:absolute; inset:0; opacity:.62; filter:saturate(1.12); overflow:hidden}
-  .intro-wall{position:absolute; left:-16%; top:-16%; width:132%; height:132%;
+  /* v32: stěna má přesah 140 % (dřív 132 %), aby ani po natočení
+     −3° a na žádném poměru stran nevykoukl prázdný okraj; JS níže
+     (fitWallTracks) navíc zaručuje, že dráha každé řady je vždy
+     aspoň 2× širší než stěna, takže smyčka nemá kde ukázat mezeru. */
+  .intro-wall{position:absolute; left:-20%; top:-20%; width:140%; height:140%;
     transform:rotate(-3deg);
     display:flex; flex-direction:column; gap:6px}
   .wall-row{flex:1; overflow:hidden}
@@ -997,8 +1001,13 @@
   .wall-track img{height:100%; aspect-ratio:2/3; object-fit:cover; object-position:center top;
     display:block; border-radius:6px; flex:none; margin-right:6px}
   @keyframes wall-scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+  /* v32: gradient už nekončí plnou barvou — dřív byl od 88 % výšky
+     neprůhledný a už ve 46 % kryl ze 78 %, takže spodní řada stěny
+     prakticky nebyla vidět a úvod působil jako poloviční. Teď je
+     průsvitný až dolů (max. 92 % u paty); panel s logy má vlastní
+     tmavé pozadí, takže čitelnost zůstává. */
   #intro::after{content:""; position:absolute; inset:0;
-    background:linear-gradient(180deg, rgba(7,7,8,.5) 0%, rgba(7,7,8,.78) 46%, #070708 88%)}
+    background:linear-gradient(180deg, rgba(7,7,8,.42) 0%, rgba(7,7,8,.55) 45%, rgba(7,7,8,.80) 78%, rgba(7,7,8,.92) 100%)}
   .intro-inner{position:relative; z-index:2; min-height:100%; display:flex; flex-direction:column;
     align-items:center; justify-content:center; text-align:center;
     padding:calc(44px + var(--top-pad)) 24px calc(44px + var(--bottom-pad)); max-width:660px; margin:0 auto;
@@ -4005,6 +4014,40 @@ function showPromo(promo){
 /* ================= Úvodní obrazovka ================= */
 (function initIntro(){
   var intro = document.getElementById("intro");
+  /* v32: zaruč, že dráha každé řady plakátové stěny je vždy aspoň
+     2× širší než stěna samotná — jinak by na širokých obrazovkách
+     mohla sekvence vyjít kratší než stěna a ve smyčce by se u
+     okraje ukázala mezera. V HTML nese každá dráha svou sekvenci
+     dvakrát (= jedna „jednotka") a animace posouvá o −50 %, takže
+     počet jednotek smí růst jen po celých jednotkách a šev zůstává
+     přesně na hranici sekvence. Šířky bere layout (obrázky mají
+     height:100 % a aspect-ratio), takže měření platí i před
+     načtením obrázků. */
+  var wallEl = intro.querySelector(".intro-wall");
+  var wallTracks = [];
+  intro.querySelectorAll(".wall-track").forEach(function(track){
+    wallTracks.push({ el: track, unit: track.innerHTML, units: 1 });
+  });
+  function fitWallTracks(){
+    if (!wallEl) return;
+    var need = wallEl.offsetWidth * 2;
+    wallTracks.forEach(function(t){
+      var unitW = t.el.scrollWidth / t.units;
+      if (!(unitW > 0)) return;
+      var k = Math.max(1, Math.ceil(need / unitW));
+      if (k !== t.units){
+        t.el.innerHTML = t.unit.repeat(k);
+        t.units = k;
+      }
+    });
+  }
+  fitWallTracks();
+  window.addEventListener("load", fitWallTracks);
+  var wallFitTimer = null;
+  window.addEventListener("resize", function(){
+    if (wallFitTimer) window.clearTimeout(wallFitTimer);
+    wallFitTimer = window.setTimeout(fitWallTracks, 200);
+  });
   var skipped = document.documentElement.classList.contains("skip-intro");
   if (!skipped) document.body.classList.add("intro-open");
   document.getElementById("btn-enter").addEventListener("click", function(){
