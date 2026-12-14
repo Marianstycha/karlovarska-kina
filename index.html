@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "41";
+  window.APP_BUILD = "42";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -933,6 +933,13 @@
   @keyframes modal-in{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
   .promo-card{overflow:hidden}
   .promo-media img{width:100%; max-height:300px; object-fit:cover; object-position:center top; display:block}
+  /* Celoobrázková reklama (hotová grafika od Mariana): vždy CELÁ, bez
+     ořezu — aspect-fit na tmavém pozadí karty; křížek sedí v pruhu
+     nad obrázkem, nikdy přes něj. */
+  .promo-card--full{background:#0a0a0d}
+  .promo-fullimage{background:#0a0a0d; padding:60px 0 12px}
+  .promo-fullimage img{width:100%; height:auto; max-height:calc(100dvh - 190px);
+    object-fit:contain; display:block; margin:0 auto; cursor:pointer}
   .promo-body{padding:24px 28px 28px}
   .promo-badge{display:inline-block; background:var(--accent); color:#fff; font-weight:800; font-size:.78rem;
     letter-spacing:.08em; border-radius:999px; padding:4px 12px; text-transform:uppercase}
@@ -1891,7 +1898,7 @@
   </div>
 </div>
 
-<!-- Promo popup (jako v Android appce: po každém vstupu přesně jedna reklama — Marianovo rozhodnutí) -->
+<!-- Promo popup (jako v Android appce: po každém vstupu až dvě reklamy za sebou — Marianovo rozhodnutí) -->
 <div class="modal" id="promo-dialog" hidden>
   <div class="modal-card promo-card" role="dialog" aria-modal="true" aria-labelledby="promo-title">
     <button class="dialog-close" type="button" data-close aria-label="Zavřít nabídku">✕</button>
@@ -4336,12 +4343,22 @@ if (document.documentElement.classList.contains("qr-install")){
 })();
 
 /* ================= Promo popup (zrcadlí Android appku) =================
-   Prioritní seznam: časově omezené akční promo je první a má přednost.
-   Při KAŽDÉM vstupu do appky se ukáže přesně jedna reklama — první
-   aktivní promo ze seznamu (Marianovo výslovné rozhodnutí 2026-12-14:
-   „Musí při každém spuštění app"). Žádný denní limit. Obsah promo
-   zůstává česky, stejně jako v Androidu. */
+   Prioritní seznam: časově omezené akce mají přednost. Při KAŽDÉM
+   vstupu do appky se ukážou až DVĚ reklamy za sebou — první dvě aktivní
+   ze seznamu (Marianovo rozhodnutí 2026-12-14: „Musí při každém
+   spuštění app", od buildu 42 „klidně pokaždé dvě reklamy"). Zavřením
+   první se ukáže druhá; klepnutí na akci (vstupenky / voucher / program)
+   frontu ukončí. Žádný denní limit. Obsah promo zůstává česky, stejně
+   jako v Androidu.
+   fullImage = hotová grafika od Mariana: zobrazí se CELÁ a bez ořezu
+   (aspect-fit na tmavém pozadí), klepnutí na ni otevře program kin.
+   endsAt vánoční reklamy = 24. 12. 2026 23:59 (epoch 1798153140000),
+   stand-upu = 26. 12. 2026 20:00 (epoch 1798311600000). */
 var PROMOS = [
+  { id: "vanocni-tip-2026", badge: "", title: "Vánoční tip – TOP 10 akcí",
+    text: "", price: "", image: "assets/promo-vanocni-tip.jpg", fullImage: true,
+    buttonLabel: "", actionType: "programme", actionValue: "",
+    startsAt: 0, endsAt: 1798153140000 },
   { id: "ucc-2026-12-26", badge: "STAND-UP · 26. 12.", title: "Underground Comedy Club",
     text: "Anna Bednářová · Tomáš Plhoň · Jiří Charvát\nKino Drahomíra · 20:00",
     price: "", image: "assets/poster-ucc-2026-12-26.jpg",
@@ -4354,19 +4371,65 @@ var PROMOS = [
     startsAt: 0, endsAt: 0 }
 ];
 var promoChecked = false;
+var promoQueue = [];
+var promoIndex = 0;
+var promoFlowActive = false;
+var promoActionClose = false;
 function maybeShowPromo(){
   if (promoChecked) return;
   promoChecked = true;
   var now = Date.now();
+  promoQueue = [];
   for (var i = 0; i < PROMOS.length; i++){
     var promo = PROMOS[i];
     if (promo.startsAt && now < promo.startsAt) continue;
     if (promo.endsAt && now > promo.endsAt) continue;
-    showPromo(promo);
-    return;
+    promoQueue.push(promo);
+    if (promoQueue.length >= 2) break;
+  }
+  promoIndex = 0;
+  if (promoQueue.length){
+    promoFlowActive = true;
+    showPromo(promoQueue[0]);
   }
 }
+/* Zavření promo dialogu (křížek, klik mimo, Esc) posune frontu na další
+   reklamu; zavření přes akci (CTA) frontu ukončí — viz promoActionClose. */
+new MutationObserver(function(){
+  var dlg = document.getElementById("promo-dialog");
+  if (!dlg.hidden || !promoFlowActive) return;
+  if (promoActionClose){
+    promoActionClose = false;
+    promoFlowActive = false;
+    return;
+  }
+  promoIndex++;
+  if (promoIndex < promoQueue.length){
+    window.setTimeout(function(){
+      if (promoFlowActive) showPromo(promoQueue[promoIndex]);
+    }, 180);
+  } else {
+    promoFlowActive = false;
+  }
+}).observe(document.getElementById("promo-dialog"),
+  { attributes: true, attributeFilter: ["hidden"] });
 function showPromo(promo){
+  var card = document.querySelector("#promo-dialog .modal-card");
+  if (card) card.classList.toggle("promo-card--full", !!promo.fullImage);
+  if (promo.fullImage){
+    /* Hotová grafika: jen obrázek, celý a bez ořezu. Křížek dialogu
+       sedí v pruhu nad ním. Klepnutí otevře program kin. */
+    document.getElementById("promo-body").innerHTML =
+      '<div class="promo-fullimage"><img id="promo-full-img" src="' + promo.image
+      + '" alt="' + esc(promo.title) + '" /></div>';
+    openModal("promo-dialog");
+    document.getElementById("promo-full-img").addEventListener("click", function(){
+      promoActionClose = true;
+      closeModal(document.getElementById("promo-dialog"));
+      showView("program");
+    });
+    return;
+  }
   var html = "";
   if (promo.image){
     html += '<div class="promo-media"><img src="' + promo.image + '" alt="" onerror="this.parentNode.style.display=\'none\'" /></div>';
@@ -4377,13 +4440,20 @@ function showPromo(promo){
     + '<p class="promo-text">' + esc(promo.text).replace(/\n/g, "<br />") + '</p>'
     + (promo.price ? '<p class="promo-price">' + esc(promo.price) + '</p>' : "")
     + (promo.actionType === "tickets"
-        ? '<a class="promo-cta" href="' + promo.actionValue + '" target="_blank" rel="noopener">' + esc(promo.buttonLabel) + '</a>'
+        ? '<a class="promo-cta" id="promo-cta-link" href="' + promo.actionValue + '" target="_blank" rel="noopener">' + esc(promo.buttonLabel) + '</a>'
         : '<button class="promo-cta" type="button" id="promo-cta-btn">' + esc(promo.buttonLabel) + '</button>')
     + '</div>';
   document.getElementById("promo-body").innerHTML = html;
   openModal("promo-dialog");
+  if (promo.actionType === "tickets"){
+    document.getElementById("promo-cta-link").addEventListener("click", function(){
+      promoActionClose = true;
+      closeModal(document.getElementById("promo-dialog"));
+    });
+  }
   if (promo.actionType === "vouchers"){
     document.getElementById("promo-cta-btn").addEventListener("click", function(){
+      promoActionClose = true;
       closeModal(document.getElementById("promo-dialog"));
       showView("vouchery");
     });
