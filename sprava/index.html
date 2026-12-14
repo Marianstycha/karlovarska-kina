@@ -3,55 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b10">
+<meta name="theme-color" content="#0a0a0d">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Správa kin">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<title>Pokladní správa — Kino Drahomíra &amp; Kino Čas</title>
+<title>Správa kin — Kino Drahomíra &amp; Kino Čas</title>
 <style>
 :root{
-  --bg:#0b0b10; --bg2:#12121a; --card:#17171f; --card2:#1e1e28; --line:#2b2b38;
-  --text:#f5f2ea; --muted:#a7a3b5; --red:#e23636; --red2:#b91c1c; --gold:#e8b64c;
-  --green:#35c759; --amber:#ffb340; --radius:16px;
+  --bg:#0a0a0d; --surface:#18181e; --surface2:#20202a; --line:#34343e;
+  --text:#f5f5f7; --muted:#a9adb8; --accent:#e8112d;
+  --grad:linear-gradient(135deg,#ff2b47,#b30d24);
+  --gold:#f2b01e; --green:#2fbf71; --green-bg:#0d2b1a; --amber:#ffb340;
+  --radius:20px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:radial-gradient(1200px 600px at 50% -10%, #241019 0%, var(--bg) 55%);color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
-button{font:inherit;cursor:pointer}
-input,select,textarea{font:inherit;background:#0f0f16;color:var(--text);border:1px solid var(--line);
-  border-radius:12px;padding:14px;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
-label{font-size:.85rem;color:var(--muted);display:block;margin:12px 0 6px}
-.wrap{max-width:1060px;margin:0 auto;padding:16px 14px 90px}
+body{background:radial-gradient(1100px 550px at 50% -10%, #2a0d15 0%, var(--bg) 55%);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;font-size:17px;line-height:1.45}
+button{font:inherit;cursor:pointer;color:inherit}
+input,select,textarea{font:inherit;font-size:1.05rem;background:#101016;color:var(--text);border:1px solid var(--line);
+  border-radius:14px;padding:15px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+label{font-size:.95rem;color:var(--muted);display:block;margin:14px 0 7px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 90px}
 .hidden{display:none!important}
 .logos{display:flex;gap:12px;justify-content:center;align-items:center;margin:10px 0 4px}
 .logos .plate{background:#fff;border-radius:14px;padding:8px 14px;display:flex;align-items:center}
 .logos img{height:44px;width:auto;display:block}
-h1{font-size:1.35rem;text-align:center;margin:8px 0 2px}
+h1{font-size:1.6rem;text-align:center;margin:10px 0 2px}
+h2{font-size:1.3rem}
 .sub{text-align:center;color:var(--muted);margin:0 0 14px}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
-  border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;
-  padding:15px 20px;font-weight:700;font-size:1rem;min-height:54px;text-decoration:none}
-.btn-red{background:linear-gradient(180deg,#f04444,var(--red2));color:#fff;width:100%}
-.btn-gold{background:linear-gradient(180deg,#f2c96b,#d99a26);color:#231a05}
-.btn-ghost{background:#23232f;color:var(--text);border:1px solid var(--line)}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;
+  padding:15px 20px;font-weight:700;font-size:1.05rem;min-height:58px;text-decoration:none}
+.btn-red{background:var(--grad);color:#fff;width:100%}
+.btn-gold{background:linear-gradient(180deg,#f7cd60,#d99a26);color:#231a05}
+.btn-ghost{background:#26262f;color:var(--text);border:1px solid var(--line)}
 .btn-green{background:linear-gradient(180deg,#3ed671,#1f9d4d);color:#06280f}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .btn-row .btn{flex:1 1 160px}
-.msg{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.95rem}
+.msg{border-radius:14px;padding:13px 15px;margin:12px 0;font-size:1rem}
 .msg.err{background:#3a1420;border:1px solid #7f1d2e;color:#ffb4c0}
-.msg.ok{background:#0f2e1a;border:1px solid #1f7a3d;color:#a7f3c0}
+.msg.ok{background:var(--green-bg);border:1px solid #1f7a3d;color:#a7f3c0}
 .msg.warn{background:#33250a;border:1px solid #8a6414;color:#ffd88a}
 .msg.info{background:#14202e;border:1px solid #2b4a63;color:#b9d9f2}
+.msg.bigok{font-size:1.35rem;font-weight:700;text-align:center;padding:24px 18px;border:2px solid var(--green);
+  background:linear-gradient(180deg,#11402a,#0d2b1a);color:#d3ffe2}
 .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.userbox{font-size:.9rem;color:var(--muted)}
-.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.04em}
+.userbox{font-size:.9rem;color:var(--muted);text-align:right}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
 .badge-admin{background:var(--gold);color:#231a05}
 .badge-cashier{background:#2b4a63;color:#b9d9f2}
 .badge-off{background:#3a1420;color:#ffb4c0}
@@ -59,38 +64,58 @@ h1{font-size:1.35rem;text-align:center;margin:8px 0 2px}
 .badge-pending{background:var(--amber);color:#2b1d02}
 .badge-active{background:var(--green);color:#06280f}
 .badge-app{background:#2b4a63;color:#b9d9f2}
-.seg{display:flex;background:#0f0f16;border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
-.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:13px 10px;border-radius:10px;font-weight:700;min-height:50px}
-.seg button.on{background:linear-gradient(180deg,#f04444,var(--red2));color:#fff}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.seg{display:flex;background:#101016;border:1px solid var(--line);border-radius:16px;padding:5px;gap:5px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:14px 10px;border-radius:12px;font-weight:700;font-size:1.05rem;min-height:56px}
+.seg button.on{background:var(--grad);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .tabs button{border:1px solid var(--line);background:#14141c;color:var(--muted);border-radius:999px;
-  padding:12px 18px;font-weight:700;min-height:48px}
+  padding:13px 19px;font-weight:700;min-height:52px;font-size:1rem}
 .tabs button.on{background:#fff;color:#111;border-color:#fff}
-.stamps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.stamp{width:52px;height:52px;border-radius:50%;border:2px dashed #4a4a5c;display:flex;align-items:center;
-  justify-content:center;font-size:1.3rem;color:#55556a;background:#101018}
+.navlabel{width:100%;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}
+.tabs-admin{border-top:1px dashed var(--line);padding-top:12px;margin-top:10px}
+.tiles{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0 6px}
+.tile{display:flex;align-items:center;gap:16px;text-align:left;width:100%;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface2),var(--surface));border-radius:var(--radius);
+  padding:20px;min-height:104px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tile .ic{font-size:2.4rem;line-height:1;flex:0 0 auto}
+.tile .tt{font-size:1.4rem;font-weight:800;display:block}
+.tile .ts{color:var(--muted);font-size:.98rem;display:block;margin-top:2px}
+.tile-primary{background:var(--grad);border-color:transparent;color:#fff}
+.tile-primary .ts{color:#ffd9de}
+.tiles-small{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:6px 0 14px}
+.tile-small{min-height:88px;padding:16px}
+.tile-small .ic{font-size:1.9rem}
+.tile-small .tt{font-size:1.12rem}
+.howto{background:#101016;border:1px dashed var(--line);border-radius:var(--radius);padding:16px 18px;color:var(--muted);font-size:1rem}
+.howto strong{color:var(--text)}
+.stamps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stamp{width:54px;height:54px;border-radius:50%;border:2px dashed #4a4a5c;display:flex;align-items:center;
+  justify-content:center;font-size:1.35rem;color:#55556a;background:#101018}
 .stamp.full{border:2px solid var(--gold);background:radial-gradient(circle at 35% 30%,#f7d774,#c8890a);color:#3a2703}
-.bigcode{font-size:1.9rem;font-weight:800;letter-spacing:.08em;text-align:center;margin:6px 0}
-.stepper{display:flex;align-items:center;gap:10px}
-.stepper button{width:58px;height:58px;border-radius:14px;border:1px solid var(--line);background:#23232f;color:#fff;font-size:1.6rem}
-.stepper output{flex:1;text-align:center;font-size:2rem;font-weight:800}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.bigcode{font-size:2.1rem;font-weight:800;letter-spacing:.08em;text-align:center;margin:6px 0}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:68px;height:68px;border-radius:16px;border:1px solid var(--line);background:#26262f;color:#fff;font-size:2rem;flex:0 0 auto}
+.stepper output{flex:1;text-align:center;font-size:2.4rem;font-weight:800}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips button{flex:1 1 52px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:#101016;color:var(--text);font-weight:800;font-size:1.15rem}
+.chips button:active{background:var(--accent);border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
-.list-item{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#13131b;cursor:pointer}
+th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.list-item{border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;background:#13131b;cursor:pointer}
 .list-item:hover{border-color:var(--gold)}
-.list-item.sel{border-color:var(--red);background:#1d1218}
-.list-item h3{margin:0 0 4px;font-size:1.05rem}
-.meta{color:var(--muted);font-size:.85rem}
+.list-item.sel{border-color:var(--accent);background:#1d1218}
+.list-item h3{margin:0 0 4px;font-size:1.08rem}
+.meta{color:var(--muted);font-size:.92rem}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-@media(max-width:640px){.grid2{grid-template-columns:1fr}.stamp{width:44px;height:44px}}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.stamp{width:46px;height:46px}}
 .stat{display:flex;gap:10px;flex-wrap:wrap}
 .stat .box{flex:1 1 140px;background:#101018;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.stat .num{font-size:1.7rem;font-weight:800;color:var(--gold)}
-#scanOverlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.stat .num{font-size:1.8rem;font-weight:800;color:var(--gold)}
+#scanOverlay{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 #scanVideo{width:min(92vw,480px);border-radius:16px;border:2px solid var(--gold)}
-.tokenbox{background:#0f2e1a;border:1px dashed var(--green);border-radius:12px;padding:12px;word-break:break-all;font-family:ui-monospace,monospace;font-size:.9rem}
-footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
+.tokenbox{background:#0f2e1a;border:1px dashed var(--green);border-radius:12px;padding:12px;word-break:break-all;font-family:ui-monospace,monospace;font-size:.95rem}
+footer{color:var(--muted);text-align:center;font-size:.85rem;margin-top:26px}
 </style>
 </head>
 <body>
@@ -102,7 +127,7 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
       <div class="plate"><img src="assets/logo-drahomira-transparent.png" alt="Kino Drahomíra"></div>
       <div class="plate"><img src="assets/logo-cas-transparent.png" alt="Kino Čas"></div>
     </div>
-    <h1>Pokladní správa kin</h1>
+    <h1>Správa kin</h1>
     <p class="sub">Kino Drahomíra &amp; Kino Čas — kartičky, razítka a vouchery</p>
     <div id="authMsg"></div>
     <div class="card" id="loginCard">
@@ -136,7 +161,7 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
         <div class="plate"><img src="assets/logo-cas-transparent.png" alt="Kino Čas" style="height:34px"></div>
       </div>
       <div class="userbox"><span id="userInfo"></span> <span id="roleBadge"></span><br>
-      <button class="btn btn-ghost" id="btnLogout" style="min-height:40px;padding:8px 14px;margin-top:6px">Odhlásit se</button></div>
+      <button class="btn btn-ghost" id="btnLogout" style="min-height:44px;padding:8px 14px;margin-top:6px">Odhlásit se</button></div>
     </div>
 
     <label>Pracuji v kině</label>
@@ -149,39 +174,65 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
     <div id="appMsg"></div>
 
     <nav class="tabs" id="tabs">
-      <button data-tab="till" class="on">🎟️ Pokladna</button>
+      <button data-tab="home" class="on">🏠 Domů</button>
+      <button data-tab="till">🎟️ Pokladna</button>
       <button data-tab="cards">🪪 Kartičky</button>
       <button data-tab="vouchers">🎫 Vouchery</button>
       <button data-tab="history">📊 Přehledy</button>
-      <button data-tab="stats">📊 Statistiky</button>
+      <div class="navlabel">Správa a přehledy</div>
+      <button data-tab="stats">📈 Statistiky</button>
       <button data-tab="admin" id="tabAdmin" class="hidden">⚙️ Správa</button>
     </nav>
 
+    <!-- DOMŮ -->
+    <div id="tab-home">
+      <h2 style="margin:14px 0 2px">Co potřebujete udělat?</h2>
+      <p class="meta" style="margin:0">Tři nejčastější úkony na pokladně máte hned po ruce:</p>
+      <div class="tiles">
+        <button class="tile tile-primary" id="tileScan">
+          <span class="ic">📷</span>
+          <span><span class="tt">Naskenovat kartičku</span>
+          <span class="ts">Kamera přečte QR kód z aplikace návštěvníka</span></span>
+        </button>
+        <button class="tile" id="tileStamps">
+          <span class="ic">🪪</span>
+          <span><span class="tt">Přidat razítka</span>
+          <span class="ts">Najít kartičku podle kódu a přidat razítka za vstupenky</span></span>
+        </button>
+        <button class="tile" id="tileVoucher">
+          <span class="ic">🎫</span>
+          <span><span class="tt">Zkontrolovat voucher</span>
+          <span class="ts">Ověřit platnost voucheru a zaznamenat jeho použití</span></span>
+        </button>
+      </div>
+      <div class="tiles-small">
+        <button class="tile tile-small" id="tileNewCard">
+          <span class="ic">➕</span>
+          <span><span class="tt">Nová kartička</span></span>
+        </button>
+        <button class="tile tile-small" id="tileCards">
+          <span class="ic">✅</span>
+          <span><span class="tt">Kartičky a aktivace</span></span>
+        </button>
+        <button class="tile tile-small" id="tileHistory">
+          <span class="ic">📊</span>
+          <span><span class="tt">Dnešní přehled</span></span>
+        </button>
+      </div>
+      <div class="howto"><strong>Jak na razítka:</strong> naskenujte QR kód kartičky (nebo zadejte její kód) → zvolte počet vstupenek → klepněte na „Přidat razítka“. Za 9 razítek je vstup zdarma v obou kinech.</div>
+    </div>
+
     <!-- POKLADNA -->
-    <div id="tab-till">
+    <div id="tab-till" class="hidden">
       <div class="card">
-        <h2 style="margin-top:0">Věrnostní kartička</h2>
-        <p class="meta">Jedna kartička pro obě kina — razítka z Kina Drahomíra i Kina Čas se sčítají na jedné kartičce a vstup zdarma platí v obou kinech. Kino nahoře volte podle toho, kde právě pracujete: zapisuje se jen do historie a auditu, zůstatek kartičky je společný pro obě kina.</p>
+        <h2 style="margin-top:0">Kartička návštěvníka</h2>
+        <p class="meta">Jedna kartička pro obě kina — razítka se sčítají a vstup zdarma platí v obou kinech. Kino nahoře volte podle toho, kde právě pracujete.</p>
         <label for="cardInput">Kód kartičky (KV-XXXX-XXXX) nebo obsah QR kódu</label>
         <input id="cardInput" type="text" placeholder="KV-ABCD-1234" autocomplete="off" style="text-transform:uppercase">
         <div class="btn-row">
           <button class="btn btn-red" id="btnFindCard">Načíst kartičku</button>
           <button class="btn btn-gold" id="btnScan">📷 Skenovat QR</button>
         </div>
-        <div class="grid2">
-          <div><label for="newCardName">Jméno návštěvníka (nepovinné, pro novou kartičku)</label>
-          <input id="newCardName" type="text" placeholder="Např. Jan Novák" autocomplete="off"></div>
-          <div><label for="newCardEmail">E-mail návštěvníka (nepovinné — pro poslání kódu)</label>
-          <input id="newCardEmail" type="email" placeholder="jan.novak@email.cz" autocomplete="off"></div>
-        </div>
-        <p class="meta">Když vyplníte e-mail, po vytvoření kartičky můžete návštěvníkovi kód kartičky rovnou poslat e-mailem tlačítkem v panelu pod tímto formulářem. Jméno a e-mail se nikam neukládají — slouží jen k odeslání tohoto jednoho e-mailu.</p>
-        <div class="btn-row">
-          <button class="btn btn-ghost" id="btnNewCard">+ Nová kartička</button>
-        </div>
-        <label style="display:flex;gap:8px;align-items:center;margin-top:14px">
-          <input type="checkbox" id="newCardTest" style="width:auto"> Nová kartička je TESTOVACÍ (označená, nepočítá se do ostrých dat)
-        </label>
-        <div id="newCardOut"></div>
       </div>
 
       <div class="card hidden" id="cardPanel">
@@ -199,6 +250,10 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
           <output id="tkCount">1</output>
           <button id="tkPlus" aria-label="plus">+</button>
         </div>
+        <div class="chips" aria-label="Rychlá volba počtu vstupenek">
+          <button data-tickets="1">1</button><button data-tickets="2">2</button><button data-tickets="3">3</button>
+          <button data-tickets="4">4</button><button data-tickets="5">5</button><button data-tickets="6">6</button>
+        </div>
         <label for="stampNote">Poznámka (nepovinné)</label>
         <input id="stampNote" type="text" placeholder="">
         <div class="btn-row"><button class="btn btn-red" id="btnAddStamps">Přidat razítka</button></div>
@@ -209,7 +264,7 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
           <h3>Oprava razítek (jen správce)</h3>
           <div class="grid2">
             <div><label for="corrBalance">Nový počet razítek (0–9)</label>
-            <input id="corrBalance" type="number" min="0" max="9" step="1"></div>
+            <input id="corrBalance" type="number" min="0" max="9" step="1" inputmode="numeric"></div>
             <div><label for="corrReason">Důvod opravy (povinný)</label>
             <input id="corrReason" type="text" placeholder="Např. omylem přidáno dvakrát"></div>
           </div>
@@ -218,8 +273,25 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
         <h3 style="margin-bottom:4px">Historie kartičky</h3>
         <div id="cardHistory" class="meta">—</div>
       </div>
-    </div>
 
+      <div class="card" id="newCardCard">
+        <h2 style="margin-top:0">Nová kartička</h2>
+        <p class="meta">Pro návštěvníka bez kartičky. Když vyplníte e-mail, můžete mu po vytvoření kód kartičky rovnou poslat e-mailem. Jméno a e-mail se nikam neukládají — slouží jen k odeslání tohoto jednoho e-mailu.</p>
+        <div class="grid2">
+          <div><label for="newCardName">Jméno návštěvníka (nepovinné)</label>
+          <input id="newCardName" type="text" placeholder="Např. Jan Novák" autocomplete="off"></div>
+          <div><label for="newCardEmail">E-mail návštěvníka (nepovinné — pro poslání kódu)</label>
+          <input id="newCardEmail" type="email" placeholder="jan.novak@email.cz" autocomplete="off"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="btnNewCard">+ Vytvořit novou kartičku</button>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:14px">
+          <input type="checkbox" id="newCardTest" style="width:auto"> Nová kartička je TESTOVACÍ (označená, nepočítá se do ostrých dat)
+        </label>
+        <div id="newCardOut"></div>
+      </div>
+    </div>
 
     <!-- KARTIČKY -->
     <div id="tab-cards" class="hidden">
@@ -246,7 +318,7 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
     <!-- VOUCHERY -->
     <div id="tab-vouchers" class="hidden">
       <div class="card">
-        <h2 style="margin-top:0">Ověření voucheru</h2>
+        <h2 style="margin-top:0">Zkontrolovat voucher</h2>
         <p class="meta">Vyberte voucher ze seznamu níže, nebo zadejte kód jednorázového/osobního voucheru. Ověření probíhá pro zvolené kino<span id="voucherCardHint"></span>.</p>
         <label for="voucherCode">Kód voucheru (u jednorázových / osobních)</label>
         <input id="voucherCode" type="text" placeholder="Kód z voucheru" autocomplete="off">
@@ -271,8 +343,8 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
     <!-- STATISTIKY -->
     <div id="tab-stats" class="hidden">
       <div class="card">
-        <h2 style="margin-top:0">📊 Statistiky z návštěvnických appek</h2>
-        <p class="meta">Kliky z aplikací Karlovarská kina (Android + iPhone web): otevření filmů, kliky na vstupenky, vstupenky partnerských akcí VLNY a zobrazení voucherů. Sbírají se anonymně — bez osobních údajů návštěvníků.</p>
+        <h2 style="margin-top:0">📈 Statistiky z návštěvnických appek</h2>
+        <p class="meta">Kliky z aplikací Kino Čas &amp; Kino Drahomíra (Android + iPhone web): otevření filmů, kliky na vstupenky, vstupenky partnerských akcí VLNY a zobrazení voucherů. Sbírají se anonymně — bez osobních údajů návštěvníků.</p>
         <div id="statsContent"><p class="meta">Zatím nenačteno — klepněte na Obnovit statistiky.</p></div>
         <div class="btn-row"><button class="btn btn-ghost" id="btnRefreshStats">Obnovit statistiky</button></div>
       </div>
@@ -286,7 +358,7 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
         <div class="grid2">
           <div><label>Název *</label><input id="vTitle" type="text"></div>
           <div><label>Popis</label><input id="vDesc" type="text"></div>
-          <div><label>Cena (Kč)</label><input id="vPrice" type="number" step="0.01" min="0"></div>
+          <div><label>Cena (Kč)</label><input id="vPrice" type="number" step="0.01" min="0" inputmode="decimal"></div>
           <div><label>Text slevy</label><input id="vDiscount" type="text" placeholder="Např. −20 %"></div>
           <div><label>Druh</label><select id="vKind">
             <option value="general">Obecná akční nabídka (pro všechny)</option>
@@ -299,9 +371,9 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
             <option value="active">Aktivní</option><option value="paused">Pozastavený</option><option value="ended">Ukončený</option></select></div>
           <div><label>Platnost od</label><input id="vFrom" type="datetime-local"></div>
           <div><label>Platnost do</label><input id="vTo" type="datetime-local"></div>
-          <div><label>Limit celkem</label><input id="vTotalLimit" type="number" min="1"></div>
-          <div><label>Limit na kartičku</label><input id="vPerCard" type="number" min="1"></div>
-          <div><label>Limit na den</label><input id="vPerDay" type="number" min="1"></div>
+          <div><label>Limit celkem</label><input id="vTotalLimit" type="number" min="1" inputmode="numeric"></div>
+          <div><label>Limit na kartičku</label><input id="vPerCard" type="number" min="1" inputmode="numeric"></div>
+          <div><label>Limit na den</label><input id="vPerDay" type="number" min="1" inputmode="numeric"></div>
           <div><label>Text pro návštěvníky v appce</label><input id="vVisitor" type="text"></div>
         </div>
         <label>URL obrázku</label><input id="vImage" type="url" placeholder="https://…">
@@ -334,7 +406,7 @@ footer{color:var(--muted);text-align:center;font-size:.8rem;margin-top:26px}
             <option value="once_ever">Jen jednou</option></select></div>
           <div><label>Začátek zobrazení</label><input id="pFrom" type="datetime-local"></div>
           <div><label>Konec zobrazení</label><input id="pTo" type="datetime-local"></div>
-          <div><label>Priorita (vyšší = přednější)</label><input id="pPriority" type="number" step="1" value="0"></div>
+          <div><label>Priorita (vyšší = přednější)</label><input id="pPriority" type="number" step="1" value="0" inputmode="numeric"></div>
           <div><label>URL obrázku / plakátu</label><input id="pImage" type="url" placeholder="https://…"></div>
         </div>
         <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pActive" style="width:auto"> Aktivní (návštěvníkům se zobrazuje)</label>
@@ -523,7 +595,7 @@ $("cinemaSeg").addEventListener("click", e => {
 $("tabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  ["till","cards","vouchers","history","stats","admin"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+  ["home","till","cards","vouchers","history","stats","admin"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
   if(b.dataset.tab === "history") loadHistory();
   if(b.dataset.tab === "stats") loadStats();
   if(b.dataset.tab === "vouchers") loadVouchers();
@@ -533,7 +605,7 @@ $("tabs").addEventListener("click", e => {
 /* ================= Pokladna: kartička ================= */
 function showTab(name){
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
-  ["till","cards","vouchers","history","stats","admin"].forEach(t => { const el = $("tab-" + t); if(el) el.classList.toggle("hidden", t !== name); });
+  ["home","till","cards","vouchers","history","stats","admin"].forEach(t => { const el = $("tab-" + t); if(el) el.classList.toggle("hidden", t !== name); });
 }
 async function activateCardById(cardId){
   const r = await rpc("activate_loyalty_card", {p_card_id: cardId, p_cinema: cinema});
@@ -787,7 +859,7 @@ $("btnAddStamps").addEventListener("click", async () => {
     if(r.status === "ok"){
       let t = `<strong>Přidáno ${r.added} razítek.</strong> Nový stav: ${r.card.stamps}/9.`;
       if(r.remainder > 0) t += ` ${r.remainder} razítek přesahuje maximum 9 — po uplatnění vstupu zdarma je můžete přidat do nového cyklu.`;
-      msg($("stampMsg"), "ok", t);
+      msg($("stampMsg"), "ok bigok", t);
       $("stampNote").value = ""; renderCard(r.card);
     }
   }catch(e){ msg($("stampMsg"), "err", esc(e.message)); }
@@ -797,7 +869,7 @@ $("btnRedeemFree").addEventListener("click", async () => {
   if(!confirm("Opravdu uplatnit vstup zdarma? Kartička se vrátí na 0 razítek a uplatnění zůstane v historii.")) return;
   try{
     const r = await rpc("redeem_free_entry", {p_card_id: currentCard.id, p_cinema: cinema, p_note: $("stampNote").value.trim() || null});
-    msg($("stampMsg"), "ok", "<strong>Vstup zdarma byl uplatněn.</strong> Kartička pokračuje od 0 razítek.");
+    msg($("stampMsg"), "ok bigok", "<strong>Vstup zdarma byl uplatněn.</strong> Kartička pokračuje od 0 razítek.");
     renderCard(r.card);
   }catch(e){ msg($("stampMsg"), "err", esc(e.message)); }
 });
@@ -905,7 +977,7 @@ async function showVoucherCheck(v){
       if(!confirm("Opravdu zaznamenat použití voucheru „" + v.title + '" v kině ' + cinemaName(cinema) + "?")) return;
       try{
         await rpc("redeem_voucher", {p_voucher_id: v.id, p_cinema: cinema, p_card_id: currentCard ? currentCard.id : null, p_note: null});
-        out.innerHTML = '<div class="msg ok"><strong>Použití voucheru bylo zaznamenáno.</strong></div>';
+        out.innerHTML = '<div class="msg ok bigok"><strong>Použití voucheru bylo zaznamenáno.</strong></div>';
         loadHistory();
       }catch(e){ out.innerHTML = '<div class="msg err">' + esc(e.message) + "</div>"; }
     });
@@ -1123,6 +1195,31 @@ async function loadStats(){
 $("btnRefreshStats").addEventListener("click", loadStats);
 
 boot();
+</script>
+<script>
+"use strict";
+/* ================= Domů: rychlé dlaždice ================= */
+function goTab(name){
+  showTab(name);
+  if(name === "cards") loadCards();
+  if(name === "history") loadHistory();
+  if(name === "vouchers") loadVouchers();
+  if(name === "stats") loadStats();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+$("tileScan").addEventListener("click", () => { goTab("till"); $("btnScan").click(); });
+$("tileStamps").addEventListener("click", () => { goTab("till"); $("cardInput").focus(); });
+$("tileVoucher").addEventListener("click", () => { goTab("vouchers"); $("voucherCode").focus(); });
+$("tileNewCard").addEventListener("click", () => {
+  showTab("till");
+  const el = $("newCardCard");
+  if(el) el.scrollIntoView({behavior: "smooth", block: "start"});
+  $("newCardName").focus({preventScroll: true});
+});
+$("tileCards").addEventListener("click", () => goTab("cards"));
+$("tileHistory").addEventListener("click", () => goTab("history"));
+document.querySelectorAll("[data-tickets]").forEach(b =>
+  b.addEventListener("click", () => setTickets(parseInt(b.dataset.tickets, 10))));
 </script>
 </body>
 </html>
