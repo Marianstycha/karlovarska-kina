@@ -23,7 +23,7 @@
     } else if (location.search.indexOf("install=1") !== -1) {
       document.documentElement.classList.add("qr-install");
     } else if (window.localStorage.getItem("kina-kv-entered") === "1" ||
-        ["#program","#kalendar","#vlny","#vouchery","#souteze","#karticka","#pripravujeme"].indexOf(location.hash) !== -1) {
+        ["#program","#kalendar","#vlny","#vouchery","#souteze","#karticka","#permanentka","#pripravujeme"].indexOf(location.hash) !== -1) {
       document.documentElement.classList.add("skip-intro");
     }
   } catch (e) { /* úložiště není dostupné – úvod se ukáže při každém otevření */ }
@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "42";
+  window.APP_BUILD = "43";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -491,6 +491,43 @@
     padding:11px 14px; font-weight:600; color:#e6e7ec; font-size:.95rem}
   .history-list li strong{color:#fff}
   .history-empty{margin:0; color:var(--muted); font-weight:600}
+  /* ---------- Zlatá permanentka (v45) ---------- */
+  .pass-card{margin-top:6px; border-radius:24px; padding:26px 24px; color:#231a05;
+    background:linear-gradient(150deg,#f7cd60 0%,var(--gold) 55%,#c8890a 100%);
+    border:1px solid #8a6414; box-shadow:0 18px 44px rgba(242,176,30,.28)}
+  .pass-card .voucher-logos{background:#fff; border-radius:14px; padding:8px 12px; display:inline-flex}
+  .pass-title{font-family:"Archivo","Manrope",sans-serif; font-size:1.7rem; font-weight:800; margin:16px 0 0; letter-spacing:.02em}
+  .pass-holder{margin:4px 0 0; font-weight:700; color:#4a3808}
+  .pass-big{font-family:"Archivo","Manrope",sans-serif; font-size:clamp(1.8rem,6.5vw,2.5rem);
+    font-weight:800; line-height:1.15; margin:18px 0 0}
+  .pass-sub{margin:8px 0 0; font-weight:600; color:#4a3808}
+  .pass-banner{margin:16px 0 0; background:rgba(35,26,5,.88); color:#ffe9a8; font-weight:800;
+    border-radius:16px; padding:15px 18px; font-size:1.05rem}
+  .pass-bonus{margin:16px 0 0; background:#fff; color:#231a05; font-weight:800;
+    border-radius:16px; padding:15px 18px; font-size:1.05rem; box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .pass-bonus.used{background:rgba(255,255,255,.55); color:#4a3808; box-shadow:none}
+  .pass-code-label{margin:20px 0 0; font-weight:700; font-size:.9rem; color:#4a3808}
+  .pass-code{font-family:"Archivo","Manrope",sans-serif; font-size:clamp(1.9rem,7vw,2.6rem);
+    font-weight:800; letter-spacing:.04em; line-height:1.1; margin:4px 0 0}
+  .pass-card .loyalty-qr{background:#fff}
+  .pass-card .history-list li{background:rgba(35,26,5,.08); border-color:rgba(35,26,5,.25); color:#33270a}
+  .pass-types{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0 4px}
+  .pass-type-btn{background:#101016; color:var(--text); border:1px solid var(--line); border-radius:14px;
+    padding:15px 10px; font:inherit; font-weight:800; cursor:pointer; min-height:58px}
+  .pass-type-btn.sel{background:linear-gradient(135deg,#ffd34d,var(--gold)); color:#231a05; border-color:#8a6414}
+  .pass-offers{display:grid; gap:14px; margin-top:18px}
+  @media (min-width:640px){ .pass-offers{grid-template-columns:1fr 1fr} }
+  .pass-offer{border-radius:20px; padding:22px 24px; background:linear-gradient(180deg,#20202a,#18181e);
+    border:1px solid #8a6414; box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .pass-offer h3{margin:0; font-family:"Archivo","Manrope",sans-serif; font-size:1.3rem; color:#fff}
+  .pass-offer .pass-price{font-family:"Archivo","Manrope",sans-serif; font-size:2rem; font-weight:800;
+    color:var(--gold); margin:10px 0 0; line-height:1.1}
+  .pass-offer p{margin:8px 0 0; font-weight:600; color:var(--muted)}
+  .pass-offer-hero{margin-top:18px; border-radius:20px; padding:22px 24px; color:#231a05;
+    background:linear-gradient(150deg,#f7cd60,var(--gold) 60%,#d99a26); border:1px solid #8a6414}
+  .pass-offer-hero h3{margin:0; font-family:"Archivo","Manrope",sans-serif; font-size:1.35rem}
+  .pass-offer-hero p{margin:8px 0 0; font-weight:600; color:#4a3808}
+  .pass-offer-hero .btn-dark{margin-top:14px; background:#231a05; color:#ffe9a8}
   .card-panel{margin-top:18px; background:var(--surface); border:1px solid var(--line);
     border-radius:20px; padding:24px}
   .card-panel h3{font-family:"Archivo","Manrope",sans-serif; font-size:1.35rem; margin:0 0 10px}
@@ -904,7 +941,7 @@
     padding:6px 8px calc(6px + var(--bottom-pad));
   }
   @media (max-width:899px){
-    nav.bottomnav{display:grid; grid-template-columns:repeat(7,1fr); gap:1px}
+    nav.bottomnav{display:grid; grid-template-columns:repeat(8,1fr); gap:1px}
     body{padding-bottom:calc(80px + var(--bottom-pad))}
   }
   .bottomnav button{
@@ -913,6 +950,9 @@
     padding:7px 1px; border-radius:16px; min-height:56px; white-space:nowrap;
   }
   .bottomnav button[aria-selected="true"]{background:#341319; color:#f87171; font-weight:800}
+  .bottomnav button.nav-pass{color:var(--gold); font-size:.64rem; letter-spacing:-.01em; overflow:hidden}
+  .bottomnav button.nav-pass svg{color:var(--gold)}
+  .bottomnav button.nav-pass[aria-selected="true"]{background:#3a2c07; color:#ffd34d}
   .bottomnav .vlny-nav-logo{width:32px; height:32px; border-radius:8px; display:block;
     box-shadow:0 4px 10px rgba(0,0,0,.4)}
   .vlny-nav-label{line-height:1.2; text-align:center}
@@ -1725,6 +1765,12 @@
       </div>
     </article>
 
+    <article class="pass-offer-hero" aria-label="Permanentka: 6 vstupů za 1 000 Kč nebo 10 vstupů za 1 500 Kč">
+      <h3>◆ Permanentka</h3>
+      <p>6 vstupů za 1 000 Kč • 10 vstupů za 1 500 Kč. Platí v obou kinech bez časového omezení a při 5. návštěvě máte popcorn zdarma. K zakoupení na pokladně — víc v záložce Permanentka.</p>
+      <button class="btn-dark" type="button" data-goto-view="permanentka">Otevřít Permanentku</button>
+    </article>
+
     <div class="voucher-how">
       <h3>Jak voucher použít</h3>
       <ol>
@@ -1843,6 +1889,90 @@
     </div>
   </section>
 
+  <!-- ============ PERMANENTKA ============ -->
+  <section class="view" id="view-permanentka" aria-label="Permanentka" hidden>
+    <h2 class="section-title">Permanentka</h2>
+    <p class="section-sub">Zlatá permanentka karlovarských kin — platí v obou kinech bez časového omezení. Má ji jen registrovaný návštěvník a aktivuje se po zaplacení na pokladně.</p>
+
+    <article class="pass-card" id="pass-card" aria-label="Zlatá permanentka pro obě kina" hidden>
+      <div class="voucher-logos">
+        <img class="logo-d" src="assets/logo-drahomira.png" alt="Kino Drahomíra — FilmCafé, Galerie" />
+        <span class="logo-divider" aria-hidden="true"></span>
+        <img class="logo-c" src="assets/logo-cas.png" alt="Kino Čas Karlovy Vary" />
+      </div>
+      <h3 class="pass-title">◆ PERMANENTKA</h3>
+      <p class="pass-holder" id="pass-holder" hidden></p>
+      <p class="pass-big" id="pass-big"></p>
+      <p class="pass-sub" id="pass-sub"></p>
+      <p class="pass-banner" id="pass-banner" hidden></p>
+      <p class="pass-bonus" id="pass-bonus" hidden></p>
+      <p class="pass-code-label">Kód permanentky</p>
+      <p class="pass-code" id="pass-code"></p>
+      <div class="loyalty-qr" id="pass-qr" hidden>
+        <div class="qr-box" id="pass-qr-box" role="img" aria-label="QR kód s kódem tvé permanentky — ukaž ho na pokladně"></div>
+        <p class="loyalty-qr-caption">Ukažte QR kód na pokladně</p>
+      </div>
+      <p class="offline-note" id="pass-offline" hidden>Bez připojení — poslední známý stav.</p>
+      <h4 class="history-title">Poslední pohyby</h4>
+      <ul class="history-list" id="pass-history"></ul>
+      <p class="history-empty" id="pass-history-empty" hidden>Zatím tu nejsou žádné pohyby.</p>
+    </article>
+
+    <div class="card-panel" id="pass-register-block">
+      <h3>Registrace permanentky</h3>
+      <p class="card-panel-text">Permanentku může mít jen registrovaný návštěvník. Vyplň jméno, e-mail a telefon a vyber si typ — permanentka se zaregistruje jako neaktivní. Aktivní bude až po zaplacení na pokladně kteréhokoli z obou kin, kde ti ji pokladní zapne.</p>
+      <form class="card-register-form" id="pass-register-form" novalidate>
+        <label for="pass-reg-name">Jméno</label>
+        <input id="pass-reg-name" type="text" autocomplete="name" placeholder="Tvoje jméno" />
+        <label for="pass-reg-email">E-mail</label>
+        <input id="pass-reg-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="jmeno@email.cz" />
+        <label for="pass-reg-phone">Telefon</label>
+        <input id="pass-reg-phone" type="tel" autocomplete="tel" placeholder="+420 777 123 456" />
+        <label>Vyber si typ permanentky</label>
+        <div class="pass-types" role="group" aria-label="Typ permanentky">
+          <button class="pass-type-btn sel" type="button" data-pass-type="6">6 vstupů<br>1 000 Kč</button>
+          <button class="pass-type-btn" type="button" data-pass-type="10">10 vstupů<br>1 500 Kč</button>
+        </div>
+        <p class="card-error" id="pass-register-error" role="alert" hidden></p>
+        <button class="btn-dark" type="submit" id="pass-register-btn">Zaregistrovat permanentku</button>
+      </form>
+    </div>
+
+    <div class="card-panel" id="pass-connected-block" hidden>
+      <h3>Moje permanentka je zaregistrovaná</h3>
+      <p class="card-panel-text">Stav výše se načítá živě z pokladny. Po aktivaci nebo uplatnění vstupu na pokladně si ho tu můžeš kdykoli znovu načíst.</p>
+      <p class="card-error" id="pass-refresh-error" role="alert" hidden></p>
+      <div class="card-connected-actions">
+        <button class="btn-dark" type="button" id="pass-refresh-btn">Obnovit</button>
+        <button class="btn-disconnect" type="button" id="pass-disconnect-btn">Odpojit permanentku</button>
+      </div>
+    </div>
+
+    <div class="pass-offers">
+      <article class="pass-offer" aria-label="Permanentka 6 vstupů za 1 000 Kč">
+        <h3>Permanentka 6</h3>
+        <p class="pass-price">1 000 Kč</p>
+        <p>6 vstupů do Kina Drahomíra i Kina Čas. Bez časového omezení — vstupy nepropadají.</p>
+      </article>
+      <article class="pass-offer" aria-label="Permanentka 10 vstupů za 1 500 Kč">
+        <h3>Permanentka 10</h3>
+        <p class="pass-price">1 500 Kč</p>
+        <p>10 vstupů do obou kin, nejvýhodnější cena za vstup. A při 5. návštěvě popcorn zdarma. 🍿</p>
+      </article>
+    </div>
+    <p class="section-sub" style="margin-top:14px">K zakoupení na pokladně v Kině Drahomíra i v Kině Čas — nejdřív se zaregistruj výše, na pokladně ukaž kód permanentky, zaplať a pokladní ti ji aktivuje.</p>
+
+    <div class="card-rules">
+      <h3>Jak permanentka funguje</h3>
+      <ul>
+        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Registrace v appce.</strong> Permanentku si založí jen registrovaný návštěvník — jméno, e-mail a telefon — a vybere si typ (6 nebo 10 vstupů).</span></li>
+        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Aktivace až po zaplacení.</strong> Zaregistrovaná permanentka čeká na aktivaci: na pokladně ukážeš její kód nebo QR kód, zaplatíš a pokladní ji aktivuje. Teprve pak z ní jdou čerpat vstupy.</span></li>
+        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Jedna pro obě kina, bez časového omezení.</strong> Vstupy platí v Kině Drahomíra i v Kině Čas a nepropadají v čase.</span></li>
+        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Bonus při 5. návštěvě.</strong> Při pátém uplatněném vstupu dostaneš voucher na popcorn zdarma — ukáže se přímo na tvé zlaté permanentce.</span></li>
+      </ul>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -1875,6 +2005,10 @@
   <button type="button" data-nav="souteze" data-view="souteze" aria-selected="false">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>
     Soutěže
+  </button>
+  <button type="button" data-nav="permanentka" data-view="permanentka" class="nav-pass" aria-selected="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l6.5 9L12 21l-6.5-9L12 3Z"/><path d="M5.5 12h13"/></svg>
+    Permanentka
   </button>
   <button type="button" data-nav="vouchery" data-view="vouchery" aria-selected="false">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V8Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>
@@ -3658,7 +3792,7 @@ function openDetail(id){
 /* ================= Navigace ================= */
 function showView(view, navKey, scrollId){
   state.view = view;
-  ["program","kalendar","vlny","vouchery","souteze","karticka","pripravujeme"].forEach(function(v){
+  ["program","kalendar","vlny","vouchery","souteze","karticka","permanentka","pripravujeme"].forEach(function(v){
     document.getElementById("view-"+v).hidden = v !== view;
   });
   /* Přilepený datový pruh patří jen na obrazovku Program. */
@@ -3666,6 +3800,7 @@ function showView(view, navKey, scrollId){
   if (stripBar) stripBar.hidden = view !== "program";
   if (view === "program") requestAnimationFrame(centerStrip);
   if (view === "karticka" && typeof refreshLoyaltyCard === "function") refreshLoyaltyCard();
+  if (view === "permanentka" && typeof refreshPass === "function") refreshPass();
   if (view === "karticka" && typeof renderLoyaltyQr === "function" && typeof loyaltyGetStatus === "function"){
     var loyaltyStatus = loyaltyGetStatus();
     if (loyaltyStatus && loyaltyStatus.short_code) renderLoyaltyQr(loyaltyStatus.short_code);
@@ -4908,6 +5043,311 @@ function refreshLoyaltyCard(){
   }
 })();
 
+
+/* ================= Permanentka – zlatá, jen pro registrované ================= */
+var PASS_API_URL = LOYALTY_API_URL.replace(/get_loyalty_card_status$/, "get_pass_status");
+var PASS_REGISTER_URL = LOYALTY_API_URL.replace(/get_loyalty_card_status$/, "register_pass");
+var passMemToken = null;
+var passMemStatus = null;
+var passSelectedType = 6;
+
+function passGetToken(){
+  try { return window.localStorage.getItem("kinoPassToken") || passMemToken; }
+  catch (e) { return passMemToken; }
+}
+function passGetStatus(){
+  try {
+    var raw = window.localStorage.getItem("kinoPassStatus");
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return passMemStatus;
+}
+function passSave(token, status){
+  passMemToken = token; passMemStatus = status;
+  try {
+    window.localStorage.setItem("kinoPassToken", token);
+    window.localStorage.setItem("kinoPassStatus", JSON.stringify(status));
+  } catch (e) {}
+}
+function passSaveStatus(status){
+  passMemStatus = status;
+  try { window.localStorage.setItem("kinoPassStatus", JSON.stringify(status)); } catch (e) {}
+}
+function passClear(){
+  passMemToken = null; passMemStatus = null;
+  try {
+    window.localStorage.removeItem("kinoPassToken");
+    window.localStorage.removeItem("kinoPassStatus");
+  } catch (e) {}
+}
+function passRpc(url, body){
+  return fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": LOYALTY_API_KEY,
+      "Authorization": "Bearer " + LOYALTY_API_KEY
+    },
+    body: JSON.stringify(body)
+  }).then(function(res){
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).then(function(data){
+    if (Array.isArray(data)) return data.length ? data[0] : null;
+    return data || null;
+  });
+}
+function passFetchStatus(token){
+  return passRpc(PASS_API_URL, { p_secret_token: token });
+}
+function passGenShortCode(){
+  var alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  var bytes = loyaltyRandomBytes(8);
+  var chars = "";
+  for (var i = 0; i < 8; i++) chars += alphabet.charAt(bytes[i] % alphabet.length);
+  return "PM-" + chars.slice(0, 4) + "-" + chars.slice(4);
+}
+function passRegisterErrorText(code){
+  if (code === "invalid_email") return "Neplatný e-mail — zkontroluj prosím adresu a zkus to znovu.";
+  if (code === "invalid_phone") return "Neplatný telefon — zadej ho prosím i s předvolbou, např. +420 777 123 456.";
+  if (code === "invalid_name") return "Neplatné jméno — zkontroluj ho prosím a zkus to znovu.";
+  if (code === "email_has_pass") return "Na tento e-mail už permanentka existuje. Pokud ji máš v jiném telefonu, nech si na pokladně poradit.";
+  return "Registraci se nepodařilo dokončit. Zkus to prosím znovu.";
+}
+function passRegister(name, email, phone, type){
+  var token = loyaltyGenToken();
+  var attempts = 0;
+  function attempt(){
+    attempts++;
+    var shortCode = passGenShortCode();
+    return passRpc(PASS_REGISTER_URL, {
+      p_name: name, p_email: email, p_phone: phone,
+      p_secret_token: token, p_short_code: shortCode,
+      p_requested_type: type, p_is_test: false
+    }).then(function(data){
+      if (data && data.ok){
+        var status = { short_code: shortCode, status: "pending", entries_total: 0,
+          entries_used: 0, entries_remaining: 0, requested_type: type, holder_name: name };
+        passSave(token, status);
+        return status;
+      }
+      var errCode = data && data.error ? String(data.error) : "";
+      if ((errCode === "short_code_taken" || errCode === "token_taken") && attempts < 6){
+        if (errCode === "token_taken") token = loyaltyGenToken();
+        return attempt();
+      }
+      var err = new Error(passRegisterErrorText(errCode));
+      err.userMessage = passRegisterErrorText(errCode);
+      throw err;
+    });
+  }
+  return attempt();
+}
+function renderPassQr(code){
+  var wrap = document.getElementById("pass-qr");
+  var box = document.getElementById("pass-qr-box");
+  if (!wrap || !box) return;
+  var text = String(code || "").trim();
+  if (!text || typeof qrcodegen === "undefined"){ wrap.hidden = true; box.innerHTML = ""; return; }
+  try {
+    var qr = qrcodegen.QrCode.encodeText(text, qrcodegen.QrCode.Ecc.MEDIUM);
+    var border = 4;
+    var size = qr.size;
+    var total = size + border * 2;
+    var path = "";
+    for (var y = 0; y < size; y++){
+      for (var x = 0; x < size; x++){
+        if (qr.getModule(x, y)) path += "M" + (x + border) + "," + (y + border) + "h1v1h-1z";
+      }
+    }
+    box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + " " + total + '" width="' + total + '" height="' + total + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="100%" height="100%" fill="#ffffff"/><path d="' + path + '" fill="#000000"/></svg>';
+    wrap.hidden = false;
+  } catch (e) {
+    wrap.hidden = true; box.innerHTML = "";
+  }
+}
+function passHistoryText(entry){
+  if (!entry || typeof entry !== "object") return "";
+  var parts = [];
+  var dateRaw = entry.created_at || "";
+  if (dateRaw){
+    var d = new Date(dateRaw);
+    if (!isNaN(d.getTime())){
+      parts.push(d.toLocaleDateString("cs-CZ") + " " + d.toLocaleTimeString("cs-CZ", { hour: "2-digit", minute: "2-digit" }));
+    }
+  }
+  var type = entry.type || "";
+  if (type === "purchase") parts.push("Zakoupeno +" + (entry.entries_delta || 0) + " vstupů" + (entry.price_czk ? " za " + Number(entry.price_czk).toLocaleString("cs-CZ") + " Kč" : "") + " · zbývá " + entry.balance_after);
+  else if (type === "redeem") parts.push("Uplatněn vstup · zbývá " + entry.balance_after);
+  else if (type === "popcorn_bonus") parts.push("Uplatněn popcorn zdarma 🍿");
+  else parts.push("Pohyb na permanentce");
+  var cinema = loyaltyCinemaName(entry);
+  if (cinema) parts.push(cinema);
+  return parts.join(" · ");
+}
+function renderPass(status, offline){
+  var card = document.getElementById("pass-card");
+  var regBlock = document.getElementById("pass-register-block");
+  var connBlock = document.getElementById("pass-connected-block");
+  if (!card) return;
+  if (!status){
+    card.hidden = true;
+    renderPassQr("");
+    regBlock.hidden = false;
+    connBlock.hidden = true;
+    return;
+  }
+  var st = status.status || "pending";
+  var total = Number(status.entries_total) || 0;
+  var used = Number(status.entries_used) || 0;
+  var remaining = status.entries_remaining !== undefined && status.entries_remaining !== null
+    ? Number(status.entries_remaining) : Math.max(0, total - used);
+  var holderEl = document.getElementById("pass-holder");
+  if (status.holder_name){ holderEl.textContent = status.holder_name; holderEl.hidden = false; }
+  else { holderEl.textContent = ""; holderEl.hidden = true; }
+  var big = document.getElementById("pass-big");
+  var sub = document.getElementById("pass-sub");
+  var banner = document.getElementById("pass-banner");
+  if (st === "paid"){
+    big.textContent = "Zaplaceno ✓ — čeká na schválení";
+    sub.textContent = "Platba je zaznamenaná. Permanentku teď schválí a aktivuje správce kin — jakmile se tak stane, objeví se tu vaše vstupy.";
+    banner.textContent = "Zaplaceno — čeká na schválení a aktivaci správcem. Nemusíte nic dalšího dělat, stav se tu zaktualizuje sám.";
+    banner.hidden = false;
+  } else if (st === "pending"){
+    big.textContent = "Čeká na aktivaci";
+    sub.textContent = "Permanentka je zaregistrovaná" + (status.requested_type
+      ? " (" + status.requested_type + " vstupů / " + (Number(status.requested_type) === 10 ? "1 500" : "1 000") + " Kč)" : "")
+      + ". Vstupy půjdou čerpat až po aktivaci na pokladně.";
+    banner.textContent = "Čeká na aktivaci — zaplaťte na pokladně: ukažte kód nebo QR kód níže v kterémkoli z obou kin, zaplaťte a pokladní vám permanentku aktivuje.";
+    banner.hidden = false;
+  } else if (st === "blocked"){
+    big.textContent = "Permanentka je zablokovaná";
+    sub.textContent = "Obraťte se prosím na pokladnu.";
+    banner.hidden = true;
+  } else if (st === "exhausted"){
+    big.textContent = "Vstupy jsou vyčerpané";
+    sub.textContent = "Další vstupy si dokoupíte na pokladně — přičtou se k této permanentce.";
+    banner.hidden = true;
+  } else {
+    big.textContent = "Zbývá " + remaining + " z " + total + " vstupů";
+    sub.textContent = "Využito vstupů: " + used + " • Platí v obou kinech bez časového omezení";
+    banner.hidden = true;
+  }
+  var bonusEl = document.getElementById("pass-bonus");
+  var bonus = status.popcorn_voucher || null;
+  if (bonus && bonus.code && st !== "pending" && st !== "paid"){
+    if (bonus.redeemed){
+      bonusEl.textContent = "🍿 Popcorn zdarma byl uplatněn ✓";
+      bonusEl.className = "pass-bonus used";
+    } else {
+      bonusEl.textContent = "🍿 Bonus: popcorn zdarma — kód " + bonus.code + " ukažte na pokladně";
+      bonusEl.className = "pass-bonus";
+    }
+    bonusEl.hidden = false;
+  } else {
+    bonusEl.hidden = true;
+  }
+  document.getElementById("pass-code").textContent = status.short_code || "";
+  renderPassQr(status.short_code);
+  document.getElementById("pass-offline").hidden = !offline;
+  var hist = Array.isArray(status.history) ? status.history.slice(0, 8) : [];
+  var list = document.getElementById("pass-history");
+  list.innerHTML = "";
+  hist.forEach(function(entry){
+    var text = passHistoryText(entry);
+    if (!text) return;
+    var li = document.createElement("li");
+    li.textContent = text;
+    list.appendChild(li);
+  });
+  document.getElementById("pass-history-empty").hidden = list.children.length > 0;
+  card.hidden = false;
+  regBlock.hidden = true;
+  connBlock.hidden = false;
+}
+function passShowError(id, msg){
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (msg){ el.textContent = msg; el.hidden = false; }
+  else { el.textContent = ""; el.hidden = true; }
+}
+function refreshPass(){
+  var token = passGetToken();
+  if (!token){ renderPass(null, false); return; }
+  var cached = passGetStatus();
+  if (cached) renderPass(cached, false);
+  passShowError("pass-refresh-error", "");
+  passFetchStatus(token).then(function(data){
+    if (!data){
+      passShowError("pass-refresh-error", "Permanentku se teď na serveru nepodařilo ověřit.");
+      if (!cached) renderPass(null, false);
+      return;
+    }
+    passSaveStatus(data);
+    renderPass(data, false);
+  }).catch(function(){
+    if (cached) renderPass(cached, true);
+    else passShowError("pass-refresh-error", "Nepodařilo se připojit k serveru. Zkontroluj internet a zkus to znovu.");
+  });
+}
+(function initPass(){
+  var form = document.getElementById("pass-register-form");
+  if (!form) return;
+  document.querySelectorAll("[data-pass-type]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      passSelectedType = Number(btn.getAttribute("data-pass-type")) || 6;
+      document.querySelectorAll("[data-pass-type]").forEach(function(b){
+        b.classList.toggle("sel", b === btn);
+      });
+    });
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = (document.getElementById("pass-reg-name").value || "").trim();
+    var email = (document.getElementById("pass-reg-email").value || "").trim();
+    var phone = (document.getElementById("pass-reg-phone").value || "").replace(/\s+/g, "");
+    passShowError("pass-register-error", "");
+    if (name.length < 2){
+      passShowError("pass-register-error", "Zadej prosím své jméno (alespoň 2 znaky).");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      passShowError("pass-register-error", "Neplatný e-mail — zkontroluj prosím adresu a zkus to znovu.");
+      return;
+    }
+    if (!/^\+?[0-9]{9,15}$/.test(phone)){
+      passShowError("pass-register-error", "Neplatný telefon — zadej ho prosím i s předvolbou, např. +420 777 123 456.");
+      return;
+    }
+    var btn = document.getElementById("pass-register-btn");
+    btn.disabled = true;
+    var originalText = btn.textContent;
+    btn.textContent = "Registruji…";
+    passRegister(name, email, phone, passSelectedType).then(function(status){
+      btn.disabled = false; btn.textContent = originalText;
+      renderPass(status, false);
+      refreshPass();
+    }).catch(function(err){
+      btn.disabled = false; btn.textContent = originalText;
+      passShowError("pass-register-error", (err && err.userMessage) || "Nepodařilo se připojit k serveru. Zkontroluj internet a zkus to znovu.");
+    });
+  });
+  document.getElementById("pass-refresh-btn").addEventListener("click", function(){ refreshPass(); });
+  document.getElementById("pass-disconnect-btn").addEventListener("click", function(){
+    passClear();
+    passShowError("pass-register-error", "");
+    passShowError("pass-refresh-error", "");
+    renderPass(null, false);
+  });
+  var token = passGetToken();
+  if (token){
+    var cached = passGetStatus();
+    if (cached) renderPass(cached, false);
+  } else {
+    renderPass(null, false);
+  }
+})();
+
 /* ================= Start ================= */
 applyLanguage(APP_LANG, true);
 renderProgrammeVerified();
@@ -4921,7 +5361,7 @@ renderVlny();
 renderCompetitions();
 renderPripravujeme();
 var startView = (location.hash || "").replace("#","");
-if (["kalendar","vlny","vouchery","souteze","karticka","pripravujeme"].indexOf(startView) !== -1) showView(startView);
+if (["kalendar","vlny","vouchery","souteze","karticka","permanentka","pripravujeme"].indexOf(startView) !== -1) showView(startView);
 </script>
 </body>
 </html>

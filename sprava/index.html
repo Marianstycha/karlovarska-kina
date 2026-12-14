@@ -93,6 +93,10 @@ h2{font-size:1.3rem}
   justify-content:center;font-size:1.35rem;color:#55556a;background:#101018}
 .stamp.full{border:2px solid var(--gold);background:radial-gradient(circle at 35% 30%,#f7d774,#c8890a);color:#3a2703}
 .bigcode{font-size:2.1rem;font-weight:800;letter-spacing:.08em;text-align:center;margin:6px 0}
+.bigremain{font-size:2.6rem;font-weight:800;text-align:center;color:var(--gold);margin:8px 0 2px}
+.goldpanel{background:linear-gradient(160deg,#3a2c07,#241b04 55%,#171204);border:1px solid #8a6414}
+.goldpanel .bigcode{color:#ffe9a8}
+.sellbtn.sel{outline:3px solid var(--gold);outline-offset:2px}
 .stepper{display:flex;align-items:center;gap:12px}
 .stepper button{width:68px;height:68px;border-radius:16px;border:1px solid var(--line);background:#26262f;color:#fff;font-size:2rem;flex:0 0 auto}
 .stepper output{flex:1;text-align:center;font-size:2.4rem;font-weight:800}
@@ -171,12 +175,14 @@ footer{color:var(--muted);text-align:center;font-size:.85rem;margin-top:26px}
     </div>
 
     <div id="pendingBox" class="hidden"></div>
+    <div id="approvalBox" class="hidden"></div>
     <div id="appMsg"></div>
 
     <nav class="tabs" id="tabs">
       <button data-tab="home" class="on">🏠 Domů</button>
       <button data-tab="till">🎟️ Pokladna</button>
       <button data-tab="cards">🪪 Kartičky</button>
+      <button data-tab="passes">🏅 Permanentky</button>
       <button data-tab="vouchers">🎫 Vouchery</button>
       <button data-tab="history">📊 Přehledy</button>
       <div class="navlabel">Správa a přehledy</div>
@@ -213,6 +219,10 @@ footer{color:var(--muted);text-align:center;font-size:.85rem;margin-top:26px}
         <button class="tile tile-small" id="tileCards">
           <span class="ic">✅</span>
           <span><span class="tt">Kartičky a aktivace</span></span>
+        </button>
+        <button class="tile tile-small" id="tilePasses">
+          <span class="ic">🏅</span>
+          <span><span class="tt">Permanentky</span></span>
         </button>
         <button class="tile tile-small" id="tileHistory">
           <span class="ic">📊</span>
@@ -303,7 +313,8 @@ footer{color:var(--muted);text-align:center;font-size:.85rem;margin-top:26px}
         <label for="cardsStatus">Stav kartičky</label>
         <select id="cardsStatus">
           <option value="">Vše</option>
-          <option value="pending">Čeká na aktivaci</option>
+          <option value="pending">Čeká na zaplacení</option>
+          <option value="paid">Zaplaceno – čeká na schválení</option>
           <option value="active">Aktivní</option>
         </select>
         <div class="btn-row">
@@ -312,6 +323,55 @@ footer{color:var(--muted);text-align:center;font-size:.85rem;margin-top:26px}
         </div>
         <div id="cardsMsg"></div>
         <div id="cardsList"><p class="meta">Zatím nenačteno — klepněte na Obnovit.</p></div>
+      </div>
+    </div>
+
+    <!-- PERMANENTKY -->
+    <div id="tab-passes" class="hidden">
+      <div class="card">
+        <h2 style="margin-top:0">Permanentka návštěvníka</h2>
+        <p class="meta">Permanentku si návštěvník nejdřív zaregistruje v aplikaci (jméno, e-mail, telefon) a vybere si typ. Po zaplacení na pokladně ji označíte jako <strong>zaplacenou</strong> — samotnou <strong>aktivaci pak schvaluje výhradně správce (Marian)</strong>. Teprve po jeho schválení jdou z permanentky čerpat vstupy. Platí v obou kinech, bez časového omezení — počítají se jen vstupy.</p>
+        <label for="passInput">Kód permanentky (PM-XXXX-XXXX) nebo obsah QR kódu</label>
+        <input id="passInput" type="text" placeholder="PM-ABCD-1234" autocomplete="off" style="text-transform:uppercase">
+        <div class="btn-row">
+          <button class="btn btn-red" id="btnFindPass">Načíst permanentku</button>
+          <button class="btn btn-gold" id="btnScanPass">📷 Skenovat QR</button>
+        </div>
+        <div id="passFindMsg"></div>
+      </div>
+
+      <div class="card goldpanel hidden" id="passPanel">
+        <div class="bigcode" id="passCode"></div>
+        <div style="text-align:center"><span id="passBadges"></span></div>
+        <p class="meta" id="passHolder" style="text-align:center"></p>
+        <div class="bigremain" id="passRemaining"></div>
+        <p class="meta" id="passMeta" style="text-align:center"></p>
+        <div id="passActivateBox"></div>
+        <div id="passRedeemBox"></div>
+        <div id="passActionMsg"></div>
+        <h3 style="margin-bottom:4px">Historie permanentky</h3>
+        <div id="passHistory" class="meta">—</div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">Registr zákazníků permanentek</h2>
+        <p class="meta">Všichni registrovaní držitelé permanentek. Čekající registrace jsou v seznamu první — klepnutím zákazníka načtete. Aktivaci permanentky po zaplacení schvaluje výhradně správce (Marian).</p>
+        <div id="passesApprovalBox"></div>
+        <label for="passesSearch">Hledat (jméno / e-mail / telefon / kód)</label>
+        <input id="passesSearch" type="text" placeholder="Např. Novák, 777123456 nebo PM-ABCD-1234" autocomplete="off">
+        <label for="passesStatus">Stav permanentky</label>
+        <select id="passesStatus">
+          <option value="">Vše</option>
+          <option value="pending">Čeká na aktivaci</option>
+          <option value="active">Aktivní</option>
+          <option value="exhausted">Vyčerpaná</option>
+        </select>
+        <div class="btn-row">
+          <button class="btn btn-red" id="btnSearchPasses">Hledat</button>
+          <button class="btn btn-ghost" id="btnRefreshPasses">Obnovit</button>
+        </div>
+        <div id="passesMsg"></div>
+        <div id="passesList"><p class="meta">Zatím nenačteno — klepněte na Obnovit.</p></div>
       </div>
     </div>
 
@@ -547,6 +607,7 @@ async function enterApp(){
     if(!me){ msg($("authMsg"), "err", "Účet existuje, ale nepodařilo se načíst profil. Zkuste se odhlásit a přihlásit znovu."); return; }
     showApp();
     loadVouchers(); loadHistory(); if(me.role === "admin") loadAdmin();
+    handleApprovalLink();
   }catch(e){ msg($("authMsg"), "err", esc(e.message)); }
 }
 async function boot(){
@@ -580,6 +641,7 @@ $("btnRegister").addEventListener("click", async () => {
     msg($("authMsg"), "ok", "<strong>Účet byl vytvořen.</strong> Teď prosím potvrďte registraci odkazem v e-mailu, který jsme vám poslali, a potom se přihlaste. Účet ještě musí aktivovat správce.");
   }catch(e){ msg($("authMsg"), "err", esc(e.message)); }
 });
+$("tilePasses").addEventListener("click", () => { showTab("passes"); loadPasses(); });
 $("btnLogout").addEventListener("click", async () => {
   try{ await sbFetch("/auth/v1/logout", {method:"POST"}); }catch(e){}
   session = null; me = null; currentCard = null; saveSession(); location.reload();
@@ -595,17 +657,18 @@ $("cinemaSeg").addEventListener("click", e => {
 $("tabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-  ["home","till","cards","vouchers","history","stats","admin"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+  ["home","till","cards","passes","vouchers","history","stats","admin"].forEach(t => $("tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
   if(b.dataset.tab === "history") loadHistory();
   if(b.dataset.tab === "stats") loadStats();
   if(b.dataset.tab === "vouchers") loadVouchers();
   if(b.dataset.tab === "cards") loadCards();
+  if(b.dataset.tab === "passes") loadPasses();
 });
 
 /* ================= Pokladna: kartička ================= */
 function showTab(name){
   document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
-  ["home","till","cards","vouchers","history","stats","admin"].forEach(t => { const el = $("tab-" + t); if(el) el.classList.toggle("hidden", t !== name); });
+  ["home","till","cards","passes","vouchers","history","stats","admin"].forEach(t => { const el = $("tab-" + t); if(el) el.classList.toggle("hidden", t !== name); });
 }
 async function activateCardById(cardId){
   const r = await rpc("activate_loyalty_card", {p_card_id: cardId, p_cinema: cinema});
@@ -887,6 +950,7 @@ $("btnCorrect").addEventListener("click", async () => {
 
 /* ================= QR skenování ================= */
 let scanStream = null, scanTimer = null;
+let scanFor = "card";   // "card" = věrnostní kartička, "pass" = permanentka
 function stopScan(){
   if(scanTimer) cancelAnimationFrame(scanTimer), scanTimer = null;
   if(scanStream){ scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
@@ -894,6 +958,7 @@ function stopScan(){
 }
 $("btnStopScan").addEventListener("click", stopScan);
 $("btnScan").addEventListener("click", async () => {
+  scanFor = "card";
   if(typeof jsQR === "undefined"){ msg($("appMsg"), "err", "Knihovna pro skenování QR se nenačetla (je potřeba internet). Použijte prosím ruční zadání kódu."); return; }
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ msg($("appMsg"), "err", "Tento prohlížeč kameru nepodporuje. Použijte prosím ruční zadání kódu."); return; }
   $("scanOverlay").classList.remove("hidden");
@@ -910,9 +975,10 @@ $("btnScan").addEventListener("click", async () => {
         const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const code = jsQR(img.data, img.width, img.height, {inversionAttempts:"dontInvert"});
         if(code && code.data){
-          $("cardInput").value = code.data.trim();
+          const scanned = code.data.trim();
           stopScan();
-          $("btnFindCard").click();
+          if(scanFor === "pass"){ $("passInput").value = scanned; $("btnFindPass").click(); }
+          else { $("cardInput").value = scanned; $("btnFindCard").click(); }
           return;
         }
         $("scanMsg").textContent = "Hledám QR kód…";
@@ -1220,6 +1286,275 @@ $("tileCards").addEventListener("click", () => goTab("cards"));
 $("tileHistory").addEventListener("click", () => goTab("history"));
 document.querySelectorAll("[data-tickets]").forEach(b =>
   b.addEventListener("click", () => setTickets(parseInt(b.dataset.tickets, 10))));
+</script>
+<script>
+"use strict";
+/* ================= Permanentky ================= */
+let currentPass = null;
+const passPrice = t => t === 10 ? 1500 : 1000;
+const passStatusBadge = p =>
+  (p.is_test ? '<span class="badge badge-test">TESTOVACÍ</span> ' : "")
+  + (p.source === "app" ? '<span class="badge badge-app">z appky</span> ' : "")
+  + (p.status === "blocked" ? '<span class="badge badge-off">ZABLOKOVANÁ</span>'
+    : p.status === "pending" ? '<span class="badge badge-pending">ČEKÁ NA ZAPLACENÍ</span>'
+    : p.status === "paid" ? '<span class="badge badge-pending">ZAPLACENO – ČEKÁ NA SCHVÁLENÍ</span>'
+    : p.status === "exhausted" ? '<span class="badge badge-off">VYČERPÁNO</span>'
+    : '<span class="badge badge-active">AKTIVNÍ</span>');
+
+const MARIAN_EMAIL = "kulturakinodrahomira@gmail.com";
+function passApprovalEmail(p, token){
+  const link = "https://marianstycha.github.io/karlovarska-kina/sprava/?approve=" + encodeURIComponent(token);
+  const subject = `Schválení permanentky — ${p.holder_name || p.short_code} — ${p.paid_type} vstupů`;
+  const body = [
+    "Dobrý den, Mariane,",
+    "",
+    `na pokladně byla zaplacena permanentka a čeká na Vaše schválení:`,
+    "",
+    `Držitel: ${p.holder_name || "—"}`,
+    `E-mail: ${p.holder_email || "—"}`,
+    `Telefon: ${p.holder_phone || "—"}`,
+    `Kód permanentky: ${p.short_code}`,
+    `Typ: ${p.paid_type} vstupů`,
+    `Cena: ${Number(p.paid_price_czk || 0).toLocaleString("cs-CZ")} Kč`,
+    `Zaplaceno v kině: ${cinemaName(cinema)}`,
+    "",
+    "Permanentku aktivujete tímto jednorázovým odkazem (otevře se správa kin, kde schválení potvrdíte pod svým správcovským účtem):",
+    link,
+    "",
+    "Bez Vašeho potvrzení zůstane permanentka neaktivní a vstupy z ní nejdou čerpat.",
+    "",
+    "Správa kin — Kino Drahomíra & Kino Čas"
+  ].join("\n");
+  return {to: MARIAN_EMAIL, subject, body};
+}
+
+/* Schvalovací stránka z e-mailu: ?approve=<token> */
+async function handleApprovalLink(){
+  const params = new URLSearchParams(location.search);
+  const tok = params.get("approve");
+  if(!tok) return;
+  const box = $("approvalBox");
+  box.classList.remove("hidden");
+  if(!(me && me.role === "admin")){
+    box.innerHTML = `<div class="msg warn"><strong>Schválení permanentky může provést jen správce (Marian).</strong> Jste přihlášeni účtem bez správcovské role — aktivace tímto odkazem není pro váš účet možná.</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="card"><h2 style="margin-top:0">Schválení permanentky</h2><p class="meta">Načítám údaje ke schvalovacímu odkazu…</p></div>`;
+  try{
+    const p = await rpc("get_pass_approval_info", {p_approval_token: tok});
+    if(!p){ box.innerHTML = `<div class="msg err"><strong>Schvalovací odkaz není platný</strong> — buď už byl použit, nebo byl nahrazen novějším e-mailem. Permanentku případně znovu odešlete ke schválení z pokladny.</div>`; return; }
+    box.innerHTML = `<div class="card goldpanel"><h2 style="margin-top:0">Schválení permanentky</h2>
+      <div class="bigcode">${esc(p.short_code)}</div>
+      <p class="meta" style="text-align:center">${esc(p.holder_name || "")} • ${esc(p.holder_email || "")} • ${esc(p.holder_phone || "")}</p>
+      <div class="bigremain">Zaplaceno: ${p.paid_type} vstupů / ${Number(p.paid_price_czk || 0).toLocaleString("cs-CZ")} Kč</div>
+      <p class="meta" style="text-align:center">Potvrzením permanentku aktivujete — vstupy půjdou čerpat v obou kinech. Odkaz se tím spotřebuje.</p>
+      <div class="btn-row"><button class="btn btn-green" id="btnConfirmApproval" style="font-size:1.25rem;min-height:72px">✅ Potvrdit schválení a aktivovat</button></div>
+      <div id="approvalConfirmMsg"></div></div>`;
+    $("btnConfirmApproval").addEventListener("click", async () => {
+      const b = $("btnConfirmApproval"); b.disabled = true;
+      try{
+        const r = await rpc("activate_pass", {p_pass_id: p.id, p_cinema: cinema, p_approval_token: tok});
+        const np = r && r.pass ? r.pass : null;
+        msg($("approvalConfirmMsg"), "bigok", `✅ Permanentka byla schválena a aktivována.${np ? `<br>Zbývá ${np.entries_remaining} z ${np.entries_total} vstupů.` : ""}`);
+        b.remove();
+        history.replaceState(null, "", location.pathname);
+        showTab("passes"); loadPasses();
+        if(np){ $("passInput").value = np.short_code; renderPass(np); }
+      }catch(e){ msg($("approvalConfirmMsg"), "err", esc(e.message)); b.disabled = false; }
+    });
+  }catch(e){
+    box.innerHTML = `<div class="msg err">Schvalovací odkaz se nepodařilo ověřit: ${esc(e.message)}</div>`;
+  }
+}
+
+async function handlePassRedeemResult(r, p){
+  if(r && r.status === "duplicate_warning"){
+    // Ochrana proti dvojímu naskenování: poslední vstup byl uplatněn před chvílí.
+    msg($("passActionMsg"), "warn", `<strong>Pozor — možný dvojí záznam.</strong> Poslední vstup na této permanentce byl uplatněn ${esc(fmtDT(r.last_redeem_at))} (před méně než 2 minutami). Pokud jde opravdu o další vstup, potvrďte tlačítkem níže.<br><span class="btn-row"><button class="btn btn-gold" id="btnRedeemPassForce" style="flex:1">Přesto uplatnit další vstup</button></span>`);
+    const fb = $("btnRedeemPassForce");
+    if(fb) fb.addEventListener("click", async () => {
+      fb.disabled = true;
+      try{
+        const r2 = await rpc("redeem_pass_entry", {p_pass_id: p.id, p_cinema: cinema, p_note: null, p_confirm_duplicate: true});
+        await handlePassRedeemResult(r2, p);
+      }catch(e){ msg($("passActionMsg"), "err", esc(e.message)); fb.disabled = false; }
+    });
+    return;
+  }
+  const np = r && r.pass ? r.pass : null;
+  if(np){
+    renderPass(np);
+    let extra = "";
+    if(r.popcorn_voucher_issued && np.popcorn_voucher && np.popcorn_voucher.code){
+      extra = `<br>🍿 <strong>Bonus za 5. návštěvu:</strong> návštěvník získal voucher na popcorn zdarma — kód <strong>${esc(np.popcorn_voucher.code)}</strong> (najde ho i ve své aplikaci). Uplatníte ho v záložce Vouchery.`;
+    }
+    msg($("passActionMsg"), "bigok", `✅ Vstup uplatněn.<br>Zbývá ${np.entries_remaining} z ${np.entries_total} vstupů.${extra}`);
+  }
+  loadPasses();
+}
+
+function renderPassHistory(p){
+  const el = $("passHistory");
+  const h = Array.isArray(p.history) ? p.history : [];
+  if(!h.length){ el.textContent = "Zatím žádné pohyby."; return; }
+  el.innerHTML = h.map(x => x.type === "purchase"
+    ? `<div>• ${fmtDT(x.created_at)} — Aktivováno +${x.entries_delta} vstupů za ${Number(x.price_czk || 0).toLocaleString("cs-CZ")} Kč → zbývá ${x.balance_after} • ${esc(cinemaName(x.cinema))}</div>`
+    : x.type === "popcorn_bonus"
+    ? `<div>• ${fmtDT(x.created_at)} — Uplatněn popcorn zdarma 🍿 • ${esc(cinemaName(x.cinema))}</div>`
+    : `<div>• ${fmtDT(x.created_at)} — Uplatněn vstup → zbývá ${x.balance_after} • ${esc(cinemaName(x.cinema))}</div>`).join("");
+}
+
+function renderPass(p){
+  currentPass = p;
+  $("passPanel").classList.remove("hidden");
+  $("passCode").textContent = p.short_code;
+  $("passBadges").innerHTML = passStatusBadge(p);
+  $("passHolder").textContent = p.holder_name
+    ? ("Držitel: " + p.holder_name + (p.holder_email ? " • " + p.holder_email : "") + (p.holder_phone ? " • " + p.holder_phone : "")) : "";
+  const awaiting = p.status === "pending" || p.status === "paid";
+  $("passRemaining").textContent = p.status === "pending" ? "Čeká na zaplacení"
+    : p.status === "paid" ? "Zaplaceno – čeká na schválení" : `Zbývá ${p.entries_remaining} z ${p.entries_total} vstupů`;
+  $("passMeta").textContent = awaiting
+    ? `Registrace: ${fmtDT(p.created_at)}${p.requested_type ? " • Požadovaný typ: " + p.requested_type + " vstupů / " + passPrice(p.requested_type).toLocaleString("cs-CZ") + " Kč" : ""}${p.status === "paid" && p.paid_type ? " • Zaplaceno: " + p.paid_type + " vstupů / " + Number(p.paid_price_czk || 0).toLocaleString("cs-CZ") + " Kč" : ""}`
+    : `Typ: ${p.pass_type} vstupů • Cena: ${Number(p.price_czk || 0).toLocaleString("cs-CZ")} Kč • Celkem vstupů: ${p.entries_total} • Využito: ${p.entries_used} • Platí v obou kinech bez časového omezení${p.paid_type ? " • Dokoupeno (čeká na schválení): " + p.paid_type + " vstupů" : ""}`;
+  msg($("passActionMsg"), "", "");
+  const act = $("passActivateBox"), red = $("passRedeemBox");
+  act.innerHTML = ""; red.innerHTML = "";
+  const isAdmin = me && me.role === "admin";
+  if(p.paid_type){
+    // Zaplaceno — aktivace je možná JEN z potvrzovacího e-mailu Marianovi
+    // (jednorázový schvalovací odkaz) a jen pod jeho správcovským účtem.
+    act.innerHTML = `<div class="msg warn"><strong>Zaplaceno: ${p.paid_type} vstupů / ${Number(p.paid_price_czk || 0).toLocaleString("cs-CZ")} Kč.</strong> Permanentka se aktivuje až poté, co Marian schválí odkaz v e-mailu, který mu odešlete. Bez jeho potvrzení zůstává neaktivní.</div>
+      <div class="btn-row"><button class="btn btn-gold" id="btnMailApproval" style="font-size:1.15rem;min-height:64px">✉️ Odeslat Marianovi ke schválení</button></div>
+      <div id="approvalMailMsg"></div>`;
+    const mb = $("btnMailApproval");
+    if(mb) mb.addEventListener("click", async () => {
+      mb.disabled = true;
+      try{
+        const r = await rpc("request_pass_approval", {p_pass_id: p.id});
+        const tok = r && r.approval_token ? r.approval_token : "";
+        if(!tok) throw new Error("Schvalovací odkaz se nepodařilo vytvořit.");
+        const m = passApprovalEmail(p, tok);
+        window.location.href = "mailto:" + encodeURIComponent(m.to)
+          + "?subject=" + encodeURIComponent(m.subject)
+          + "&body=" + encodeURIComponent(m.body);
+        msg($("approvalMailMsg"), "ok", "Otevřel se váš e-mailový program s předvyplněnou zprávou pro Mariana — stačí ji odeslat. Schvalovací odkaz v ní je jednorázový; novým odesláním se předchozí zneplatní.");
+      }catch(e){ msg($("approvalMailMsg"), "err", esc(e.message)); mb.disabled = false; }
+    });
+  } else if(p.status === "pending" || p.status === "exhausted"){
+    const isP = p.status === "pending";
+    act.innerHTML = `<div class="msg warn"><strong>${isP ? "Permanentka zatím není zaplacená." : "Permanentka je vyčerpaná."}</strong> ${isP ? "Až návštěvník na pokladně zaplatí, označte platbu tlačítkem níže. Aktivaci poté schválí správce (Marian)." : "Po zaplacení dokoupení označte platbu níže — přičtení vstupů schválí správce (Marian)."}</div>
+      <div class="btn-row">
+        <button class="btn btn-gold" id="btnSell6">💰 Zaplaceno — 6 vstupů • 1 000 Kč</button>
+        <button class="btn btn-gold" id="btnSell10">💰 Zaplaceno — 10 vstupů • 1 500 Kč</button>
+      </div>`;
+    const markSel = () => {
+      const want = p.requested_type === 10 ? "btnSell10" : "btnSell6";
+      ["btnSell6","btnSell10"].forEach(id => { const b = $(id); if(b) b.classList.toggle("sel", id === want); });
+    };
+    markSel();
+    [["btnSell6", 6], ["btnSell10", 10]].forEach(([id, type]) => {
+      $(id).addEventListener("click", async () => {
+        const b = $(id); b.disabled = true;
+        try{
+          const r = await rpc("mark_pass_paid", {p_pass_id: p.id, p_type: type, p_cinema: cinema});
+          const np = r && r.pass ? r.pass : null;
+          if(np){ renderPass(np); msg($("passActionMsg"), "ok", `Platba byla zaznamenána (${type} vstupů / ${passPrice(type).toLocaleString("cs-CZ")} Kč). Permanentka teď čeká na schválení správcem.`); }
+          loadPasses();
+        }catch(e){ msg($("passActionMsg"), "err", esc(e.message)); b.disabled = false; }
+      });
+    });
+  }
+  if(p.status === "active"){
+    red.innerHTML = `<div class="btn-row"><button class="btn btn-green" id="btnRedeemPass" ${p.entries_remaining <= 0 ? "disabled" : ""} style="font-size:1.25rem;min-height:72px">🎬 Uplatnit 1 vstup</button></div>`;
+    $("btnRedeemPass").addEventListener("click", async () => {
+      const b = $("btnRedeemPass"); b.disabled = true;
+      try{
+        const r = await rpc("redeem_pass_entry", {p_pass_id: p.id, p_cinema: cinema, p_note: null, p_confirm_duplicate: false});
+        await handlePassRedeemResult(r, p);
+      }catch(e){ msg($("passActionMsg"), "err", esc(e.message)); b.disabled = false; }
+    });
+  }
+  renderPassHistory(p);
+}
+
+async function findAndRenderPass(input){
+  msg($("passFindMsg"), "", "");
+  const pass = await rpc("find_pass", {p_input: input});
+  if(!pass){ msg($("passFindMsg"), "err", "Permanentka s tímto kódem nebyla nalezena. Zkontrolujte, zda si ji návštěvník v aplikaci zaregistroval."); $("passPanel").classList.add("hidden"); return; }
+  renderPass(pass);
+  if(pass.status === "pending") msg($("passFindMsg"), "warn", "Permanentka čeká na aktivaci — po zaplacení ji aktivujte tlačítkem níže.");
+}
+$("btnFindPass").addEventListener("click", async () => {
+  const input = $("passInput").value.trim();
+  if(!input){ msg($("passFindMsg"), "err", "Zadejte kód permanentky, nebo naskenujte QR kód."); return; }
+  try{ await findAndRenderPass(input); }catch(e){ msg($("passFindMsg"), "err", esc(e.message)); }
+});
+$("btnScanPass").addEventListener("click", () => { scanFor = "pass"; $("btnScan").click(); scanFor = "pass"; });
+
+async function loadPassApprovals(){
+  const box = $("passesApprovalBox"); if(!box) return;
+  if(!(me && me.role === "admin")){ box.innerHTML = ""; return; }
+  try{
+    const rows = await rpc("list_passes", {p_search: null, p_status: "paid", p_limit: 100});
+    const arr = Array.isArray(rows) ? rows : [];
+    if(!arr.length){ box.innerHTML = ""; return; }
+    box.innerHTML = `<div class="msg warn" style="font-size:1.05rem"><strong>🔔 Ke schválení správcem (${arr.length}):</strong> zaplacené permanentky čekající na potvrzení z e-mailu.</div>`;
+    arr.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "list-item";
+      div.innerHTML = `<h3>${esc(p.holder_name || "— bez jména —")} • ${esc(p.short_code)}</h3>
+        <div class="meta">${esc(p.holder_email || "")} • ${esc(p.holder_phone || "")}<br>
+        Zaplaceno: <strong>${p.paid_type} vstupů / ${Number(p.paid_price_czk || 0).toLocaleString("cs-CZ")} Kč</strong></div>
+        <div class="meta" style="margin-top:6px">Aktivace je možná jen z potvrzovacího e-mailu se schvalovacím odkazem — klepnutím permanentku otevřete a e-mail odešlete.</div>`;
+      div.addEventListener("click", async () => {
+        try{ $("passInput").value = p.short_code; await findAndRenderPass(p.short_code); window.scrollTo({top: 0, behavior: "smooth"}); }
+        catch(e){ msg($("passFindMsg"), "err", esc(e.message)); }
+      });
+      box.appendChild(div);
+    });
+  }catch(e){ box.innerHTML = ""; }
+}
+
+async function loadPasses(){
+  loadPassApprovals();
+  const list = $("passesList"); if(!list) return;
+  const search = $("passesSearch").value.trim();
+  const status = $("passesStatus").value;
+  list.innerHTML = '<p class="meta">Načítám permanentky…</p>';
+  msg($("passesMsg"), "", "");
+  try{
+    const rows = await rpc("list_passes", {p_search: search || null, p_status: status || null, p_limit: 100});
+    const arr = Array.isArray(rows) ? rows : [];
+    if(!arr.length){ list.innerHTML = '<p class="meta">Žádné permanentky neodpovídají hledání.</p>'; return; }
+    list.innerHTML = "";
+    arr.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "list-item";
+      const hist = Array.isArray(p.history) ? p.history : [];
+      const last = hist.length ? hist[0] : null;
+      div.innerHTML = `<h3>${esc(p.holder_name || "— bez jména —")} • ${esc(p.short_code)}</h3>
+        <div class="meta">${esc(p.holder_email || "— bez e-mailu —")} • ${esc(p.holder_phone || "— bez telefonu —")}<br>
+        ${p.status === "pending"
+          ? "Zatím nezaplaceno" + (p.requested_type ? ` • Požadováno: ${p.requested_type} vstupů / ${passPrice(p.requested_type).toLocaleString("cs-CZ")} Kč` : "")
+          : p.status === "paid"
+          ? `Zaplaceno: ${p.paid_type} vstupů / ${Number(p.paid_price_czk || 0).toLocaleString("cs-CZ")} Kč • Čeká na schválení správcem`
+          : `Typ: ${p.pass_type} vstupů • Zbývá: <strong>${p.entries_remaining} z ${p.entries_total}</strong> • Využito: ${p.entries_used}${p.paid_type ? ` • Dokoupeno ${p.paid_type} vstupů (čeká na schválení)` : ""}`}
+        <br>${passStatusBadge(p)}<br>Registrace: ${fmtDT(p.created_at)}${last ? " • Poslední pohyb: " + fmtDT(last.created_at) : ""}</div>`;
+      div.addEventListener("click", async () => {
+        msg($("passFindMsg"), "", "");
+        try{
+          $("passInput").value = p.short_code;
+          await findAndRenderPass(p.short_code);
+          window.scrollTo({top: 0, behavior: "smooth"});
+        }catch(e){ msg($("passFindMsg"), "err", esc(e.message)); }
+      });
+      list.appendChild(div);
+    });
+  }catch(e){ list.innerHTML = '<p class="meta">Registr se nepodařilo načíst: ' + esc(e.message) + '</p>'; }
+}
+$("btnSearchPasses").addEventListener("click", loadPasses);
+$("btnRefreshPasses").addEventListener("click", loadPasses);
 </script>
 </body>
 </html>
