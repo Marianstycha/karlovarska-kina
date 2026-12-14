@@ -683,6 +683,17 @@
   .cal-day.selected .dots i.d{background:#fff}
   .cal-day .count{font-size:.72rem; font-weight:700; color:var(--muted)}
   .cal-day.selected .count{color:rgba(255,255,255,.85)}
+  /* v26: VELKÝ kalendář na začátku Programu — stejný vizuál jako
+     záložka Kalendář, jen větší buňky a nadpis. */
+  .bigcal{margin:22px 0 10px}
+  .bigcal .cal-head h3{font-size:1.5rem}
+  .bigcal .cal-day{min-height:76px}
+  .bigcal .cal-day .num{font-size:1.34rem}
+  @media (max-width:560px){
+    .bigcal .cal-day{min-height:62px}
+    .bigcal .cal-day .num{font-size:1.16rem}
+    .bigcal .cal-head h3{font-size:1.28rem}
+  }
   .cal-legend{display:flex; flex-wrap:wrap; gap:16px; margin-top:16px; padding-top:16px;
     border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; font-weight:600}
   .cal-legend span{display:inline-flex; align-items:center; gap:7px}
@@ -938,9 +949,14 @@
   #intro{position:fixed; inset:0; z-index:100; overflow-y:auto; color:#fff; background:#070708;
     transition:opacity .45s ease}
   #intro.leaving{opacity:0; pointer-events:none}
-  .intro-collage{position:absolute; inset:0; display:grid; grid-template-columns:repeat(3,1fr);
-    grid-template-rows:1fr 1fr; opacity:.55; filter:saturate(1.12)}
+  /* v26: filmový hero layout — jeden velký plakát přes dvě řady vlevo,
+     menší plakáty vedle něj; pomalý Ken Burns zoom celé koláže. */
+  .intro-collage{position:absolute; inset:0; display:grid; grid-template-columns:2.1fr 1fr 1fr;
+    grid-template-rows:1fr 1fr; opacity:.6; filter:saturate(1.12); overflow:hidden;
+    animation:collage-zoom 26s ease-in-out infinite alternate}
   .intro-collage img{width:100%; height:100%; object-fit:cover; object-position:center top; display:block}
+  .intro-collage img:first-child{grid-row:1/3}
+  @keyframes collage-zoom{from{transform:scale(1)} to{transform:scale(1.07)}}
   #intro::after{content:""; position:absolute; inset:0;
     background:linear-gradient(180deg, rgba(7,7,8,.5) 0%, rgba(7,7,8,.78) 46%, #070708 88%)}
   .intro-inner{position:relative; z-index:2; min-height:100%; display:flex; flex-direction:column;
@@ -969,18 +985,22 @@
     background:linear-gradient(90deg,var(--accent-bright),#be185d)}
   .intro-sub{color:#cfd2da; font-size:1.06rem; margin:18px 0 30px}
   .intro-motto{color:#f0d7dc; font-style:italic; font-size:1.04rem; margin:12px 0 0; max-width:44ch; text-wrap:balance}
-  .btn-enter{border:1px solid rgba(255,255,255,.34); border-radius:16px; color:#fff;
-    background:rgba(255,255,255,.1); backdrop-filter:blur(8px);
-    font-weight:800; font-size:1.04rem; line-height:1.3; padding:17px 28px;
-    width:min(470px,100%); min-height:62px; margin-top:12px;
-    display:inline-flex; align-items:center; justify-content:center; gap:11px}
-  .btn-enter:hover{background:rgba(255,255,255,.18)}
-  .intro-install{width:min(470px,100%); min-height:74px; border:0; color:#fff;
+  /* v26: tlačítko vstupu je hlavní (červený gradient), instalace je
+     klidné skleněné sekundární tlačítko pod ním. */
+  .btn-enter{border:0; border-radius:18px; color:#fff;
     background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
-    border-radius:18px; padding:15px 28px;
+    font-weight:800; font-size:1.1rem; line-height:1.3; padding:18px 28px;
+    width:min(470px,100%); min-height:66px; margin-top:0;
+    box-shadow:0 18px 44px rgba(232,17,45,.5);
+    display:inline-flex; align-items:center; justify-content:center; gap:11px}
+  .btn-enter:hover{filter:brightness(1.1)}
+  .intro-install{width:min(470px,100%); min-height:64px; color:#fff;
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.34);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    border-radius:18px; padding:13px 28px; margin-top:12px;
     display:flex; align-items:center; justify-content:center; gap:13px; text-align:left;
-    box-shadow:0 18px 44px rgba(232,17,45,.55)}
-  .intro-install:hover{filter:brightness(1.1)}
+    box-shadow:none}
+  .intro-install:hover{background:rgba(255,255,255,.18)}
   .intro-install .ii-main{font-family:"Archivo","Manrope",sans-serif; font-weight:800;
     font-size:1.24rem; line-height:1.15; display:block}
   .intro-install .ii-sub{font-weight:700; font-size:.92rem; color:rgba(255,255,255,.9); display:block; margin-top:2px}
@@ -1000,7 +1020,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    #intro,.intro-inner,.modal-card,.hero-card .art img,.mini-main .poster{animation:none; transition:none}
+    #intro,.intro-inner,.intro-collage,.modal-card,.hero-card .art img,.mini-main .poster{animation:none; transition:none}
   }
 
   /* ===== Detail filmu: popis, meta, trailery, hodnocení ===== */
@@ -1034,7 +1054,6 @@
     <img src="assets/posters/lajna.jpg" alt="" />
     <img src="assets/posters/hexe.jpg" alt="" />
     <img src="assets/posters/laska-nebeska.jpg" alt="" />
-    <img src="assets/posters/asterix.jpg" alt="" />
   </div>
   <div class="intro-inner">
     <p class="intro-kicker">Karlovy Vary · Dvě kina · Jeden program</p>
@@ -1049,16 +1068,16 @@
       <p class="intro-motto">Dvě kina, jedna filmová rodina. Kultura pro nás není jen čárka v kalendáři</p>
     </div>
     <p class="intro-sub">Projekce, kulturní akce, kalendář, akce partnera Agentura VLNY, vouchery a soutěže na jednom místě.</p>
+    <button class="btn-enter" type="button" id="btn-enter">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>
+      Vstoupit do filmového světa Karlovarských kin
+    </button>
     <button class="intro-install" type="button" data-install aria-label="Přidat kina na plochu telefonu">
       <svg class="install-icon-download" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
       <svg class="install-icon-share" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
       <span><span class="ii-main" data-install-main>Stáhnout do mobilu</span><span class="ii-sub" data-install-sub>Ikona na ploše jako appka · zdarma · bez registrace</span></span>
     </button>
-    <button class="btn-enter" type="button" id="btn-enter">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>
-      Vstoupit do filmového světa Karlovarských kin
-    </button>
-    <p class="intro-menu" id="qr-note" hidden>Naskenovali jste QR kód? Klepněte na červené tlačítko <strong data-install-main>Stáhnout do mobilu</strong> — ukáže se jednoduchý návod krok za krokem.</p>
+    <p class="intro-menu" id="qr-note" hidden>Naskenovali jste QR kód? Klepněte na tlačítko <strong data-install-main>Stáhnout do mobilu</strong> — ukáže se jednoduchý návod krok za krokem.</p>
     <p class="intro-menu">Naše vouchery: <strong>Popcorn menu</strong> – 3 l popcorn + nápoj jen za <strong>100 Kč</strong></p>
   </div>
 </div>
@@ -1101,11 +1120,6 @@
       <span id="cinema-address">Karlovy Vary · Vítězná 50 + T. G. Masaryka 541/3</span>
     </span>
   </div>
-  <div class="wrap" id="strip-bar">
-    <div class="date-strip-wrap">
-      <div class="date-strip" id="date-strip" role="group" aria-label="Výběr dne"></div>
-    </div>
-  </div>
 </header>
 
 <main class="wrap">
@@ -1113,6 +1127,23 @@
 
   <!-- ============ PROGRAM ============ -->
   <section class="view" id="view-program" aria-label="Program kin">
+
+    <!-- v26: VELKÝ kalendář jako první blok Programu — klepnutí na den
+         přepne filmy pod ním na vybraný den. -->
+    <div class="cal-card bigcal" aria-label="Kalendář programu">
+      <div class="cal-head">
+        <button class="cal-nav" type="button" id="bigcal-prev" aria-label="Předchozí měsíc">‹</button>
+        <h3 id="bigcal-title">prosinec 2026</h3>
+        <button class="cal-nav" type="button" id="bigcal-next" aria-label="Další měsíc">›</button>
+        <button class="btn-today" type="button" id="bigcal-today">Dnes</button>
+      </div>
+      <div class="cal-grid" id="bigcal-grid" role="grid" aria-label="Měsíční kalendář programu"></div>
+      <div class="cal-legend">
+        <span><i style="background:var(--accent-bright)"></i>Kino Drahomíra</span>
+        <span><i style="background:var(--gold)"></i>Kino Čas</span>
+        <span>Číslo u teček = počet projekcí</span>
+      </div>
+    </div>
 
     <div class="feed-head">
       <h2 id="feed-title">Dnes v kinech</h2>
@@ -1129,27 +1160,6 @@
       <div class="home-sec-head"><h2>Kulturní akce</h2><p>Stand-up, divadlo, koncerty, LiStOVáNí a další živé akce obou kin.</p></div>
       <div class="culture-grid" id="culture-list"></div>
       <button class="cat-btn culture-all" type="button" data-category-jump="kulturni">Zobrazit všechny kulturní akce</button>
-    </div>
-
-    <div class="home-sec" aria-label="Náš partner Agentura VLNY">
-      <div class="vlny-hero">
-        <svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55 C150 15 300 95 450 55 S750 15 900 55 S1150 90 1200 60" fill="none" stroke="#38bdf8" stroke-width="3"/><path d="M0 75 C180 35 320 105 520 70 S860 30 1040 68 S1180 92 1200 78" fill="none" stroke="#a78bfa" stroke-width="3"/></svg>
-        <div class="vlny-hero-inner">
-          <div class="vlny-hero-head">
-            <img class="vlny-logo-tile" src="assets/logo-vlny.jpg" alt="Logo Agentury VLNY" width="60" height="60" />
-            <div class="vlny-hero-head-text">
-              <span class="vlny-kicker">Náš partner</span>
-              <h3>Agentura VLNY music agency</h3>
-            </div>
-          </div>
-          <p>Koncerty, stand-up, divadlo a velké open-air akce našeho partnera — v našich kinech i na dalších místech v regionu. Tlačítko Koupit vstupenky u každé akce vede rovnou na prodej vstupenek té akce; kde předprodej zatím neběží, najdete odkaz na info u partnera.</p>
-          <div class="vlny-actions">
-            <button class="btn-vlny" type="button" data-goto-view="vlny">Zobrazit všechny akce VLNY</button>
-            <a class="btn-vlny-ghost" href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener">vlny-musicag.cz</a>
-          </div>
-        </div>
-      </div>
-      <div class="vlny-home-list" id="vlny-home-list"></div>
     </div>
 
     <div class="offer">
@@ -1174,6 +1184,27 @@
         </div>
         <div class="offer-price"><span class="num">100</span><span class="cur">Kč</span></div>
       </button>
+    </div>
+
+    <div class="home-sec" aria-label="Náš partner Agentura VLNY">
+      <div class="vlny-hero">
+        <svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55 C150 15 300 95 450 55 S750 15 900 55 S1150 90 1200 60" fill="none" stroke="#38bdf8" stroke-width="3"/><path d="M0 75 C180 35 320 105 520 70 S860 30 1040 68 S1180 92 1200 78" fill="none" stroke="#a78bfa" stroke-width="3"/></svg>
+        <div class="vlny-hero-inner">
+          <div class="vlny-hero-head">
+            <img class="vlny-logo-tile" src="assets/logo-vlny.jpg" alt="Logo Agentury VLNY" width="60" height="60" />
+            <div class="vlny-hero-head-text">
+              <span class="vlny-kicker">Náš partner</span>
+              <h3>Agentura VLNY music agency</h3>
+            </div>
+          </div>
+          <p>Koncerty, stand-up, divadlo a velké open-air akce našeho partnera — v našich kinech i na dalších místech v regionu. Tlačítko Koupit vstupenky u každé akce vede rovnou na prodej vstupenek té akce; kde předprodej zatím neběží, najdete odkaz na info u partnera.</p>
+          <div class="vlny-actions">
+            <button class="btn-vlny" type="button" data-goto-view="vlny">Zobrazit všechny akce VLNY</button>
+            <a class="btn-vlny-ghost" href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener">vlny-musicag.cz</a>
+          </div>
+        </div>
+      </div>
+      <div class="vlny-home-list" id="vlny-home-list"></div>
     </div>
 
     <div class="home-sec" aria-label="Naše topky">
@@ -2263,6 +2294,7 @@ var state = {
   search: "",
   calFilter: "all",
   calYear: 2026, calMonth: 11,
+  bigYear: 2026, bigMonth: 11,
   selected: null,
   feedDate: null
 };
@@ -2274,6 +2306,7 @@ var state = {
   state.selected = state.feedDate;
   var d = parseDate(state.selected);
   state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
+  state.bigYear = d.getFullYear(); state.bigMonth = d.getMonth();
 })();
 function renderProgrammeVerified(){
   var dates = programmeDates();
@@ -2455,6 +2488,10 @@ function centerStrip(){
   stripEl.scrollLeft = Math.max(0, target);
 }
 function renderDateStrip(){
+  /* v26: datový pruh v hlavičce byl nahrazen VELKÝM kalendářem na
+     začátku Programu (renderBigCalendar). Funkce zůstává jako bezpečný
+     no-op pro stávající volající místa. */
+  if (!document.getElementById("date-strip")) return;
   /* Pruh pokrývá všechny dny od dneška do posledního zveřejněného dne programu. */
   var dates = programmeDates();
   var startIso = todayIso();
@@ -2500,6 +2537,86 @@ function renderDateStrip(){
   centerStrip();
 }
 
+/* ============ VELKÝ kalendář na začátku Programu (v26) ============
+   Stejná data a vizuál jako záložka Kalendář, ale kalendář je první
+   blok Programu a vybírá den pro filmový feed pod ním (state.feedDate).
+   Šipky listují jen v rámci zveřejněného programu. */
+function renderBigCalendar(){
+  var grid = document.getElementById("bigcal-grid");
+  if (!grid) return;
+  var y = state.bigYear, m = state.bigMonth;
+  document.getElementById("bigcal-title").textContent = MONTHS_NOM[m] + " " + y;
+  var first = new Date(y, m, 1);
+  var startOffset = (first.getDay() + 6) % 7; /* pondělí = 0 */
+  var start = new Date(y, m, 1 - startOffset);
+  var today = todayIso();
+  var html = ["Po","Út","St","Čt","Pá","So","Ne"].map(function(d){
+    return '<div class="cal-dow" aria-hidden="true">'+d+'</div>';
+  }).join("");
+  for (var i = 0; i < 42; i++){
+    var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    var dIso = iso(d);
+    var items = SCREENINGS.filter(function(s){
+      return s.date === dIso &&
+        (state.programFilter === "all" || s.cinema === state.programFilter);
+    });
+    var hasD = items.some(function(s){ return s.cinema === "drahomira"; });
+    var hasC = items.some(function(s){ return s.cinema === "cas"; });
+    var dots = (hasD ? '<i class="d"></i>' : "") + (hasC ? '<i class="c"></i>' : "");
+    var cls = "cal-day" + (d.getMonth() !== m ? " other" : "") +
+      (dIso === today ? " is-today" : "") + (dIso === state.feedDate ? " selected" : "");
+    var label = fmtDay(dIso) + (items.length ? ", " + items.length + " projekcí a akcí" : ", bez programu");
+    html += '<button type="button" class="'+cls+'" data-bigdate="'+dIso+'" aria-label="'+esc(label)+'"'+
+      (dIso === state.feedDate ? ' aria-current="date"' : "")+'>'+
+      '<span class="num">'+d.getDate()+'</span>'+
+      '<span class="dots">'+dots+(items.length ? '<span class="count">'+items.length+'</span>' : "")+'</span></button>';
+  }
+  grid.innerHTML = html;
+  grid.querySelectorAll("[data-bigdate]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var ds = el.getAttribute("data-bigdate");
+      state.feedDate = ds;
+      state.selected = ds;
+      var d = parseDate(ds);
+      state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
+      state.bigYear = d.getFullYear(); state.bigMonth = d.getMonth();
+      renderBigCalendar();
+      renderFeed();
+      renderCalendar();
+    });
+  });
+  var dates = programmeDates();
+  var minKey = dates.length ? (function(d){ return d.getFullYear() * 12 + d.getMonth(); })(parseDate(dates[0])) : y * 12 + m;
+  var maxKey = dates.length ? (function(d){ return d.getFullYear() * 12 + d.getMonth(); })(parseDate(dates[dates.length - 1])) : y * 12 + m;
+  var prev = document.getElementById("bigcal-prev");
+  var next = document.getElementById("bigcal-next");
+  if (prev) prev.onclick = function(){
+    var v = state.bigYear * 12 + state.bigMonth - 1;
+    if (v < minKey) return;
+    state.bigYear = Math.floor(v / 12); state.bigMonth = v % 12;
+    renderBigCalendar();
+  };
+  if (next) next.onclick = function(){
+    var v = state.bigYear * 12 + state.bigMonth + 1;
+    if (v > maxKey) return;
+    state.bigYear = Math.floor(v / 12); state.bigMonth = v % 12;
+    renderBigCalendar();
+  };
+  var todayBtn = document.getElementById("bigcal-today");
+  if (todayBtn) todayBtn.onclick = function(){
+    var t = todayIso();
+    var upcoming = programmeDates().filter(function(ds){ return ds >= t; });
+    state.feedDate = upcoming.length ? upcoming[0] : t;
+    state.selected = state.feedDate;
+    var d = parseDate(state.feedDate);
+    state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
+    state.bigYear = d.getFullYear(); state.bigMonth = d.getMonth();
+    renderBigCalendar();
+    renderFeed();
+    renderCalendar();
+  };
+}
+
 /* ================= Kalendář ================= */
 function dayScreenings(dateIso, filter){
   return SCREENINGS.filter(function(s){
@@ -2538,9 +2655,11 @@ function renderCalendar(){
       state.selected = el.getAttribute("data-date");
       var d = parseDate(state.selected);
       state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
-      /* Vybraný den se promítne i do programu a datového pruhu. */
+      /* Vybraný den se promítne i do programu a jeho velkého kalendáře. */
       state.feedDate = state.selected;
+      state.bigYear = d.getFullYear(); state.bigMonth = d.getMonth();
       renderDateStrip();
+      renderBigCalendar();
       renderFeed();
       renderCalendar();
     });
@@ -2678,7 +2797,7 @@ var I18N_EN = {
   "Projekce, kulturní akce, kalendář, akce partnera Agentura VLNY, vouchery a soutěže na jednom místě.":"Screenings, cultural events, a calendar, Agentura VLNY partner events, vouchers and competitions in one place.",
   "Ikona na ploše jako appka · zdarma · bez registrace":"Home-screen icon like an app · free · no registration",
   "Vstoupit do filmového světa Karlovarských kin":"Enter the film world of Karlovy Vary cinemas",
-  "Naskenovali jste QR kód? Klepněte na červené tlačítko":"Scanned the QR code? Tap the red button",
+  "Naskenovali jste QR kód? Klepněte na tlačítko":"Scanned the QR code? Tap the button",
   "— ukáže se jednoduchý návod krok za krokem.":"— a simple step-by-step guide will appear.",
   "Naše vouchery:":"Our vouchers:","– 3 l popcorn + nápoj jen za":"– 3 l of popcorn + a drink for just",
   "Obnovit program":"Reload programme",
@@ -2769,7 +2888,7 @@ var I18N_EN = {
   "Další kulturní akce právě chystáme":"We are preparing more cultural events",
   "Nejnovější program najdete na webech obou kin.":"Find the latest programme on both cinemas' websites.",
   "Tento den máme zavřeno":"We are closed on this day",
-  "Vyberte si jiný den v pruhu nahoře, nebo mrkněte do kalendáře.":"Pick another day in the strip above, or check the calendar.",
+  "Vyberte si jiný den v kalendáři nahoře.":"Pick another day in the calendar above.",
   "Zobrazit obě kina":"Show both cinemas","Nejbližší program:":"Next programme:",
   "Promítání v ukrajinštině":"Screening in Ukrainian",
   "Topka":"Top pick"
@@ -3115,6 +3234,7 @@ function setCinema(value){
   });
   document.getElementById("cinema-address").textContent = CINEMA_ADDRESSES[value];
   renderDateStrip();
+  renderBigCalendar();
   renderFeed();
   renderProgram();
   renderCalendar();
@@ -3156,7 +3276,9 @@ document.getElementById("cal-today").addEventListener("click", function(){
   var d = new Date();
   state.calYear = d.getFullYear(); state.calMonth = d.getMonth(); state.selected = iso(d);
   state.feedDate = state.selected;
+  state.bigYear = d.getFullYear(); state.bigMonth = d.getMonth();
   renderDateStrip();
+  renderBigCalendar();
   renderFeed();
   renderCalendar();
 });
@@ -3485,14 +3607,17 @@ function renderFeed(){
       });
     })[0];
     box.innerHTML = '<div class="empty"><strong>Tento den máme zavřeno</strong>'+
-      'Vyberte si jiný den v pruhu nahoře, nebo mrkněte do kalendáře.'+
+      'Vyberte si jiný den v kalendáři nahoře.'+
       (next ? '<br /><button class="btn-zakoupit" type="button" data-feed-next="'+next+'">Nejbližší program: '+esc(fmtDay(next))+'</button>' : '')+
       (state.programFilter !== "all" ? '<br /><button class="btn-zakoupit" type="button" data-feed-all>Zobrazit obě kina</button>' : '')+
       '</div>';
     var nb = box.querySelector("[data-feed-next]");
     if (nb) nb.addEventListener("click", function(){
       state.feedDate = nb.getAttribute("data-feed-next");
-      renderDateStrip(); renderFeed();
+      var d = parseDate(state.feedDate);
+      state.bigYear = d.getFullYear(); state.bigMonth = d.getMonth();
+      state.selected = state.feedDate;
+      renderDateStrip(); renderBigCalendar(); renderFeed();
     });
     var ab = box.querySelector("[data-feed-all]");
     if (ab) ab.addEventListener("click", function(){ setCinema("all"); });
@@ -4034,6 +4159,7 @@ function refreshLoyaltyCard(){
 applyLanguage(APP_LANG, true);
 renderProgrammeVerified();
 renderDateStrip();
+renderBigCalendar();
 renderFeed();
 renderHome();
 renderProgram();
