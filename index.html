@@ -152,8 +152,10 @@
   .date-cell .dow{font-size:.78rem; font-weight:800; letter-spacing:.08em; color:var(--muted)}
   .date-cell .dnum{font-family:"Archivo","Manrope",sans-serif; font-size:1.72rem; font-weight:800; line-height:1.08}
   .date-cell .mon{font-size:.72rem; font-weight:700; letter-spacing:.1em; color:var(--faint)}
-  .date-cell .has{width:6px; height:6px; border-radius:50%; background:var(--accent-bright); margin-top:4px}
-  .date-cell .has.none{background:transparent}
+  .date-cell .has{display:inline-flex; align-items:center; gap:4px; margin-top:4px; min-height:9px;
+    font-size:.64rem; font-weight:800; letter-spacing:.04em; color:var(--accent-bright)}
+  .date-cell .has i{width:6px; height:6px; border-radius:50%; background:var(--accent-bright); display:block}
+  .date-cell .has.none{visibility:hidden}
   .date-cell .today-tag{position:absolute; top:5px; left:50%; transform:translateX(-50%);
     font-size:.58rem; font-weight:800; letter-spacing:.1em; color:var(--accent-bright)}
   .date-cell.today .dnum{color:var(--accent-bright)}
@@ -162,10 +164,25 @@
   .date-cell:hover{background:var(--surface2)}
   .date-cell[aria-pressed="true"]{background:linear-gradient(180deg,var(--accent-bright),var(--accent-deep)); color:#fff}
   .date-cell[aria-pressed="true"] .dow, .date-cell[aria-pressed="true"] .mon{color:rgba(255,255,255,.85)}
-  .date-cell[aria-pressed="true"] .has{background:#fff}
-  .date-cell.cal-open{width:78px; color:var(--ink)}
-  .date-cell.cal-open svg{margin:2px 0}
-  .date-cell.cal-open .mon{color:var(--muted)}
+  .date-cell[aria-pressed="true"] .has{color:#fff}
+  .date-cell[aria-pressed="true"] .has i{background:#fff}
+  /* v28: prémiový datový pruh na začátku Programu — vodorovně
+     rolovatelný pruh dnů v kartě + pevné tlačítko kalendáře na pravém
+     konci pruhu. Velký měsíční kalendář se z tlačítka rozbalí pod
+     pruhem (karta .bigcal je ve výchozím stavu skrytá). */
+  .strip-row{display:flex; align-items:stretch; gap:10px; margin:16px 0 2px}
+  .strip-row .date-strip{flex:1 1 auto; min-width:0; padding:0 6px; margin:0;
+    background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    box-shadow:var(--shadow)}
+  .strip-row .date-cell:first-child{border-left:0}
+  .strip-cal-btn{flex:0 0 auto; width:72px; min-height:86px; border-radius:18px;
+    border:1px solid var(--line-strong); background:var(--surface2); color:var(--ink);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    font-size:.6rem; font-weight:800; letter-spacing:.09em; padding:8px 2px}
+  .strip-cal-btn svg{color:var(--accent-bright)}
+  .strip-cal-btn[aria-expanded="true"]{background:linear-gradient(180deg,var(--accent-bright),var(--accent-deep));
+    color:#fff; border-color:transparent}
+  .strip-cal-btn[aria-expanded="true"] svg{color:#fff}
 
   /* ---------- Hlavní feed: velké filmové karty ---------- */
   .feed-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin:20px 0 6px}
@@ -684,8 +701,9 @@
   .cal-day .count{font-size:.72rem; font-weight:700; color:var(--muted)}
   .cal-day.selected .count{color:rgba(255,255,255,.85)}
   /* v26: VELKÝ kalendář na začátku Programu — stejný vizuál jako
-     záložka Kalendář, jen větší buňky a nadpis. */
-  .bigcal{margin:22px 0 10px}
+     záložka Kalendář, jen větší buňky a nadpis. v28: karta se rozbaluje
+     pod datovým pruhem, proto menší horní okraj. */
+  .bigcal{margin:10px 0 10px}
   .bigcal .cal-head h3{font-size:1.5rem}
   .bigcal .cal-day{min-height:76px}
   .bigcal .cal-day .num{font-size:1.34rem}
@@ -1142,9 +1160,24 @@
   <!-- ============ PROGRAM ============ -->
   <section class="view" id="view-program" aria-label="Program kin">
 
-    <!-- v26: VELKÝ kalendář jako první blok Programu — klepnutí na den
-         přepne filmy pod ním na vybraný den. -->
-    <div class="cal-card bigcal" aria-label="Kalendář programu">
+    <!-- v28: prémiový datový pruh jako první blok Programu — vodorovně
+         rolovatelný přes všechny zveřejněné dny (den v týdnu, velké
+         číslo dne, měsíc), vybraný den v červeném přechodu, dnešek
+         zvýrazněný, u dnů s programem tečka + počet. Pevné tlačítko
+         kalendáře na pravém konci pruhu rozbalí velký měsíční
+         kalendář pod pruhem. -->
+    <div class="strip-row">
+      <div class="date-strip" id="date-strip" role="group" aria-label="Výběr dne programu"></div>
+      <button class="strip-cal-btn" type="button" id="strip-calendar" aria-expanded="false" aria-controls="bigcal-card" aria-label="Otevřít měsíční kalendář">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <span>KALENDÁŘ</span>
+      </button>
+    </div>
+
+    <!-- v26: VELKÝ kalendář — klepnutí na den přepne filmy pod ním na
+         vybraný den. v28: karta je ve výchozím stavu sbalená a rozbalí
+         ji tlačítko kalendáře v datovém pruhu nad ní. -->
+    <div class="cal-card bigcal" id="bigcal-card" hidden aria-label="Kalendář programu">
       <div class="cal-head">
         <button class="cal-nav" type="button" id="bigcal-prev" aria-label="Předchozí měsíc">‹</button>
         <h3 id="bigcal-title">prosinec 2026</h3>
@@ -2498,14 +2531,25 @@ function centerStrip(){
   if (!stripEl) return;
   var sel = stripEl.querySelector('[data-feed-day="'+state.feedDate+'"]');
   if (!sel) return;
-  var target = sel.offsetLeft - (stripEl.clientWidth - sel.offsetWidth) / 2;
-  stripEl.scrollLeft = Math.max(0, target);
+  var target = Math.max(0, sel.offsetLeft - (stripEl.clientWidth - sel.offsetWidth) / 2);
+  /* Krátké posuny plynule, dlouhé skoky (např. po výběru dne ve
+     velkém kalendáři) rovnou — pruh drží vybraný den uprostřed. */
+  if (!stripEl.scrollTo || Math.abs(target - stripEl.scrollLeft) > stripEl.clientWidth * 1.5){
+    stripEl.scrollLeft = target;
+  } else {
+    stripEl.scrollTo({ left: target, behavior: "smooth" });
+  }
 }
+/* ============ Prémiový datový pruh na začátku Programu (v28) ============
+   Vodorovně rolovatelný pruh přes všechny zveřejněné dny programu:
+   den v týdnu, velké číslo dne, měsíc; vybraný den v červeném
+   přechodu, dnešek zvýrazněný, u dnů s programem (pro aktuální filtr
+   kina) tečka + počet projekcí. Pevné tlačítko kalendáře na pravém
+   konci pruhu (#strip-calendar, statický prvek mimo rolovací část)
+   rozbalí velký měsíční kalendář pod pruhem — viz setBigCalOpen. */
 function renderDateStrip(){
-  /* v26: datový pruh v hlavičce byl nahrazen VELKÝM kalendářem na
-     začátku Programu (renderBigCalendar). Funkce zůstává jako bezpečný
-     no-op pro stávající volající místa. */
-  if (!document.getElementById("date-strip")) return;
+  var stripEl = document.getElementById("date-strip");
+  if (!stripEl) return;
   /* Pruh pokrývá všechny dny od dneška do posledního zveřejněného dne programu. */
   var dates = programmeDates();
   var startIso = todayIso();
@@ -2527,33 +2571,47 @@ function renderDateStrip(){
       '<span class="dow">'+DOW_SHORT[d.getDay()]+'</span>'+
       '<span class="dnum">'+d.getDate()+'</span>'+
       '<span class="mon">'+MON_SHORT[d.getMonth()]+'</span>'+
-      '<span class="has'+(count ? "" : " none")+'" aria-hidden="true"></span></button>';
+      '<span class="has'+(count ? "" : " none")+'" aria-hidden="true">'+(count ? '<i></i>'+count : '')+'</span></button>';
   }
-  html += '<button class="date-cell cal-open" type="button" id="strip-calendar" aria-label="Otevřít celý kalendář">'+
-    '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'+
-    '<span class="mon">KALENDÁŘ</span></button>';
-  var stripEl = document.getElementById("date-strip");
   stripEl.innerHTML = html;
   stripEl.querySelectorAll("[data-feed-day]").forEach(function(el){
     el.addEventListener("click", function(){
-      state.feedDate = el.getAttribute("data-feed-day");
+      var ds = el.getAttribute("data-feed-day");
+      state.feedDate = ds;
+      state.selected = ds;
+      var d = parseDate(ds);
+      state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
+      state.bigYear = d.getFullYear(); state.bigMonth = d.getMonth();
       renderDateStrip();
+      renderBigCalendar();
       renderFeed();
+      renderCalendar();
     });
-  });
-  document.getElementById("strip-calendar").addEventListener("click", function(){
-    state.selected = state.feedDate;
-    var d = parseDate(state.selected);
-    state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
-    renderCalendar();
-    showView("kalendar", "kalendar");
   });
   centerStrip();
 }
 
-/* ============ VELKÝ kalendář na začátku Programu (v26) ============
-   Stejná data a vizuál jako záložka Kalendář, ale kalendář je první
-   blok Programu a vybírá den pro filmový feed pod ním (state.feedDate).
+/* v28: rozbalení/sbalení VELKÉHO měsíčního kalendáře pod datovým
+   pruhem. Při otevření se kalendář nalistuje na měsíc vybraného dne. */
+function setBigCalOpen(open){
+  var card = document.getElementById("bigcal-card");
+  var btn = document.getElementById("strip-calendar");
+  if (!card || !btn) return;
+  if (open){
+    var d = parseDate(state.feedDate);
+    state.bigYear = d.getFullYear(); state.bigMonth = d.getMonth();
+    renderBigCalendar();
+  }
+  card.hidden = !open;
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  btn.setAttribute("aria-label", open ? "Zavřít měsíční kalendář" : "Otevřít měsíční kalendář");
+}
+
+/* ============ VELKÝ kalendář v Programu (v26; v28 rozbalovací) ============
+   Stejná data a vizuál jako záložka Kalendář. v28: karta je pod
+   datovým pruhem ve výchozím stavu sbalená a rozbalí ji tlačítko
+   kalendáře v pruhu; výběr dne ji zase sbalí, den se vybere i v pruhu
+   (state.feedDate) a filmy pod pruhem se přepnou na vybraný den.
    Šipky listují jen v rámci zveřejněného programu. */
 function renderBigCalendar(){
   var grid = document.getElementById("bigcal-grid");
@@ -2594,9 +2652,13 @@ function renderBigCalendar(){
       var d = parseDate(ds);
       state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
       state.bigYear = d.getFullYear(); state.bigMonth = d.getMonth();
+      renderDateStrip();
       renderBigCalendar();
       renderFeed();
       renderCalendar();
+      /* v28: po výběru dne se velký kalendář zase sbalí — den je
+         vybraný v pruhu a filmy pod ním už patří vybranému dni. */
+      setBigCalOpen(false);
     });
   });
   var dates = programmeDates();
@@ -2625,9 +2687,11 @@ function renderBigCalendar(){
     var d = parseDate(state.feedDate);
     state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
     state.bigYear = d.getFullYear(); state.bigMonth = d.getMonth();
+    renderDateStrip();
     renderBigCalendar();
     renderFeed();
     renderCalendar();
+    setBigCalOpen(false);
   };
 }
 
@@ -3295,6 +3359,13 @@ document.getElementById("cal-today").addEventListener("click", function(){
   renderBigCalendar();
   renderFeed();
   renderCalendar();
+});
+
+/* v28: tlačítko kalendáře na pravém konci datového pruhu rozbalí /
+   sbalí velký měsíční kalendář v Programu. */
+document.getElementById("strip-calendar").addEventListener("click", function(){
+  var card = document.getElementById("bigcal-card");
+  setBigCalOpen(card ? card.hidden : true);
 });
 
 /* ================= Instalace =================
