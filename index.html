@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "39";
+  window.APP_BUILD = "40";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -113,7 +113,12 @@
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
-  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  /* v41 (web build 40): kořenové písmo je pevně 16px — jednotky rem se
+     pak neodvozují od systémového nastavení velikosti písma (Android
+     Chrome škáluje výchozí písmo prohlížeče podle systému a rozbilo to
+     layout stejně jako nativní appku při ~2× písmu). Rozvržení je
+     navržené v rem, takže s pevným kořenem drží na každém telefonu. */
+  html{scroll-behavior:smooth; font-size:16px; -webkit-text-size-adjust:100%; text-size-adjust:100%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
