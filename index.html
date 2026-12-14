@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "36";
+  window.APP_BUILD = "37";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -707,6 +707,12 @@
     padding:12px 16px 12px 46px; font:inherit; font-size:16px; background:var(--surface); color:var(--ink)}
   .search input::placeholder{color:var(--faint)}
   .search svg{position:absolute; left:16px; top:50%; transform:translateY(-50%); color:var(--muted)}
+  /* v37: hledání filmu nahoře v Programu — přes celou šířku, s křížkem na zrušení */
+  .search-top{max-width:none; margin:0 0 18px}
+  .search-top input{padding-right:50px}
+  .search .search-clear{position:absolute; right:8px; top:50%; transform:translateY(-50%);
+    width:38px; height:38px; border:0; border-radius:999px; background:var(--surface3);
+    color:var(--ink); font-size:20px; line-height:1; cursor:pointer; padding:0}
   @media (max-width:640px){ .chips{border-radius:22px} .chip{padding:8px 13px} }
 
   /* ---------- Kompaktní karty (celý program, kalendář, senior) ---------- */
@@ -1348,6 +1354,22 @@
 
   <!-- ============ PROGRAM ============ -->
   <section class="view" id="view-program" aria-label="Program kin">
+
+    <!-- v37: hledání filmu úplně nahoře v Programu — píšete a hned se
+         ukážou odpovídající projekce ze všech dnů programu; křížek
+         hledání zruší a vrátí běžný denní pohled. -->
+    <div class="search search-top" id="search-top-wrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="search-top" type="search" placeholder="Hledat film…" aria-label="Hledat film" autocomplete="off" />
+      <button class="search-clear" id="search-top-clear" type="button" aria-label="Zrušit hledání" hidden>×</button>
+    </div>
+    <div id="search-results" hidden>
+      <div class="feed-head">
+        <h2 id="search-title">Výsledky hledání</h2>
+        <p id="search-sub"></p>
+      </div>
+      <div id="search-list"></div>
+    </div>
 
     <!-- v28: prémiový datový pruh jako první blok Programu — vodorovně
          rolovatelný přes všechny zveřejněné dny (den v týdnu, velké
@@ -2561,6 +2583,7 @@ var state = {
   programFilter: "all",
   category: "all",
   search: "",
+  topSearch: "",
   calFilter: "all",
   calYear: 2026, calMonth: 11,
   bigYear: 2026, bigMonth: 11,
@@ -2770,6 +2793,13 @@ function renderProgram(){
       '<a href="https://www.kinocas.eu/" target="_blank" rel="noopener">kinocas.eu</a>.</div>';
     return;
   }
+  box.innerHTML = dayGroupsHtml(list);
+  bindCards(box);
+}
+
+/* Karty projekcí seskupené po dnech (záhlaví dne + odznaky Dnes/Zítra).
+   Sdílí Celý program i výsledky hledání nahoře v Programu (v37). */
+function dayGroupsHtml(list){
   var today = todayIso();
   var tomorrow = iso(new Date(Date.now() + 864e5));
   var html = "", lastDate = "";
@@ -2786,9 +2816,76 @@ function renderProgram(){
     }
     html += screeningCard(s);
   });
-  html += "</div></div>";
-  box.innerHTML = html;
+  if (lastDate) html += "</div></div>";
+  return html;
+}
+
+/* ============ v37: hledání filmu nahoře v Programu ============
+   Pole #search-top filtruje při psaní přes CELÝ program (všechny dny,
+   obě kina), bez ohledu na den/filtry běžného pohledu. Shoda se hledá
+   v názvu filmu (norm() = bez diakritiky a velikosti písmen, takže
+   „duna" najde „Duna"), případně i v původním názvu, když ho data
+   nesou. Aktivní hledání přepne pohled Programu na výsledky: ostatní
+   bloky se schovají (jejich stav hidden se uloží a při zrušení hledání
+   přesně obnoví — velký kalendář i Film dne si drží svůj stav). */
+var topSearchPrevHidden = null;
+function setTopSearchMode(on){
+  var view = document.getElementById("view-program");
+  var res = document.getElementById("search-results");
+  if (!view || !res) return;
+  if (on){
+    if (topSearchPrevHidden) return;
+    topSearchPrevHidden = [];
+    Array.prototype.forEach.call(view.children, function(ch){
+      if (ch.id === "search-top-wrap" || ch.id === "search-results") return;
+      topSearchPrevHidden.push([ch, ch.hidden]);
+      ch.hidden = true;
+    });
+    res.hidden = false;
+  } else {
+    if (topSearchPrevHidden){
+      topSearchPrevHidden.forEach(function(pair){ pair[0].hidden = pair[1]; });
+      topSearchPrevHidden = null;
+      /* Film dne a velký kalendář si po návratu svůj stav ještě srovnají samy. */
+      try { renderFilmDne(); } catch (e) {}
+      var bc = document.getElementById("bigcal-card");
+      var calBtn = document.getElementById("strip-calendar");
+      if (bc && calBtn) bc.hidden = calBtn.getAttribute("aria-expanded") !== "true";
+    }
+    res.hidden = true;
+  }
+}
+function renderTopSearch(){
+  var clearBtn = document.getElementById("search-top-clear");
+  var raw = state.topSearch || "";
+  if (clearBtn) clearBtn.hidden = !raw;
+  var q = norm(raw.trim());
+  if (!q){ setTopSearchMode(false); return; }
+  setTopSearchMode(true);
+  var list = SCREENINGS.filter(function(s){
+    return norm(s.title + " " + (s.originalTitle || "")).indexOf(q) !== -1;
+  }).sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
+  document.getElementById("search-title").textContent = t("Výsledky hledání");
+  document.getElementById("search-sub").textContent =
+    list.length + t(" projekce a akce ") + "· „" + raw.trim() + "“";
+  var box = document.getElementById("search-list");
+  if (!list.length){
+    box.innerHTML = '<div class="empty"><strong>'+esc(t("Nic jsme nenašli"))+'</strong>'+
+      esc(t("Pro „{q}“ jsme v programu nic nenašli.").replace("{q}", raw.trim()))+' '+
+      esc(t("Zkuste jiný název — stačí i jen část jména filmu."))+
+      '<br /><button class="btn-zakoupit" type="button" data-topsearch-clear>'+esc(t("Zrušit hledání"))+'</button></div>';
+  } else {
+    box.innerHTML = dayGroupsHtml(list);
+  }
   bindCards(box);
+  var cb = box.querySelector("[data-topsearch-clear]");
+  if (cb) cb.addEventListener("click", clearTopSearch);
+}
+function clearTopSearch(){
+  state.topSearch = "";
+  var input = document.getElementById("search-top");
+  if (input){ input.value = ""; input.focus(); }
+  renderTopSearch();
 }
 
 var DOW_SHORT = ["NE","PO","ÚT","ST","ČT","PÁ","SO"];
@@ -3237,6 +3334,10 @@ var I18N_EN = {
   "Tento den máme zavřeno":"We are closed on this day",
   "Vyberte si jiný den v kalendáři nahoře.":"Pick another day in the calendar above.",
   "Zobrazit obě kina":"Show both cinemas","Nejbližší program:":"Next programme:",
+  "Hledat film…":"Search films…","Výsledky hledání":"Search results","Zrušit hledání":"Clear search",
+  "Nic jsme nenašli":"We found nothing",
+  "Pro „{q}“ jsme v programu nic nenašli.":"We found nothing for “{q}” in the programme.",
+  "Zkuste jiný název — stačí i jen část jména filmu.":"Try another title — even part of the film's name will do.",
   "Promítání v ukrajinštině":"Screening in Ukrainian",
   "Topka":"Top pick"
 };
@@ -3286,7 +3387,7 @@ function applyLanguage(lang, skipSave){
   /* Statické texty přeloží pozorovatel níže; dynamické sekce překreslíme. */
   translateTree(document.body);
   [renderProgrammeVerified, renderDateStrip, renderFeed, renderHome, renderProgram,
-   renderCalendar, renderVlny, renderCompetitions].forEach(function(fn){
+   renderCalendar, renderVlny, renderCompetitions, renderTopSearch].forEach(function(fn){
     try { fn(); } catch (e) {}
   });
   translateTree(document.body);
@@ -3633,6 +3734,11 @@ bindChips("cal-chips", "calFilter", renderCalendar);
 document.getElementById("search").addEventListener("input", function(e){
   state.search = e.target.value; renderProgram();
 });
+/* v37: hledání filmu nahoře v Programu */
+document.getElementById("search-top").addEventListener("input", function(e){
+  state.topSearch = e.target.value; renderTopSearch();
+});
+document.getElementById("search-top-clear").addEventListener("click", clearTopSearch);
 
 /* Kalendář – ovládání */
 document.getElementById("cal-prev").addEventListener("click", function(){
