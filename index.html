@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "38";
+  window.APP_BUILD = "39";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -1130,7 +1130,7 @@
   .wall-row.rev .wall-track{animation-direction:reverse; animation-duration:64s}
   .wall-row.fast .wall-track{animation-duration:48s}
   .wall-track img{height:100%; aspect-ratio:2/3; object-fit:cover; object-position:center top;
-    display:block; border-radius:6px; flex:none; margin-right:6px}
+    display:block; border-radius:6px; flex:none; margin-right:6px; background:#23232c}
   @keyframes wall-scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
   /* v32: gradient už nekončí plnou barvou — dřív byl od 88 % výšky
      neprůhledný a už ve 46 % kryl ze 78 %, takže spodní řada stěny
@@ -1231,54 +1231,54 @@
   <div class="intro-collage" aria-hidden="true">
     <div class="intro-wall">
       <div class="wall-row"><div class="wall-track">
-        <img src="assets/posters/avengers.jpg" alt="" />
-        <img src="assets/posters/duna.jpg" alt="" />
-        <img src="assets/posters/lajna.jpg" alt="" />
-        <img src="assets/posters/hexe.jpg" alt="" />
-        <img src="assets/posters/laska-nebeska.jpg" alt="" />
-        <img src="assets/posters/sam-doma.jpg" alt="" />
-        <img src="assets/posters/spiderman.jpg" alt="" />
-        <img src="assets/posters/asterix.jpg" alt="" />
-        <img src="assets/posters/avengers.jpg" alt="" />
-        <img src="assets/posters/duna.jpg" alt="" />
-        <img src="assets/posters/lajna.jpg" alt="" />
-        <img src="assets/posters/hexe.jpg" alt="" />
-        <img src="assets/posters/laska-nebeska.jpg" alt="" />
-        <img src="assets/posters/sam-doma.jpg" alt="" />
-        <img src="assets/posters/spiderman.jpg" alt="" />
-        <img src="assets/posters/asterix.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/avengers.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/duna.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/lajna.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/hexe.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/laska-nebeska.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/sam-doma.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/spiderman.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/asterix.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/avengers.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/duna.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/lajna.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/hexe.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/laska-nebeska.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/sam-doma.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/spiderman.jpg" alt="" />
+        <img decoding="async" fetchpriority="low" src="assets/posters/asterix.jpg" alt="" />
       </div></div>
       <div class="wall-row rev"><div class="wall-track">
-        <img src="assets/posters/hamnet.jpg" alt="" />
-        <img src="assets/posters/poeta.jpg" alt="" />
-        <img src="assets/posters/jumanji.jpg" alt="" />
-        <img src="assets/posters/angry-birds.jpg" alt="" />
-        <img src="assets/posters/divoky-kun.jpg" alt="" />
-        <img src="assets/posters/drevorubec.jpg" alt="" />
-        <img src="assets/posters/kapsar.jpg" alt="" />
-        <img src="assets/posters/hamnet.jpg" alt="" />
-        <img src="assets/posters/poeta.jpg" alt="" />
-        <img src="assets/posters/jumanji.jpg" alt="" />
-        <img src="assets/posters/angry-birds.jpg" alt="" />
-        <img src="assets/posters/divoky-kun.jpg" alt="" />
-        <img src="assets/posters/drevorubec.jpg" alt="" />
-        <img src="assets/posters/kapsar.jpg" alt="" />
+        <img data-src="assets/posters/hamnet.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/poeta.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/jumanji.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/angry-birds.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/divoky-kun.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/drevorubec.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/kapsar.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/hamnet.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/poeta.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/jumanji.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/angry-birds.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/divoky-kun.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/drevorubec.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/kapsar.jpg" alt="" decoding="async" fetchpriority="low" />
       </div></div>
       <div class="wall-row fast"><div class="wall-track">
-        <img src="assets/posters/mama-tata.jpg" alt="" />
-        <img src="assets/posters/mikulas.jpg" alt="" />
-        <img src="assets/posters/na-nove-zacatky.jpg" alt="" />
-        <img src="assets/posters/neco-jako-rodina.jpg" alt="" />
-        <img src="assets/posters/silena-noc.jpg" alt="" />
-        <img src="assets/posters/vivaldi.jpg" alt="" />
-        <img src="assets/posters/zeny-v-lihu.jpg" alt="" />
-        <img src="assets/posters/mama-tata.jpg" alt="" />
-        <img src="assets/posters/mikulas.jpg" alt="" />
-        <img src="assets/posters/na-nove-zacatky.jpg" alt="" />
-        <img src="assets/posters/neco-jako-rodina.jpg" alt="" />
-        <img src="assets/posters/silena-noc.jpg" alt="" />
-        <img src="assets/posters/vivaldi.jpg" alt="" />
-        <img src="assets/posters/zeny-v-lihu.jpg" alt="" />
+        <img data-src="assets/posters/mama-tata.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/mikulas.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/na-nove-zacatky.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/neco-jako-rodina.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/silena-noc.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/vivaldi.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/zeny-v-lihu.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/mama-tata.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/mikulas.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/na-nove-zacatky.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/neco-jako-rodina.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/silena-noc.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/vivaldi.jpg" alt="" decoding="async" fetchpriority="low" />
+        <img data-src="assets/posters/zeny-v-lihu.jpg" alt="" decoding="async" fetchpriority="low" />
       </div></div>
     </div>
   </div>
@@ -2551,7 +2551,7 @@ function matchesCalFilter(x, f){
 }
 function posterHtml(title){
   var slug = POSTERS[title];
-  if (slug) return '<span class="poster'+(slug==="neco-jako-rodina"?" wide":"")+'"><img src="assets/posters/'+slug+'.jpg" alt="Plakát: '+esc(title)+'" loading="lazy" /></span>';
+  if (slug) return '<span class="poster'+(slug==="neco-jako-rodina"?" wide":"")+'"><img src="assets/posters/'+slug+'.jpg" alt="Plakát: '+esc(title)+'" loading="lazy" decoding="async" /></span>';
   return '<span class="poster typo" aria-hidden="true"><span class="pk">Kino Drahomíra · Kino Čas</span><span class="pt">'+esc(title)+'</span></span>';
 }
 function nextScreening(title){
@@ -2641,7 +2641,7 @@ function screeningCard(s){
 /* Velká filmová karta hlavního feedu */
 function artHtml(s, eager){
   var slug = POSTERS[s.title];
-  if (slug) return '<span class="art"><img src="assets/posters/'+slug+'.jpg" alt="Plakát: '+esc(s.title)+'" '+(eager?'':'loading="lazy" ')+'/></span>';
+  if (slug) return '<span class="art"><img src="assets/posters/'+slug+'.jpg" alt="Plakát: '+esc(s.title)+'" decoding="async" '+(eager?'fetchpriority="high" ':'loading="lazy" ')+'/></span>';
   return '<span class="art typo" aria-hidden="true"><span class="big">'+esc(s.title)+'</span></span>';
 }
 function badgesFor(s){
@@ -3141,7 +3141,7 @@ function vlnyCard(x){
     ? '<div class="vlny-ticket"><a href="'+esc(x[6])+'" target="_blank" rel="noopener" data-vlny-ticket="'+esc(x[2])+'" aria-label="Koupit vstupenky na akci '+esc(x[2])+'">Koupit vstupenky ›</a></div>'
     : '<div class="vlny-ticket"><a class="vlny-info" href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener" aria-label="Informace o akci '+esc(x[2])+' u partnera Agentura VLNY">Info u partnera ›</a></div>';
   return '<article class="vlny-card">'+
-    '<div class="vlny-art"><img src="assets/vlny/'+x[4]+'.jpg" alt="Plakát akce: '+esc(x[2])+'" loading="lazy" />'+
+    '<div class="vlny-art"><img src="assets/vlny/'+x[4]+'.jpg" alt="Plakát akce: '+esc(x[2])+'" loading="lazy" decoding="async" />'+
     '<span class="vlny-badge">Partner • Agentura VLNY</span>'+
     '<span class="vlny-date-pill">'+esc(x[1])+'</span></div>'+
     '<div class="vlny-body"><h3>'+esc(x[2])+'</h3>'+
@@ -4050,7 +4050,7 @@ function miniCard(title, badge){
   var c = CINEMAS[n.cinema];
   var slug = POSTERS[title];
   var poster = slug
-    ? '<span class="poster"><img src="assets/posters/'+slug+'.jpg" alt="Plakát: '+esc(title)+'" loading="lazy" />'+
+    ? '<span class="poster"><img src="assets/posters/'+slug+'.jpg" alt="Plakát: '+esc(title)+'" loading="lazy" decoding="async" />'+
       '<span class="mini-overlay"><h3>'+esc(title)+'</h3></span></span>'
     : '<span class="poster typo"><span class="pk">Kino Drahomíra · Kino Čas</span><span class="pt">'+esc(title)+'</span></span>';
   return '<div class="mini-card">'+
@@ -4422,6 +4422,31 @@ function showPromo(promo){
     if (wallFitTimer) window.clearTimeout(wallFitTimer);
     wallFitTimer = window.setTimeout(fitWallTracks, 200);
   });
+  /* v39 perf: řady 2 a 3 plakátové stěny nenesou src, ale data-src —
+     při prvním vykreslení se stahuje jen první řada (8 různých
+     plakátů, ~0,67 MB místo ~2,1 MB za všech 22) a úvod je použitelný
+     hned. Zbylé plakáty se dosadí po dokončení načtení stránky (při
+     nečinnosti prohlížeče) a animace běží dál; obrázky mají pevné
+     aspect-ratio a pozadí, takže dosazení nic neposune ani neproblikne.
+     Vzory jednotek ve wallTracks se přepíšou na src, aby pozdější
+     opakování jednotek (široké obrazovky, resize) nevracelo data-src. */
+  function loadDeferredWallImages(){
+    intro.querySelectorAll("img[data-src]").forEach(function(img){
+      img.src = img.getAttribute("data-src");
+      img.removeAttribute("data-src");
+    });
+    wallTracks.forEach(function(t){
+      t.unit = t.unit.replace(/ data-src=/g, " src=");
+    });
+  }
+  if (document.readyState === "complete") {
+    window.setTimeout(loadDeferredWallImages, 600);
+  } else {
+    window.addEventListener("load", function(){
+      if (window.requestIdleCallback) window.requestIdleCallback(loadDeferredWallImages, { timeout: 2500 });
+      else window.setTimeout(loadDeferredWallImages, 800);
+    });
+  }
   var skipped = document.documentElement.classList.contains("skip-intro");
   if (!skipped) document.body.classList.add("intro-open");
   document.getElementById("btn-enter").addEventListener("click", function(){
