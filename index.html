@@ -909,6 +909,17 @@
   .more-item.install-highlight:hover{filter:brightness(1.08); background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep))}
   .more-item.install-highlight svg{color:#fff}
   .more-item.install-highlight small{color:rgba(255,255,255,.88)}
+  /* v21: Partneři kina — official logos on light plates, names always visible */
+  .partners-strip{margin:26px 0 6px; text-align:center}
+  .partners-title{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 12px}
+  .partners-row{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+  @media (max-width:560px){ .partners-row{grid-template-columns:repeat(2,1fr)} }
+  .partner-tile{display:flex; flex-direction:column; align-items:center; gap:7px; text-decoration:none}
+  .partner-plate{display:flex; align-items:center; justify-content:center; background:#fff; border-radius:14px; padding:10px 12px; height:58px; width:100%; box-sizing:border-box}
+  .partner-plate img{max-height:38px; max-width:100%; object-fit:contain; display:block}
+  .partner-name{font-size:11.5px; font-weight:700; color:var(--muted); text-align:center; line-height:1.25}
+  .partners-in-dialog{margin:18px 0 4px; text-align:left}
+  .partners-in-dialog .partners-title{margin-bottom:10px}
 
   /* ---------- Úvodní obrazovka ---------- */
   html.skip-intro #intro{display:none}
@@ -1232,6 +1243,29 @@
           <a class="social-link" href="https://www.instagram.com/kino.cas/" target="_blank" rel="noopener" aria-label="Instagram Kina Čas"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>Instagram</a>
         </div>
       </article>
+    </div>
+
+    <!-- v21: Partneři kina — decentní proužek log na konci Programu -->
+    <div class="partners-strip" aria-label="Partneři kina">
+      <h3 class="partners-title">Partneři kina</h3>
+      <div class="partners-row">
+        <a class="partner-tile" href="https://www.karlovyvary.cz/" target="_blank" rel="noopener">
+          <span class="partner-plate"><img src="assets/partner-mesto.png" alt="Logo: Město Karlovy Vary" loading="lazy" /></span>
+          <span class="partner-name">Město Karlovy Vary</span>
+        </a>
+        <a class="partner-tile" href="https://www.kr-karlovarsky.cz/" target="_blank" rel="noopener">
+          <span class="partner-plate"><img src="assets/partner-kraj.png" alt="Logo: Karlovarský kraj" loading="lazy" /></span>
+          <span class="partner-name">Karlovarský kraj</span>
+        </a>
+        <a class="partner-tile" href="https://www.rozhlas.cz/" target="_blank" rel="noopener">
+          <span class="partner-plate"><img src="assets/partner-rozhlas.png" alt="Logo: Český rozhlas Karlovy Vary" loading="lazy" /></span>
+          <span class="partner-name">Český rozhlas Karlovy Vary</span>
+        </a>
+        <a class="partner-tile" href="https://www.nadace-karlovyvary.cz/" target="_blank" rel="noopener">
+          <span class="partner-plate"><img src="assets/partner-nadace.png" alt="Logo: Nadace města Karlovy Vary" loading="lazy" /></span>
+          <span class="partner-name">Nadace města Karlovy Vary</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -1618,6 +1652,27 @@
         <div class="more-social" aria-label="Sociální sítě Kina Čas">
           <a class="social-link" href="https://www.facebook.com/people/Kino-%C4%8CAS/61590852985670" target="_blank" rel="noopener" aria-label="Facebook Kina Čas"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>Facebook</a>
           <a class="social-link" href="https://www.instagram.com/kino.cas/" target="_blank" rel="noopener" aria-label="Instagram Kina Čas"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        </div>
+      </div>
+      <div class="partners-strip partners-in-dialog" aria-label="Partneři kina">
+        <h4 class="partners-title">Partneři kina</h4>
+        <div class="partners-row">
+          <a class="partner-tile" href="https://www.karlovyvary.cz/" target="_blank" rel="noopener">
+            <span class="partner-plate"><img src="assets/partner-mesto.png" alt="Logo: Město Karlovy Vary" loading="lazy" /></span>
+            <span class="partner-name">Město Karlovy Vary</span>
+          </a>
+          <a class="partner-tile" href="https://www.kr-karlovarsky.cz/" target="_blank" rel="noopener">
+            <span class="partner-plate"><img src="assets/partner-kraj.png" alt="Logo: Karlovarský kraj" loading="lazy" /></span>
+            <span class="partner-name">Karlovarský kraj</span>
+          </a>
+          <a class="partner-tile" href="https://www.rozhlas.cz/" target="_blank" rel="noopener">
+            <span class="partner-plate"><img src="assets/partner-rozhlas.png" alt="Logo: Český rozhlas Karlovy Vary" loading="lazy" /></span>
+            <span class="partner-name">Český rozhlas Karlovy Vary</span>
+          </a>
+          <a class="partner-tile" href="https://www.nadace-karlovyvary.cz/" target="_blank" rel="noopener">
+            <span class="partner-plate"><img src="assets/partner-nadace.png" alt="Logo: Nadace města Karlovy Vary" loading="lazy" /></span>
+            <span class="partner-name">Nadace města Karlovy Vary</span>
+          </a>
         </div>
       </div>
       <button class="detail-offer" type="button" data-goto-view="vouchery"><div class="price">100 Kč</div><div><strong>Popcorn menu</strong><span>3 l popcorn + nápoj · otevřít voucher</span></div></button>
