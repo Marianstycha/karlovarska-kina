@@ -1,0 +1,1 @@
+{"build":"36","note":"Kontrolni znacka cerstvosti webove appky. Pri kazdem nasazeni noveho index.html se musi zvednout hodnota build tady i konstanta APP_BUILD v index.html - appka si ji pri kazdem spusteni overi (fetch s cache: no-store) a kdyz se lisi, sama se znovu nacte z cerstve kopie.","updatedAt":"2026-12-14"}

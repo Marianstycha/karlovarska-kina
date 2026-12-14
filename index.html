@@ -28,6 +28,75 @@
     }
   } catch (e) { /* úložiště není dostupné – úvod se ukáže při každém otevření */ }
 </script>
+<script>
+  // v36: kontrola čerstvosti. Webová appka je jeden statický index.html a
+  // prohlížeče (hlavně iPhone po uložení na plochu) si stránku rády obnoví
+  // ze starého snímku v paměti, aniž by sáhly na síť – zrušené akce pak
+  // v appce visely dál, i když na serveru už dávno nebyly. Proto si appka
+  // při každém spuštění i návratu do popředí ověří dvěma levnými dotazy
+  // bez cache (version.json + HEAD na index.html), jestli server nemá
+  // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
+  // Pojistka v sessionStorage brání smyčce opakovaného načítání.
+  window.APP_BUILD = "36";
+  (function () {
+    var RELOAD_KEY = "kina-reloaded-for";
+    var ETAG_KEY = "kina-etag";
+    function guardedReload(tag) {
+      try {
+        if (window.sessionStorage.getItem(RELOAD_KEY) === tag) return false;
+        window.sessionStorage.setItem(RELOAD_KEY, tag);
+      } catch (e) { /* bez úložiště se pojistka obejde */ }
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set("v", tag);
+        window.location.replace(url.toString());
+      } catch (e) {
+        window.location.reload();
+      }
+      return true;
+    }
+    function headCheck(restored) {
+      if (!window.fetch) return;
+      window.fetch("index.html?cb=" + Date.now(), { method: "HEAD", cache: "no-store" })
+        .then(function (r) {
+          var tag = r.headers.get("ETag") || r.headers.get("Last-Modified");
+          if (!tag) return;
+          var stored = null;
+          try { stored = window.localStorage.getItem(ETAG_KEY); } catch (e) { }
+          if (stored && stored !== tag) {
+            if (guardedReload("e" + tag)) return;
+          } else if (!stored && restored) {
+            // Obnovený snímek stránky a žádná známá značka: jednou se
+            // načti z čerstvé kopie, ať se stav srovná se serverem.
+            try { window.localStorage.setItem(ETAG_KEY, tag); } catch (e) { }
+            guardedReload("e" + tag);
+            return;
+          }
+          try { window.localStorage.setItem(ETAG_KEY, tag); } catch (e) { }
+        })
+        .catch(function () { });
+    }
+    function checkFresh(restored) {
+      if (!window.fetch) return;
+      window.fetch("version.json?cb=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (j && j.build && String(j.build) !== String(window.APP_BUILD)) {
+            guardedReload("b" + j.build);
+            return;
+          }
+          headCheck(restored);
+        })
+        .catch(function () { headCheck(restored); });
+    }
+    window.addEventListener("pageshow", function (ev) { checkFresh(!!ev.persisted); });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) checkFresh(false);
+    });
+    window.setTimeout(function () { checkFresh(false); }, 1500);
+    window.setInterval(function () { checkFresh(false); }, 10 * 60 * 1000);
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
