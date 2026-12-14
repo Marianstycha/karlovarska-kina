@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "43";
+  window.APP_BUILD = "44";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -941,11 +941,11 @@
     padding:6px 8px calc(6px + var(--bottom-pad));
   }
   @media (max-width:899px){
-    nav.bottomnav{display:grid; grid-template-columns:repeat(8,1fr); gap:1px}
+    nav.bottomnav{display:grid; grid-template-columns:repeat(4,1fr); gap:1px}
     body{padding-bottom:calc(80px + var(--bottom-pad))}
   }
   .bottomnav button{
-    background:transparent; border:0; color:var(--muted); font-weight:700; font-size:.75rem;
+    background:transparent; border:0; color:var(--muted); font-weight:700; font-size:.84rem;
     display:flex; flex-direction:column; align-items:center; gap:3px;
     padding:7px 1px; border-radius:16px; min-height:56px; white-space:nowrap;
   }
@@ -959,6 +959,53 @@
   @media (min-width:640px){
   }
   .more-item .vlny-more-logo{width:34px; height:34px; border-radius:9px; display:block; flex:none}
+
+  /* ---------- Vyjížděcí menu zprava (build 44) ----------
+     Marian: „Celé menu zprava" — spodní lišta drží jen Program /
+     Kalendář / VLNY / Menu a celé menu plynule vyjíždí zprava přes
+     ztmavené pozadí. Panel má zaoblenou vnitřní (levou) hranu, měkký
+     stín a položky naskakují postupně; Permanentka je zlatá. */
+  .drawer-scrim{position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.62);
+    backdrop-filter:blur(3px); opacity:0; transition:opacity .32s ease}
+  .drawer-scrim.open{opacity:1}
+  .drawer-scrim[hidden]{display:none}
+  .drawer{position:fixed; top:0; right:0; bottom:0; z-index:95; width:min(324px,86vw);
+    background:linear-gradient(180deg,#141419,#0c0c10);
+    border-left:1px solid var(--line-strong); border-radius:26px 0 0 26px;
+    box-shadow:-28px 0 64px rgba(0,0,0,.6);
+    transform:translateX(106%); transition:transform .38s cubic-bezier(.32,.72,.22,1);
+    display:flex; flex-direction:column;
+    padding:calc(18px + var(--top-pad)) 14px calc(18px + var(--bottom-pad));
+    pointer-events:none}
+  .drawer.open{transform:none; pointer-events:auto}
+  .drawer-head{display:flex; align-items:center; justify-content:space-between; padding:2px 6px 14px}
+  .drawer-title{font-size:1.3rem; font-weight:800; color:#fff}
+  .drawer-close{background:#1d1d24; border:1px solid var(--line-strong); color:#fff;
+    width:42px; height:42px; border-radius:12px; font-size:1rem; cursor:pointer; flex:none}
+  .drawer-list{display:flex; flex-direction:column; gap:4px; overflow-y:auto}
+  .drawer-item{display:flex; align-items:center; gap:14px; width:100%; text-align:left;
+    background:transparent; border:0; color:var(--ink); font-size:1.02rem; font-weight:700;
+    padding:14px 12px; border-radius:14px; cursor:pointer; min-height:56px;
+    opacity:0; transform:translateX(22px);
+    transition:opacity .3s ease,transform .3s ease,background .15s ease}
+  .drawer.open .drawer-item{opacity:1; transform:none}
+  .drawer.open .drawer-item:nth-child(1){transition-delay:.06s}
+  .drawer.open .drawer-item:nth-child(2){transition-delay:.11s}
+  .drawer.open .drawer-item:nth-child(3){transition-delay:.16s}
+  .drawer.open .drawer-item:nth-child(4){transition-delay:.21s}
+  .drawer.open .drawer-item:nth-child(5){transition-delay:.26s}
+  .drawer.open .drawer-item:nth-child(6){transition-delay:.31s}
+  .drawer.open .drawer-item:nth-child(7){transition-delay:.36s}
+  .drawer.open .drawer-item:nth-child(8){transition-delay:.41s}
+  .drawer-item svg{flex:none; color:var(--muted)}
+  .drawer-item[aria-selected="true"]{background:#341319; color:#fff}
+  .drawer-item[aria-selected="true"] svg{color:#f87171}
+  .drawer-item.drawer-pass{color:var(--gold)}
+  .drawer-item.drawer-pass svg{color:var(--gold)}
+  .drawer-item.drawer-pass[aria-selected="true"]{background:#3a2c07; color:#ffd34d}
+  .drawer-item.drawer-pass[aria-selected="true"] svg{color:#ffd34d}
+  .drawer-vlny-logo{width:30px; height:30px; border-radius:8px; display:block; flex:none;
+    box-shadow:0 4px 10px rgba(0,0,0,.4)}
 
   /* ---------- Modály ---------- */
   .modal{position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.72);
@@ -1252,7 +1299,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    #intro,.intro-inner,.intro-collage,.intro-wall,.wall-track,.modal-card,.hero-card .art img,.mini-main .poster{animation:none; transition:none}
+    #intro,.intro-inner,.intro-collage,.intro-wall,.wall-track,.modal-card,.hero-card .art img,.mini-main .poster,.drawer,.drawer-item,.drawer-scrim{animation:none; transition:none}
   }
 
   /* ===== Detail filmu: popis, meta, trailery, hodnocení ===== */
@@ -1990,39 +2037,41 @@
 </footer>
 
 <nav class="bottomnav" aria-label="Hlavní sekce">
-  <button type="button" data-nav="moje" data-view="program" aria-selected="true">
+<button type="button" data-nav="moje" data-view="program" aria-selected="true">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
     Program
   </button>
-  <button type="button" data-nav="kalendar" data-view="kalendar" aria-selected="false">
+<button type="button" data-nav="kalendar" data-view="kalendar" aria-selected="false">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     Kalendář
   </button>
-  <button type="button" data-nav="karticka" data-view="karticka" aria-selected="false">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v5h-4V3Z"/><path d="M12 8c-2.9 0-5 2.1-5 4.7H5.2A2.2 2.2 0 0 0 3 14.9V16h18v-1.1a2.2 2.2 0 0 0-2.2-2.2H17C17 10.1 14.9 8 12 8Z"/><path d="M4 20.5h16"/></svg>
-    Kartička
-  </button>
-  <button type="button" data-nav="souteze" data-view="souteze" aria-selected="false">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>
-    Soutěže
-  </button>
-  <button type="button" data-nav="permanentka" data-view="permanentka" class="nav-pass" aria-selected="false">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l6.5 9L12 21l-6.5-9L12 3Z"/><path d="M5.5 12h13"/></svg>
-    Permanentka
-  </button>
-  <button type="button" data-nav="vouchery" data-view="vouchery" aria-selected="false">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V8Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>
-    Vouchery
-  </button>
-  <button type="button" data-nav="vice" data-more aria-selected="false">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
-    Více
-  </button>
-  <button type="button" data-nav="vlny" data-view="vlny" aria-selected="false" aria-label="VLNY – KONCERTY, akce Agentury VLNY">
+<button type="button" data-nav="vlny" data-view="vlny" aria-selected="false" aria-label="VLNY – KONCERTY, akce Agentury VLNY">
     <img class="vlny-nav-logo" src="assets/logo-vlny.jpg" alt="" width="28" height="28" />
     <span class="vlny-nav-label">VLNY</span>
   </button>
+  <button type="button" data-nav="menu" id="menu-open" aria-haspopup="true" aria-expanded="false" aria-label="Menu – všechny sekce">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    Menu
+  </button>
 </nav>
+<!-- Vyjížděcí menu zprava (build 44): celé menu aplikací -->
+<div class="drawer-scrim" id="menu-scrim" hidden></div>
+<aside class="drawer" id="menu-drawer" aria-hidden="true" aria-label="Menu">
+  <div class="drawer-head">
+    <span class="drawer-title">Menu</span>
+    <button class="drawer-close" type="button" id="menu-close" aria-label="Zavřít menu">✕</button>
+  </div>
+  <nav class="drawer-list">
+    <button class="drawer-item" type="button" data-nav="moje" data-view="program" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Program</span></button>
+    <button class="drawer-item" type="button" data-nav="kalendar" data-view="kalendar" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Kalendář</span></button>
+    <button class="drawer-item" type="button" data-nav="karticka" data-view="karticka" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v5h-4V3Z"/><path d="M12 8c-2.9 0-5 2.1-5 4.7H5.2A2.2 2.2 0 0 0 3 14.9V16h18v-1.1a2.2 2.2 0 0 0-2.2-2.2H17C17 10.1 14.9 8 12 8Z"/><path d="M4 20.5h16"/></svg><span>Kartička</span></button>
+    <button class="drawer-item" type="button" data-nav="souteze" data-view="souteze" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg><span>Soutěže</span></button>
+    <button class="drawer-item drawer-pass" type="button" data-nav="permanentka" data-view="permanentka" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l6.5 9L12 21l-6.5-9L12 3Z"/><path d="M5.5 12h13"/></svg><span>Permanentka</span></button>
+    <button class="drawer-item" type="button" data-nav="vouchery" data-view="vouchery" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V8Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg><span>Vouchery</span></button>
+    <button class="drawer-item" type="button" data-nav="vice" data-more aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg><span>Naše kina</span></button>
+    <button class="drawer-item" type="button" data-nav="vlny" data-view="vlny" aria-selected="false"><img class="drawer-vlny-logo" src="assets/logo-vlny.jpg" alt="" width="30" height="30" /><span>VLNY</span></button>
+  </nav>
+</aside>
 
 <!-- Detail projekce -->
 <div class="modal" id="detail-dialog" hidden>
@@ -3809,7 +3858,7 @@ function showView(view, navKey, scrollId){
     el.setAttribute("aria-selected", el.getAttribute("data-view") === view ? "true" : "false");
   });
   var activeNav = navKey || (view === "program" ? "moje" : view);
-  document.querySelectorAll(".bottomnav [data-nav]").forEach(function(el){
+  document.querySelectorAll(".bottomnav [data-nav], .drawer [data-nav]").forEach(function(el){
     el.setAttribute("aria-selected", el.getAttribute("data-nav") === activeNav ? "true" : "false");
   });
   if (location.hash !== "#"+view) history.replaceState(null, "", "#"+view);
@@ -4188,6 +4237,57 @@ document.querySelectorAll(".modal").forEach(function(m){
 document.addEventListener("keydown", function(e){
   if (e.key !== "Escape") return;
   document.querySelectorAll(".modal:not([hidden])").forEach(closeModal);
+});
+
+/* ============ Vyjížděcí menu zprava (build 44) ============
+   „☰ Menu" ve spodní liště otevře panel, který plynule vyjede zprava
+   (CSS transition na .drawer / .drawer-scrim, položky naskakují
+   postupně). Zavření: ✕, klepnutí na ztmavené pozadí, Escape, nebo
+   výběr položky (položky s data-view / data-more mají vlastní
+   handlery výše — tady se jen zavře panel). */
+var menuDrawer = document.getElementById("menu-drawer");
+var menuScrim = document.getElementById("menu-scrim");
+var menuOpenBtn = document.getElementById("menu-open");
+var menuCloseTimer = null;
+function openDrawer(){
+  if (!menuDrawer || !menuScrim) return;
+  if (menuCloseTimer){ clearTimeout(menuCloseTimer); menuCloseTimer = null; }
+  menuScrim.hidden = false;
+  /* rAF: nejdřív vykreslit bez .open, ať transition doběhne z výchozího stavu */
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      menuScrim.classList.add("open");
+      menuDrawer.classList.add("open");
+    });
+  });
+  menuDrawer.setAttribute("aria-hidden", "false");
+  if (menuOpenBtn){
+    menuOpenBtn.setAttribute("aria-expanded", "true");
+  }
+  document.body.style.overflow = "hidden";
+}
+function closeDrawer(){
+  if (!menuDrawer || !menuScrim) return;
+  menuScrim.classList.remove("open");
+  menuDrawer.classList.remove("open");
+  menuDrawer.setAttribute("aria-hidden", "true");
+  if (menuOpenBtn) menuOpenBtn.setAttribute("aria-expanded", "false");
+  if (!document.body.classList.contains("intro-open")
+      && !document.querySelector(".modal:not([hidden])")){
+    document.body.style.overflow = "";
+  }
+  if (menuCloseTimer) clearTimeout(menuCloseTimer);
+  menuCloseTimer = setTimeout(function(){ menuScrim.hidden = true; menuCloseTimer = null; }, 340);
+}
+if (menuOpenBtn) menuOpenBtn.addEventListener("click", openDrawer);
+var menuCloseBtn = document.getElementById("menu-close");
+if (menuCloseBtn) menuCloseBtn.addEventListener("click", closeDrawer);
+if (menuScrim) menuScrim.addEventListener("click", closeDrawer);
+document.querySelectorAll(".drawer-item").forEach(function(el){
+  el.addEventListener("click", closeDrawer);
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") closeDrawer();
 });
 
 
