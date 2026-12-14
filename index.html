@@ -949,14 +949,20 @@
   #intro{position:fixed; inset:0; z-index:100; overflow-y:auto; color:#fff; background:#070708;
     transition:opacity .45s ease}
   #intro.leaving{opacity:0; pointer-events:none}
-  /* v26: filmový hero layout — jeden velký plakát přes dvě řady vlevo,
-     menší plakáty vedle něj; pomalý Ken Burns zoom celé koláže. */
-  .intro-collage{position:absolute; inset:0; display:grid; grid-template-columns:2.1fr 1fr 1fr;
-    grid-template-rows:1fr 1fr; opacity:.6; filter:saturate(1.12); overflow:hidden;
-    animation:collage-zoom 26s ease-in-out infinite alternate}
-  .intro-collage img{width:100%; height:100%; object-fit:cover; object-position:center top; display:block}
-  .intro-collage img:first-child{grid-row:1/3}
-  @keyframes collage-zoom{from{transform:scale(1)} to{transform:scale(1.07)}}
+  /* v27: bohatá plakátová stěna — hustá mozaika jedenácti plakátů
+     z aktuálního programu přes celou obrazovku, mírně nakloněná
+     (diagonální tok), přesahující okraje viewportu, s velmi pomalým
+     zoomem a driftem. První plakát je zvýrazněný přes dvě řady. */
+  .intro-collage{position:absolute; inset:0; opacity:.62; filter:saturate(1.12); overflow:hidden}
+  .intro-wall{position:absolute; left:-16%; top:-16%; width:132%; height:132%;
+    display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(3,1fr);
+    gap:6px; transform:rotate(-3deg);
+    animation:wall-drift 34s ease-in-out infinite alternate}
+  .intro-wall img{width:100%; height:100%; object-fit:cover; object-position:center top;
+    display:block; border-radius:6px}
+  .intro-wall img.feature{grid-row:1/3}
+  @keyframes wall-drift{from{transform:rotate(-3deg) scale(1) translate(0,0)}
+    to{transform:rotate(-3deg) scale(1.07) translate(-1.4%,-1%)}}
   #intro::after{content:""; position:absolute; inset:0;
     background:linear-gradient(180deg, rgba(7,7,8,.5) 0%, rgba(7,7,8,.78) 46%, #070708 88%)}
   .intro-inner{position:relative; z-index:2; min-height:100%; display:flex; flex-direction:column;
@@ -1020,7 +1026,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    #intro,.intro-inner,.intro-collage,.modal-card,.hero-card .art img,.mini-main .poster{animation:none; transition:none}
+    #intro,.intro-inner,.intro-collage,.intro-wall,.modal-card,.hero-card .art img,.mini-main .poster{animation:none; transition:none}
   }
 
   /* ===== Detail filmu: popis, meta, trailery, hodnocení ===== */
@@ -1049,11 +1055,19 @@
 <!-- Úvodní obrazovka -->
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
   <div class="intro-collage" aria-hidden="true">
-    <img src="assets/posters/avengers.jpg" alt="" />
-    <img src="assets/posters/duna.jpg" alt="" />
-    <img src="assets/posters/lajna.jpg" alt="" />
-    <img src="assets/posters/hexe.jpg" alt="" />
-    <img src="assets/posters/laska-nebeska.jpg" alt="" />
+    <div class="intro-wall">
+      <img class="feature" src="assets/posters/avengers.jpg" alt="" />
+      <img src="assets/posters/duna.jpg" alt="" />
+      <img src="assets/posters/lajna.jpg" alt="" />
+      <img src="assets/posters/hexe.jpg" alt="" />
+      <img src="assets/posters/laska-nebeska.jpg" alt="" />
+      <img src="assets/posters/sam-doma.jpg" alt="" />
+      <img src="assets/posters/spiderman.jpg" alt="" />
+      <img src="assets/posters/asterix.jpg" alt="" />
+      <img src="assets/posters/hamnet.jpg" alt="" />
+      <img src="assets/posters/poeta.jpg" alt="" />
+      <img src="assets/posters/jumanji.jpg" alt="" />
+    </div>
   </div>
   <div class="intro-inner">
     <p class="intro-kicker">Karlovy Vary · Dvě kina · Jeden program</p>
