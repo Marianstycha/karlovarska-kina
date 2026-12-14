@@ -1006,6 +1006,12 @@
   .more-item.install-highlight:hover{filter:brightness(1.08); background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep))}
   .more-item.install-highlight svg{color:#fff}
   .more-item.install-highlight small{color:rgba(255,255,255,.88)}
+  /* v34: Pozvi kamaráda — modré zvýraznění jako tlačítka Sdílet (v22). */
+  .more-item.share-highlight{background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    border-color:transparent; color:#fff; box-shadow:0 14px 32px rgba(37,99,235,.38); min-height:72px}
+  .more-item.share-highlight:hover{filter:brightness(1.08); background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+  .more-item.share-highlight svg{color:#fff}
+  .more-item.share-highlight small{color:rgba(255,255,255,.88)}
   /* v21: Partneři kina — official logos on light plates, names always visible */
   .partners-strip{margin:26px 0 6px; text-align:center}
   .partners-title{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 12px}
@@ -1812,6 +1818,10 @@
           <svg class="install-icon-download" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
           <svg class="install-icon-share" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
           <span class="grow"><span data-install-main>Stáhnout do mobilu</span><small data-install-more-sub>Ikona na ploše jako appka · zdarma · návod krok za krokem</small></span>
+        </button>
+        <button class="more-item share-highlight" type="button" data-share-app>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+          <span class="grow">Pozvi kamaráda<small>Pošli odkaz na appku · funguje pro iPhone i Android</small></span>
         </button>
         <button class="more-item" type="button" data-goto-view="karticka">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v5h-4V3Z"/><path d="M12 8c-2.9 0-5 2.1-5 4.7H5.2A2.2 2.2 0 0 0 3 14.9V16h18v-1.1a2.2 2.2 0 0 0-2.2-2.2H17C17 10.1 14.9 8 12 8Z"/><path d="M4 20.5h16"/></svg>
@@ -3052,6 +3062,8 @@ var I18N_EN = {
   "Vstupenky na pokladně kina":"Tickets at the cinema box office",
   "Mapa a cesta":"Map & directions","Navigace":"Directions","Další časy tohoto titulu":"More times for this title",
   "Sdílet":"Share","Vstupenky:":"Tickets:","Zkopírováno ✓":"Copied ✓",
+  "Pozvi kamaráda":"Invite a friend",
+  "Pošli odkaz na appku · funguje pro iPhone i Android":"Send the app link · works for iPhone and Android",
   "Mrkni na celý program obou kin:":"See the full programme of both cinemas:",
   "Trailer":"Trailer","Přehrát trailer":"Play the trailer","Vyhledat trailer na YouTube":"Search for the trailer on YouTube",
   "Vaše hodnocení":"Your rating","Vaše hodnocení:":"Your rating:",
@@ -3362,6 +3374,30 @@ function shareScreening(s, btn){
     var orig = btn.textContent;
     btn.textContent = t("Zkopírováno ✓");
     window.setTimeout(function(){ btn.textContent = orig; }, 3000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareText).then(copied).catch(function(){});
+  }
+}
+
+/* v34: Pozvi kamaráda — sdílení celé appky. Odkaz je veřejná webová
+   appka, která funguje kamarádům na iPhonu i Androidu. Statistika
+   kliků se neloguje: backend log_click_event nemá typ pro sdílení. */
+function shareApp(btn){
+  var shareText = APP_LANG === "en"
+    ? "🎬 Kino Čas & Kino Drahomíra – the programme of both Karlovy Vary cinemas, tickets, a loyalty card and competitions in one app. Take a look: https://marianstycha.github.io/karlovarska-kina/"
+    : "🎬 Kino Čas & Kino Drahomíra – program obou karlovarských kin, vstupenky, věrnostní kartička i soutěže v jedné appce. Mrkni: https://marianstycha.github.io/karlovarska-kina/";
+  if (navigator.share) {
+    navigator.share({ title: "Kino Čas & Kino Drahomíra", text: shareText }).catch(function(){});
+    return;
+  }
+  function copied(){
+    if (!btn) return;
+    var small = btn.querySelector("small");
+    if (!small) return;
+    var orig = small.textContent;
+    small.textContent = t("Zkopírováno ✓");
+    window.setTimeout(function(){ small.textContent = orig; }, 3000);
   }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(shareText).then(copied).catch(function(){});
@@ -4058,6 +4094,9 @@ document.querySelectorAll("[data-goto-view]").forEach(function(el){
     document.querySelectorAll(".modal:not([hidden])").forEach(closeModal);
     showView(el.getAttribute("data-goto-view"));
   });
+});
+document.querySelectorAll("[data-share-app]").forEach(function(el){
+  el.addEventListener("click", function(){ shareApp(el); });
 });
 
 /* QR režim (?install=1): hned otevřít návod ke stažení.
