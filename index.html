@@ -431,6 +431,14 @@
   #program-title{scroll-margin-top:262px}
   .culture-badge{background:rgba(124,58,237,.2) !important; color:#c4b5fd !important; font-weight:800}
 
+  /* Ověřené hodnocení z ČSFD (v23) — červený akcent ČSFD, odkaz na stránku filmu.
+     Oddělené od vlastního hvězdičkového hodnocení diváků v detailu. */
+  .csfd-badge{display:inline-flex; align-items:center; background:#e3000f; color:#fff !important;
+    font-weight:800; border-radius:999px; padding:3px 10px; text-decoration:none; letter-spacing:.02em}
+  .csfd-badge:hover{background:#b8000c}
+  .btn-csfd{background:#e3000f; border-color:#e3000f; color:#fff; font-weight:800}
+  .btn-csfd:hover{background:#b8000c}
+
   /* ---------- Partner: Agentura VLNY ---------- */
   .vlny-hero{position:relative; overflow:hidden; border-radius:26px; padding:30px;
     border:1px solid rgba(56,189,248,.35); color:#fff;
@@ -1905,6 +1913,32 @@ var SCREENINGS = [
     genres:r[11] || "", director:r[12] || "", cast:r[13] || "",
     trailerUrl:r[14] || "", trailerSearchUrl:r[15] || "" };
 });
+/* Ověřená hodnocení z ČSFD podle přesného názvu filmu (v23, ověřeno
+   14. 12. 2026 proti csfd.cz). Uvádí se jen jisté shody: url je stránka
+   filmu na ČSFD a rating procento přesně tak, jak ho ČSFD zobrazuje.
+   Filmy bez jisté shody (a kulturní akce) tu nejsou — nic se nevymýšlí.
+   Je to hodnocení ČSFD, oddělené od vlastního hvězdičkového hodnocení
+   diváků naší appky. Klíče musí přesně odpovídat názvům v SCREENINGS. */
+var CSFD_RATINGS = {
+  "SÁM DOMA (1990)": { "url": "https://www.csfd.cz/film/1628-sam-doma/prehled/", "rating": 86 },
+  "Láska nebeská": { "url": "https://www.csfd.cz/film/43677-laska-nebeska/prehled/", "rating": 85 },
+  "Spider-Man: /Zbrusu/ Zbrusu nový den": { "url": "https://www.csfd.cz/film/1591126-spider-man-zbrusu-novy-den/prehled/", "rating": 83 },
+  "Hamnet": { "url": "https://www.csfd.cz/film/1580027-hamnet/prehled/", "rating": 82 },
+  "Poslední kapsář v New Yorku": { "url": "https://www.csfd.cz/film/1795596-posledni-kapsar-v-new-yorku/prehled/", "rating": 74 },
+  "Asterix a Obelix: Království Núbie": { "url": "https://www.csfd.cz/film/1689647-asterix-a-obelix-kralovstvi-nubie/prehled/", "rating": 73 },
+  "Na nové začátky!": { "url": "https://www.csfd.cz/film/1628019-na-nove-zacatky/prehled/", "rating": 72 },
+  "Máma a Táta jsou Boží": { "url": "https://www.csfd.cz/film/1449402-mama-a-tata-jsou-bozi/prehled/", "rating": 68 },
+  "Něco jako rodina": { "url": "https://www.csfd.cz/film/1799850-neco-jako-rodina/prehled/", "rating": 65 },
+  "Dřevorubec": { "url": "https://www.csfd.cz/film/1826382-drevorubac/prehled/", "rating": 60 },
+  "Divoký kůň Devítka": { "url": "https://www.csfd.cz/film/1653175-divoky-kun-devitka/prehled/", "rating": 86 }
+};
+/* ČSFD odznak pro karty: odkaz na stránku filmu, procento jako na ČSFD. */
+function csfdBadgeHtml(title){
+  var e = CSFD_RATINGS[title];
+  if (!e) return "";
+  return '<a class="csfd-badge" data-csfd href="'+esc(e.url)+'" target="_blank" rel="noopener" '+
+    'aria-label="Hodnocení na ČSFD: '+e.rating+' %">ČSFD '+e.rating+' %</a>';
+}
 /* Detaily filmů podle názvu — převzato z assets/programme.json (android-app,
    přegenerováno 13. 12. 2026 podle kontraktu description/durationMin/ageRating/
    genres/director/cast/trailerUrl/trailerSearchUrl). trailerUrl je převeden
@@ -2267,13 +2301,14 @@ function screeningCard(s){
   var ua = s.special
     ? '<span class="ua-flag"><span class="ua" aria-hidden="true"><i></i><i></i></span>Promítání v ukrajinštině · Показ українською</span>'
     : "";
+  var csfd = csfdBadgeHtml(s.title);
   return '<article class="screening'+(s.special?" special":"")+'" data-detail="'+s.id+'" tabindex="0" role="button" '+
     'aria-label="Detail: '+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+' v '+esc(s.time)+'">'+
     posterHtml(s.title)+
     '<div class="body"><div class="time-row"><span class="t">'+esc(s.time)+'</span>'+
     '<span class="cinema-tag '+(s.cinema==="drahomira"?"d":"c")+'">'+esc(c.name)+'</span></div>'+
     '<h3>'+esc(s.title)+'</h3>'+
-    (meta ? '<div class="meta">'+meta+'</div>' : '') + ua +
+    ((meta || csfd) ? '<div class="meta">'+meta+csfd+'</div>' : '') + ua +
     (s.ticketUrl
       ? '<a class="ticket-btn" href="'+esc(s.ticketUrl)+'" target="_blank" rel="noopener" data-ticket '+
         'aria-label="Zakoupit vstupenky na '+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+' v '+esc(s.time)+'">Zakoupit vstupenky '
@@ -2294,6 +2329,7 @@ function badgesFor(s){
   if (isSenior(s)) badges += '<span class="senior">Bio senior</span>';
   if (isKids(s)) badges += "<span>Děti v kině</span>";
   if (s.note && !isCultural(s) && !/senior|Děti v kině/i.test(s.note)) badges += "<span>"+esc(s.note)+"</span>";
+  badges += csfdBadgeHtml(s.title);
   return badges;
 }
 function metaLineFor(s){
@@ -2357,6 +2393,7 @@ function bindCards(root){
   root.querySelectorAll("[data-detail]").forEach(function(el){
     el.addEventListener("click", function(e){
       if (e.target.closest("[data-ticket]")) return;
+      if (e.target.closest("[data-csfd]")) return;
       if (e.target.closest("[data-time-chip]")) return;
       openDetail(+el.getAttribute("data-detail"));
     });
@@ -2998,6 +3035,9 @@ function openDetail(id){
         : '<span class="btn-dark" aria-disabled="true">Vstupenky na pokladně kina</span>')+
       '<a class="btn-ghost" href="'+c.map+'" target="_blank" rel="noopener">Mapa a cesta</a>'+
       '<button type="button" class="btn-ghost btn-share" data-share>'+esc(t("Sdílet"))+'</button>'+
+      (CSFD_RATINGS[s.title]
+        ? '<a class="btn-ghost btn-csfd" data-csfd href="'+esc(CSFD_RATINGS[s.title].url)+'" target="_blank" rel="noopener">ČSFD '+CSFD_RATINGS[s.title].rating+' %</a>'
+        : '')+
     '</div>'+ratingBlockHtml(s)+nextHtml+'</div>';
   document.querySelectorAll("[data-next]").forEach(function(el){
     el.addEventListener("click", function(){ openDetail(+el.getAttribute("data-next")); });
