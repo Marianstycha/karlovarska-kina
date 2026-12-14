@@ -1663,7 +1663,7 @@
   </div>
 </div>
 
-<!-- Promo popup (jako v Android appce: po vstupu max. jedna reklama, každá nejvýš 1× denně) -->
+<!-- Promo popup (jako v Android appce: po každém vstupu přesně jedna reklama — Marianovo rozhodnutí) -->
 <div class="modal" id="promo-dialog" hidden>
   <div class="modal-card promo-card" role="dialog" aria-modal="true" aria-labelledby="promo-title">
     <button class="dialog-close" type="button" data-close aria-label="Zavřít nabídku">✕</button>
@@ -3791,9 +3791,10 @@ if (document.documentElement.classList.contains("qr-install")){
 
 /* ================= Promo popup (zrcadlí Android appku) =================
    Prioritní seznam: časově omezené akční promo je první a má přednost.
-   Po vstupu do appky se ukáže nejvýš jedna reklama; každé promo nejvýš
-   1× za kalendářní den (localStorage). Obsah promo zůstává česky,
-   stejně jako v Androidu. */
+   Při KAŽDÉM vstupu do appky se ukáže přesně jedna reklama — první
+   aktivní promo ze seznamu (Marianovo výslovné rozhodnutí 2026-12-14:
+   „Musí při každém spuštění app"). Žádný denní limit. Obsah promo
+   zůstává česky, stejně jako v Androidu. */
 var PROMOS = [
   { id: "ucc-2026-12-26", badge: "STAND-UP · 26. 12.", title: "Underground Comedy Club",
     text: "Anna Bednářová · Tomáš Plhoň · Jiří Charvát\nKino Drahomíra · 20:00",
@@ -3807,23 +3808,14 @@ var PROMOS = [
     startsAt: 0, endsAt: 0 }
 ];
 var promoChecked = false;
-function promoToday(){
-  var d = new Date();
-  function p(n){ return (n < 10 ? "0" : "") + n; }
-  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
-}
 function maybeShowPromo(){
   if (promoChecked) return;
   promoChecked = true;
-  var now = Date.now(), today = promoToday();
+  var now = Date.now();
   for (var i = 0; i < PROMOS.length; i++){
     var promo = PROMOS[i];
     if (promo.startsAt && now < promo.startsAt) continue;
     if (promo.endsAt && now > promo.endsAt) continue;
-    var seen = null;
-    try { seen = window.localStorage.getItem("kk-promo-last-" + promo.id); } catch (e) {}
-    if (seen === today) continue;
-    try { window.localStorage.setItem("kk-promo-last-" + promo.id, today); } catch (e) {}
     showPromo(promo);
     return;
   }
@@ -3874,6 +3866,7 @@ function showPromo(promo){
     intro.style.display = "";
     intro.scrollTop = 0;
     document.body.classList.add("intro-open");
+    promoChecked = false; /* nový vstup = promo se ukáže znovu */
     document.getElementById("btn-enter").focus();
   });
 })();
