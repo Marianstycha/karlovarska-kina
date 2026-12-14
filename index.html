@@ -735,6 +735,9 @@
     padding:11px 20px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
     min-height:52px; background:var(--surface2)}
   .btn-ghost:hover{background:var(--surface3)}
+  /* v22: Sdílet má modré pozadí, aby vyniklo (požadavek Mariana). */
+  .btn-share{background:#2563eb; border-color:#2563eb; color:#fff}
+  .btn-share:hover{background:#1d4ed8}
   footer{margin-top:52px; background:#0b0b0f; border-top:1px solid var(--line);
     color:var(--muted); padding:34px 0 42px}
   @media (max-width:899px){ footer{padding-bottom:calc(108px + var(--bottom-pad))} }
@@ -2994,7 +2997,7 @@ function openDetail(id){
         ? '<a class="btn-dark" href="'+esc(s.ticketUrl)+'" target="_blank" rel="noopener" data-ticket>ZAKOUPIT VSTUPENKY</a>'
         : '<span class="btn-dark" aria-disabled="true">Vstupenky na pokladně kina</span>')+
       '<a class="btn-ghost" href="'+c.map+'" target="_blank" rel="noopener">Mapa a cesta</a>'+
-      '<button type="button" class="btn-ghost" data-share>'+esc(t("Sdílet"))+'</button>'+
+      '<button type="button" class="btn-ghost btn-share" data-share>'+esc(t("Sdílet"))+'</button>'+
     '</div>'+ratingBlockHtml(s)+nextHtml+'</div>';
   document.querySelectorAll("[data-next]").forEach(function(el){
     el.addEventListener("click", function(){ openDetail(+el.getAttribute("data-next")); });
