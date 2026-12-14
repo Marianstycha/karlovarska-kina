@@ -269,6 +269,19 @@
     background:rgba(255,255,255,.13); backdrop-filter:blur(8px); color:#fff; font-weight:800;
     border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:14px 15px; min-height:58px}
   .btn-detail:hover{background:rgba(255,255,255,.22)}
+  /* v33: velké filmové karty — kruhové tlačítko traileru přes plakát
+     (jen u filmů se skutečným trailerUrl) a modré Sdílet v řadě akcí. */
+  .hero-play{position:absolute; left:18px; top:44%; transform:translateY(-50%); z-index:3;
+    width:58px; height:58px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(8,8,12,.55); border:1.5px solid rgba(255,255,255,.75); color:#fff;
+    backdrop-filter:blur(4px); text-decoration:none}
+  .hero-play:hover{background:rgba(8,8,12,.85)}
+  .hero-play svg{margin-left:3px}
+  .btn-share-card{flex:none; display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:#2563eb; color:#fff; font-family:"Archivo","Manrope",sans-serif; font-weight:800;
+    letter-spacing:.02em; font-size:.94rem; border:0; border-radius:16px; padding:16px 18px;
+    min-height:58px; cursor:pointer; box-shadow:0 12px 26px rgba(37,99,235,.38)}
+  .btn-share-card:hover{background:#1d4ed8}
   .ua-flag{display:inline-flex; align-items:center; gap:7px; margin-top:9px; font-weight:700; font-size:.9rem; color:#ffd94d}
   .ua-flag .ua{width:26px; height:18px; border-radius:4px; overflow:hidden; flex:none;
     border:1px solid rgba(255,255,255,.35); display:inline-block}
@@ -2502,30 +2515,27 @@ function renderProgrammeVerified(){
 }
 
 /* ================= Karty projekcí ================= */
+/* v33: i seznamové karty (celý program, kalendář, kulturní akce, Bio
+   senior, Připravujeme) jsou teď VELKÉ filmové karty jako hlavní feed —
+   plakát přes celou kartu, přechod dole, velký název, žánr jen z dat,
+   tlačítko traileru jen při skutečném trailerUrl, modré Sdílet a velké
+   Koupit vstupenky na přesnou projekci. Jedna karta = jedna projekce. */
 function screeningCard(s){
   var c = CINEMAS[s.cinema];
-  var meta = "";
-  if (s.version) meta += "<span>"+esc(s.version)+"</span>";
-  if (isCultural(s)) meta += '<span class="culture-badge">Kulturní akce</span>';
-  else if (s.note) meta += "<span>"+esc(s.note)+"</span>";
-  if (isSenior(s)) meta += '<span class="senior-badge">Bio senior</span>';
-  if (isKids(s) && /Děti v kině/.test(s.note || "")) meta += '<span class="dabing-badge">Děti v kině</span>';
-  var ua = s.special
-    ? '<span class="ua-flag"><span class="ua" aria-hidden="true"><i></i><i></i></span>Promítání v ukrajinštině · Показ українською</span>'
-    : "";
-  var csfd = csfdBadgeHtml(s.title);
-  return '<article class="screening'+(s.special?" special":"")+'" data-detail="'+s.id+'" tabindex="0" role="button" '+
+  var d = parseDate(s.date);
+  return '<article class="hero-card film-card" data-card data-detail="'+s.id+'" tabindex="0" role="button" '+
     'aria-label="Detail: '+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+' v '+esc(s.time)+'">'+
-    posterHtml(s.title)+
-    '<div class="body"><div class="time-row"><span class="t">'+esc(s.time)+'</span>'+
-    '<span class="cinema-tag '+(s.cinema==="drahomira"?"d":"c")+'">'+esc(c.name)+'</span></div>'+
+    artHtml(s, false)+
+    trailerPlayHtml(s)+
+    '<div class="hero-top"><span class="hero-cinema"><span class="cdot '+(s.cinema==="drahomira"?"d":"c")+'"></span>'+esc(c.name)+'</span>'+
+    '<span class="hero-time"><span class="t">'+esc(s.time)+'</span><span class="d">'+esc(fmtShort(s.date))+'</span></span></div>'+
+    '<div class="hero-body">'+
+    '<div class="hero-badges">'+badgesFor(s)+'</div>'+
     '<h3>'+esc(s.title)+'</h3>'+
-    ((meta || csfd) ? '<div class="meta">'+meta+csfd+'</div>' : '') + ua +
-    (s.ticketUrl
-      ? '<a class="ticket-btn" href="'+esc(s.ticketUrl)+'" target="_blank" rel="noopener" data-ticket '+
-        'aria-label="Zakoupit vstupenky na '+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+' v '+esc(s.time)+'">Zakoupit vstupenky '
-      : '<span class="ticket-btn ticket-none">Vstupenky na pokladně')+
-    (s.ticketUrl ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>' : '</span>')+
+    '<p class="hero-meta-line">'+metaLineFor(s)+'</p>'+
+    '<p class="hero-meta">'+esc(DOW[d.getDay()].charAt(0).toUpperCase()+DOW[d.getDay()].slice(1))+" "+d.getDate()+". "+MONTHS[d.getMonth()]+' · '+esc(c.address.split(",")[0])+', Karlovy Vary</p>'+
+    '<div class="hero-ua">'+uaHtml(s)+'</div>'+
+    '<div class="hero-actions">'+actionsHtml(s)+'</div>'+
     '</div></article>';
 }
 
@@ -2545,8 +2555,48 @@ function badgesFor(s){
   return badges;
 }
 function metaLineFor(s){
-  /* Jen údaje, které v oficiálních datech opravdu jsou: formát • verze. */
-  return s.version ? esc(s.version).replace(/,\s*/g, " • ") : "";
+  /* Jen údaje, které v oficiálních datech opravdu jsou: žánr • formát/verze.
+     Žánr vede řádek (v33) a bere se z dat projekce, případně z FILM_DETAILS
+     podle názvu filmu — stejně jako v detailu. Chybí-li, řádek ho vynechá. */
+  var fd = (typeof FILM_DETAILS !== "undefined" && FILM_DETAILS[s.title]) || {};
+  var g = s.genres || fd.genres || "";
+  if (Array.isArray(g)) g = g.join(", ");
+  var parts = [];
+  if (g) parts.push(esc(g));
+  if (s.version) parts.push(esc(s.version).replace(/,\s*/g, " • "));
+  return parts.join(" • ");
+}
+/* Skutečný odkaz na trailer: z dat projekce, jinak z FILM_DETAILS.
+   Prázdný řetězec = film trailer v datech nemá a tlačítko se neukáže. */
+function trailerUrlFor(s){
+  var fd = (typeof FILM_DETAILS !== "undefined" && FILM_DETAILS[s.title]) || {};
+  return s.trailerUrl || fd.trailerUrl || "";
+}
+/* v33: kruhové tlačítko ▶ přes plakát — jen když data nesou skutečné trailerUrl. */
+function trailerPlayHtml(s){
+  var url = trailerUrlFor(s);
+  if (!url) return "";
+  return '<a class="hero-play" data-trailer href="'+esc(url)+'" target="_blank" rel="noopener" '+
+    'aria-label="'+esc(t("Přehrát trailer"))+': '+esc(s.title)+'">'+
+    '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></a>';
+}
+/* v33: modré tlačítko Sdílet do řady akcí velké karty (v22 styl). */
+function shareBtnHtml(s){
+  return '<button type="button" class="btn-share-card" data-share-card="'+s.id+'" '+
+    'aria-label="'+esc(t("Sdílet"))+': '+esc(s.title)+'">'+esc(t("Sdílet"))+'</button>';
+}
+/* Řada akcí velké karty: velké Koupit vstupenky + modré Sdílet. */
+function actionsHtml(s){
+  return buyButtonHtml(s) + shareBtnHtml(s);
+}
+function bindShareButtons(root){
+  root.querySelectorAll("[data-share-card]").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var x = SCREENINGS[+btn.getAttribute("data-share-card")]; if (!x) return;
+      shareScreening(x, btn);
+    });
+  });
 }
 function uaHtml(s){
   return s.special
@@ -2572,6 +2622,7 @@ function immersiveCard(group, idx){
   }).join("");
   return '<article class="hero-card" data-card data-detail="'+s.id+'" aria-label="'+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+'">'+
     artHtml(s, idx < 2)+
+    trailerPlayHtml(s)+
     '<div class="hero-top"><span class="hero-cinema"><span class="cdot '+(s.cinema==="drahomira"?"d":"c")+'"></span>'+esc(c.name)+'</span></div>'+
     '<div class="hero-body">'+
     '<div class="hero-badges" data-card-badges>'+badgesFor(s)+'</div>'+
@@ -2580,7 +2631,7 @@ function immersiveCard(group, idx){
     '<p class="hero-meta">'+esc(DOW[d.getDay()].charAt(0).toUpperCase()+DOW[d.getDay()].slice(1))+" "+d.getDate()+". "+MONTHS[d.getMonth()]+' · '+esc(c.address.split(",")[0])+', Karlovy Vary</p>'+
     '<div class="hero-ua" data-card-ua>'+uaHtml(s)+'</div>'+
     '<div class="hero-times" role="group" aria-label="Časy projekce: '+esc(s.title)+'">'+chips+'</div>'+
-    '<div class="hero-actions" data-card-actions>'+buyButtonHtml(s)+'</div>'+
+    '<div class="hero-actions" data-card-actions>'+actionsHtml(s)+'</div>'+
     '</div></article>';
 }
 function bindTimeChips(root){
@@ -2597,20 +2648,27 @@ function bindTimeChips(root){
       card.querySelector("[data-card-badges]").innerHTML = badgesFor(x);
       card.querySelector("[data-card-meta]").innerHTML = metaLineFor(x);
       card.querySelector("[data-card-ua]").innerHTML = uaHtml(x);
-      card.querySelector("[data-card-actions]").innerHTML = buyButtonHtml(x);
+      card.querySelector("[data-card-actions]").innerHTML = actionsHtml(x);
+      bindShareButtons(card);
     });
   });
 }
 function bindCards(root){
+  bindShareButtons(root);
   root.querySelectorAll("[data-detail]").forEach(function(el){
     el.addEventListener("click", function(e){
       if (e.target.closest("[data-ticket]")) return;
       if (e.target.closest("[data-csfd]")) return;
       if (e.target.closest("[data-time-chip]")) return;
+      if (e.target.closest("[data-trailer]")) return;
+      if (e.target.closest("[data-share-card]")) return;
       openDetail(+el.getAttribute("data-detail"));
     });
     if (el.getAttribute("role") === "button"){
       el.addEventListener("keydown", function(e){
+        /* Jen když je zaměřená samotná karta — vnitřní ovládací prvky
+           (Sdílet, časy, vstupenky, trailer) si Enter/mezerník řeší samy. */
+        if (e.target !== el) return;
         if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openDetail(+el.getAttribute("data-detail")); }
       });
     }
@@ -2995,7 +3053,7 @@ var I18N_EN = {
   "Mapa a cesta":"Map & directions","Navigace":"Directions","Další časy tohoto titulu":"More times for this title",
   "Sdílet":"Share","Vstupenky:":"Tickets:","Zkopírováno ✓":"Copied ✓",
   "Mrkni na celý program obou kin:":"See the full programme of both cinemas:",
-  "Trailer":"Trailer","Vyhledat trailer na YouTube":"Search for the trailer on YouTube",
+  "Trailer":"Trailer","Přehrát trailer":"Play the trailer","Vyhledat trailer na YouTube":"Search for the trailer on YouTube",
   "Vaše hodnocení":"Your rating","Vaše hodnocení:":"Your rating:",
   "Průměr diváků":"Audience average","hodnocení":"ratings",
   "Režie":"Director","Hrají":"Cast","Žánr":"Genre","Délka":"Running time","Přístupnost":"Age rating",
