@@ -936,6 +936,40 @@
   .install-done{margin-top:18px; border-radius:16px; padding:16px 18px; font-weight:700;
     background:rgba(46,204,113,.12); border:1px solid rgba(46,204,113,.4); color:#d9f7e5}
   .install-done strong{color:#fff}
+  /* ---------- iOS: spodní karta a plovoucí tlačítko „Přidat na plochu" ---------- */
+  .ios-install-pill{position:fixed; right:14px; bottom:calc(94px + var(--bottom-pad)); z-index:60;
+    border:0; border-radius:999px; color:#fff; font-weight:800; font-size:.98rem;
+    background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep));
+    padding:13px 20px; min-height:50px; display:inline-flex; align-items:center; gap:8px;
+    box-shadow:0 14px 32px rgba(232,17,45,.45); animation:modal-in .24s ease both}
+  .ios-install-pill:hover{filter:brightness(1.1)}
+  .ios-install-card{position:fixed; left:12px; right:12px; bottom:calc(92px + var(--bottom-pad));
+    z-index:61; max-width:560px; margin:0 auto; background:#14141b; color:var(--ink);
+    border:1px solid var(--line-strong); border-radius:22px; box-shadow:var(--shadow);
+    padding:20px; animation:modal-in .24s ease both}
+  @media (min-width:900px){
+    .ios-install-pill{bottom:calc(22px + var(--bottom-pad))}
+    .ios-install-card{bottom:calc(20px + var(--bottom-pad))}
+  }
+  .ios-card-close{position:absolute; top:10px; right:10px; width:40px; height:40px; min-height:40px;
+    border-radius:50%; border:1px solid var(--line); background:rgba(20,20,27,.85);
+    font-size:.95rem; font-weight:700; display:grid; place-items:center; padding:0; color:var(--ink)}
+  .ios-card-close:hover{background:var(--surface3)}
+  .ios-card-head{display:flex; gap:14px; align-items:center; margin:0 40px 4px 0}
+  .ios-card-head img{width:56px; height:56px; border-radius:15px; flex:none; background:#fff;
+    box-shadow:0 10px 24px rgba(0,0,0,.5)}
+  .ios-card-head h3{margin:0 0 2px; font-family:"Archivo","Manrope",sans-serif; font-size:1.22rem;
+    font-weight:800; letter-spacing:-.01em}
+  .ios-card-head p{margin:0; color:var(--muted); font-weight:600; font-size:.95rem; line-height:1.4}
+  .ios-card-steps{margin:16px 0 4px}
+  .ios-card-note{margin:14px 0 0; border-radius:14px; padding:12px 14px; font-weight:700; font-size:.95rem;
+    background:rgba(46,204,113,.12); border:1px solid rgba(46,204,113,.4); color:#d9f7e5}
+  .ios-card-note strong{color:#fff}
+  .ios-card-more{margin-top:12px; width:100%; border:1px solid var(--line-strong); border-radius:14px;
+    background:var(--surface2); color:var(--ink); font-weight:800; padding:13px 16px; min-height:50px}
+  .ios-card-more:hover{background:var(--surface3)}
+  html.standalone .ios-install-pill,
+  html.standalone .ios-install-card{display:none !important}
   @media (max-width:560px){
     .dialog-body{padding:22px 18px}
     .install-hero img{width:60px; height:60px; border-radius:15px}
@@ -1846,6 +1880,27 @@
 </div>
 
 <!-- Instalace do mobilu -->
+<!-- iOS (Safari, mimo standalone): plovoucí tlačítko a spodní karta „Přidat na plochu".
+     Viditelnost řídí skript u instalace; v standalone režimu je CSS vždy skryje. -->
+<button class="ios-install-pill" id="ios-install-pill" type="button" hidden>📲 Stáhnout appku</button>
+<div class="ios-install-card" id="ios-install-card" hidden role="dialog" aria-label="Návod: přidání appky kin na plochu iPhonu">
+  <button class="ios-card-close" id="ios-install-close" type="button" aria-label="Zavřít návod">✕</button>
+  <div class="ios-card-head">
+    <img src="assets/icon-192.png" alt="" />
+    <div>
+      <h3>Appka kin na ploše iPhonu</h3>
+      <p>Zdarma, bez App Store a bez registrace – stačí 3 kroky v Safari:</p>
+    </div>
+  </div>
+  <ol class="big-steps ios-card-steps">
+    <li><span class="step-num">1</span><span class="step-text">Klepněte na ikonu <strong>Sdílet</strong><small>dole v panelu Safari – čtverec se šipkou nahoru</small></span><span class="step-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg></span></li>
+    <li><span class="step-num">2</span><span class="step-text">Zvolte <strong>„Přidat na plochu“</strong><small>nabídku případně posuňte dolů</small></span><span class="step-icon" aria-hidden="true">＋</span></li>
+    <li><span class="step-num">3</span><span class="step-text">Potvrďte <strong>„Přidat“</strong><small>vpravo nahoře – a je hotovo</small></span><span class="step-icon" aria-hidden="true">✓</span></li>
+  </ol>
+  <p class="ios-card-note"><strong>Po přidání</strong> se na ploše iPhonu objeví ikona „Kino Čas &amp; Kino Drahomíra“ a appka se pak otevírá jako běžná aplikace.</p>
+  <button class="ios-card-more" id="ios-install-more" type="button">Podrobný návod a kopie odkazu</button>
+</div>
+
 <div class="modal" id="install-dialog" hidden>
   <div class="modal-card install-card" role="dialog" aria-modal="true" aria-labelledby="install-title">
   <button class="dialog-close" type="button" data-close aria-label="Zavřít návod">✕</button>
@@ -3947,14 +4002,64 @@ document.querySelectorAll("[data-goto-view]").forEach(function(el){
   });
 });
 
-/* QR režim (?install=1): hned otevřít návod ke stažení */
+/* QR režim (?install=1): hned otevřít návod ke stažení.
+   Výjimka: iPhone v Safari – tam místo velkého modálu rozhodí přehledná
+   spodní karta (modul níže); modál se pro tento případ vůbec neotevírá. */
 if (document.documentElement.classList.contains("qr-install")){
   var qrNote = document.getElementById("qr-note");
   if (qrNote) qrNote.hidden = false;
   window.setTimeout(function(){
-    if (!installDone && !isStandalone()) openInstallSheet();
+    if (installDone || isStandalone()) return;
+    var ctx = installContext();
+    if (ctx.isIOS && ctx.isSafari && !ctx.inAppName && !ctx.framed && window.__showIosInstallCard) return;
+    openInstallSheet();
   }, 450);
 }
+
+/* ================= iOS: spodní karta „Přidat na plochu" =================
+   Jen iPhone/iPad v Safari, mimo standalone, mimo cizí aplikace a iframe.
+   Z QR kódu (?install=1) se karta ukáže sama a výrazně; při běžné návštěvě
+   zůstává menší trvalá nápověda – plovoucí tlačítko „📲 Stáhnout appku",
+   které kartu otevře. Zavření karty (✕) se pamatuje: do 24 hodin se karta
+   sama znovu nevyskakuje, zůstane jen tlačítko. V standalone režimu
+   (appka už je na ploše) se karta ani tlačítko nikdy neukážou. */
+(function(){
+  var card = document.getElementById("ios-install-card");
+  var pill = document.getElementById("ios-install-pill");
+  if (!card || !pill) return;
+  var ctx = installContext();
+  var eligible = ctx.isIOS && ctx.isSafari && !ctx.inAppName && !ctx.framed &&
+    !isStandalone() && !installDone;
+  if (!eligible) return;
+
+  var dismissedAt = 0;
+  try { dismissedAt = parseInt(window.localStorage.getItem("kk-ios-install-dismissed") || "0", 10) || 0; } catch (e) {}
+
+  function showCard(){ card.hidden = false; pill.hidden = true; }
+  function showPill(){ card.hidden = true; pill.hidden = false; }
+  window.__showIosInstallCard = showCard;
+
+  pill.addEventListener("click", showCard);
+  document.getElementById("ios-install-close").addEventListener("click", function(){
+    try { window.localStorage.setItem("kk-ios-install-dismissed", String(Date.now())); } catch (e) {}
+    showPill();
+  });
+  document.getElementById("ios-install-more").addEventListener("click", function(){
+    card.hidden = true;
+    openInstallSheet();
+    pill.hidden = false;
+  });
+
+  if (document.documentElement.classList.contains("qr-install")){
+    if (dismissedAt && (Date.now() - dismissedAt < 24 * 3600 * 1000)){
+      showPill();
+    } else {
+      window.setTimeout(showCard, 600);
+    }
+  } else {
+    showPill();
+  }
+})();
 
 /* ================= Promo popup (zrcadlí Android appku) =================
    Prioritní seznam: časově omezené akční promo je první a má přednost.
