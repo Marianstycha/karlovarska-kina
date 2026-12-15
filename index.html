@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "49";
+  window.APP_BUILD = "50";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -1565,188 +1565,26 @@
       <div class="cal-legend">
         <span><i style="background:var(--accent-bright)"></i>Kino Drahomíra</span>
         <span><i style="background:var(--gold)"></i>Kino Čas</span>
-        <span>Číslo u teček = počet projekcí</span>
       </div>
     </div>
 
-    <!-- v30: Film dne — zvýrazněná karta jedné skutečné dnešní projekce
-         (nebo nejbližšího hracího dne), hned pod datovým pruhem. -->
-    <div class="film-dne" id="film-dne" hidden></div>
-    <!-- build 48: vstupní karta KinoGuru odstraněna — KinoGuru je jen
-         v dolní liště vedle Programu (Marian: „chci ho jen v tom
-         spodním menu"). -->
-
-    <div class="feed-head">
-      <h2 id="feed-title">Dnes v kinech</h2>
-      <p id="feed-sub"></p>
-    </div>
-    <span class="verified"><span class="dot" aria-hidden="true"></span><span id="programme-verified">Program ověřen 14. 12. 2026 ve 14:14 · akce do 25. 4. 2027</span></span>
-    <button class="programme-refresh" type="button" data-refresh-programme title="Načte nejnovější zveřejněnou verzi programu">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/></svg>
-      Obnovit program
-    </button>
     <div class="feed" id="feed-list"></div>
 
-    <div class="home-sec" aria-label="Kulturní akce">
-      <div class="home-sec-head"><h2>Kulturní akce</h2><p>Stand-up, divadlo, koncerty, LiStOVáNí a další živé akce obou kin.</p></div>
-      <div class="culture-grid" id="culture-list"></div>
-      <button class="cat-btn culture-all" type="button" data-category-jump="kulturni">Zobrazit všechny kulturní akce</button>
-    </div>
+  </section>
 
-    <div class="offer">
-      <button class="offer-card" type="button" data-goto-view="vouchery" aria-label="Naše vouchery: Popcorn menu, 3 litry popcornu a nápoj za 100 Kč. Otevřít voucher">
-        <div class="offer-icon" aria-hidden="true">
-          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 26h24l-3.2 30H17.2L14 26Z"/>
-            <path d="M22 26l1.6 30M30 26l-.8 30"/>
-            <circle cx="18" cy="20" r="6"/>
-            <circle cx="27" cy="15" r="7"/>
-            <circle cx="36" cy="20" r="6"/>
-            <path d="M44 30h12l-1.8 26h-8.4L44 30Z"/>
-            <path d="M52 30l4-14"/>
-            <path d="M44.6 38h10.8"/>
-          </svg>
-        </div>
-        <div class="offer-text">
-          <div class="offer-kicker">★ Naše vouchery · Akční nabídka</div>
-          <div class="offer-title">Popcorn menu</div>
-          <p class="offer-desc">3&nbsp;l popcorn + nápoj</p>
-          <div class="offer-action">Klepněte a ukažte voucher na pokladně ›</div>
-        </div>
-        <div class="offer-price"><span class="num">100</span><span class="cur">Kč</span></div>
-      </button>
+  <!-- build 50: samostatná obrazovka kategorií (Kulturní akce, Naše
+       topky, Bio senior, Děti v kině) — dřív čipy a naskládané sekce
+       v Programu, teď vlastní pohledy z vysouvacího menu. -->
+  <section class="view" id="view-kategorie" aria-label="Kategorie" hidden>
+    <div class="feed-head">
+      <h2 id="kategorie-title">Kulturní akce</h2>
     </div>
-
-    <div class="home-sec" aria-label="Náš partner Agentura VLNY">
-      <div class="vlny-hero">
-        <svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55 C150 15 300 95 450 55 S750 15 900 55 S1150 90 1200 60" fill="none" stroke="#38bdf8" stroke-width="3"/><path d="M0 75 C180 35 320 105 520 70 S860 30 1040 68 S1180 92 1200 78" fill="none" stroke="#a78bfa" stroke-width="3"/></svg>
-        <div class="vlny-hero-inner">
-          <div class="vlny-hero-head">
-            <img class="vlny-logo-tile" src="assets/logo-vlny.jpg" alt="Logo Agentury VLNY" width="60" height="60" />
-            <div class="vlny-hero-head-text">
-              <span class="vlny-kicker">Náš partner</span>
-              <h3>Agentura VLNY music agency</h3>
-            </div>
-          </div>
-          <p>Koncerty, stand-up, divadlo a velké open-air akce našeho partnera — v našich kinech i na dalších místech v regionu. Tlačítko Koupit vstupenky u každé akce vede rovnou na prodej vstupenek té akce; kde předprodej zatím neběží, najdete odkaz na info u partnera.</p>
-          <div class="vlny-actions">
-            <button class="btn-vlny" type="button" data-goto-view="vlny">Zobrazit všechny akce VLNY</button>
-            <a class="btn-vlny-ghost" href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener">vlny-musicag.cz</a>
-          </div>
-        </div>
-      </div>
-      <div class="vlny-home-list" id="vlny-home-list"></div>
-    </div>
-
-    <div class="home-sec" aria-label="Naše topky">
-      <div class="home-sec-head"><h2>Naše topky</h2><p>Filmy, na které se u nás nejvíc těšíme.</p></div>
-      <div class="topky-grid" id="topky-rail"></div>
-    </div>
-
-    <div class="cat-grid home-sec">
-      <div class="cat-panel senior">
-        <h2>Bio senior</h2>
-        <p class="cat-sub">Klidné projekce pro seniory. Velká písmena, jasné časy, žádný spěch.</p>
-        <div class="cards" id="senior-list"></div>
-        <button class="cat-btn" type="button" data-category-jump="senior">Zobrazit Bio senior v programu</button>
-      </div>
-      <div class="cat-panel kids">
-        <h2>Děti v kině</h2>
-        <p class="cat-sub">Rodinné filmy pro malé i velké diváky, většinou s českým dabingem.</p>
-        <div class="kids-grid" id="kids-grid"></div>
-        <button class="cat-btn" type="button" data-category-jump="kids">Zobrazit Děti v kině v programu</button>
-      </div>
-    </div>
-
-    <h2 class="section-title" id="program-title">Celý program kin</h2>
-    <p class="section-sub" id="program-sub">Nadcházející projekce a akce obou kin do 25. dubna 2027 — celý zveřejněný program včetně ledna, února, března a dubna. U každé projekce stačí kliknout na „Zakoupit vstupenky“ — otevře se přímo výběr sedadel pro daný termín.</p>
-    <div class="controls">
-      <div class="chips" role="group" aria-label="Filtr podle kina" id="program-chips">
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">Obě kina</button>
-        <button class="chip" type="button" data-filter="drahomira" aria-pressed="false"><span class="cdot d"></span>Kino Drahomíra</button>
-        <button class="chip" type="button" data-filter="cas" aria-pressed="false"><span class="cdot c"></span>Kino Čas</button>
-      </div>
-      <div class="chips" role="group" aria-label="Filtr podle kategorie" id="category-chips">
-        <button class="chip" type="button" data-category="all" aria-pressed="true">Vše</button>
-        <button class="chip" type="button" data-category="kulturni" aria-pressed="false">Kulturní akce</button>
-        <button class="chip" type="button" data-category="topky" aria-pressed="false">Naše topky</button>
-        <button class="chip" type="button" data-category="senior" aria-pressed="false">Bio senior</button>
-        <button class="chip" type="button" data-category="kids" aria-pressed="false">Děti v kině</button>
-        <button class="chip" type="button" data-goto-view="pripravujeme" aria-label="Otevřít sekci Připravujeme – premiéry, které teprve dorazí">Připravujeme ›</button>
-        <button class="chip vlny-chip" type="button" data-goto-view="vlny" aria-label="Otevřít akce partnera Agentura VLNY">Partner • VLNY ›</button>
-      </div>
-      <div class="search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="search" type="search" placeholder="Hledat film nebo akci…" aria-label="Hledat film nebo akci" autocomplete="off" />
-      </div>
-    </div>
-    <div id="program-list"></div>
-
-    <div class="cinemas">
-      <article class="cinema-card">
-        <span class="logo-plate drahomira"><img src="assets/logo-drahomira.png" alt="Kino Drahomíra — FilmCafé, Galerie" style="height:42px" /></span>
-        <h3>Kino Drahomíra</h3>
-        <p>Vítězná 50, Karlovy Vary</p>
-        <div class="cinema-contact">
-          <a href="tel:+420353222963"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>+420 353 222 963</a>
-          <a href="mailto:kulturakinodrahomira@gmail.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>kulturakinodrahomira@gmail.com</a>
-        </div>
-        <div class="cinema-actions">
-          <a class="btn-dark" href="https://www.kinodrahomira.cz/" target="_blank" rel="noopener">Oficiální web · kinodrahomira.cz</a>
-          <a class="btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kino+Drahom%C3%ADra+V%C3%ADt%C4%9Bzn%C3%A1+50+Karlovy+Vary" target="_blank" rel="noopener">Navigace</a>
-        </div>
-        <div class="social-row" aria-label="Sociální sítě Kina Drahomíra">
-          <a class="social-link" href="https://www.facebook.com/filmcafedrahomira" target="_blank" rel="noopener" aria-label="Facebook Kina Drahomíra"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>Facebook</a>
-          <a class="social-link" href="https://www.instagram.com/kino_drahomira/" target="_blank" rel="noopener" aria-label="Instagram Kina Drahomíra"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>Instagram</a>
-        </div>
-      </article>
-      <article class="cinema-card">
-        <span class="logo-plate cas"><img src="assets/logo-cas.png" alt="Kino Čas Karlovy Vary" style="height:54px" /></span>
-        <h3>Kino Čas</h3>
-        <p>T. G. Masaryka 541/3, 360 01 Karlovy Vary</p>
-        <div class="cinema-contact">
-          <a href="tel:+420721096798"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>+420 721 096 798</a>
-          <a href="mailto:kinocaskv@gmail.com"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>kinocaskv@gmail.com</a>
-        </div>
-        <div class="cinema-actions">
-          <a class="btn-dark" href="https://www.kinocas.eu/" target="_blank" rel="noopener">Oficiální web · kinocas.eu</a>
-          <a class="btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kino+%C4%8Cas+T.+G.+Masaryka+541%2F3+Karlovy+Vary" target="_blank" rel="noopener">Navigace</a>
-        </div>
-        <div class="social-row" aria-label="Sociální sítě Kina Čas">
-          <a class="social-link" href="https://www.facebook.com/people/Kino-%C4%8CAS/61590852985670" target="_blank" rel="noopener" aria-label="Facebook Kina Čas"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>Facebook</a>
-          <a class="social-link" href="https://www.instagram.com/kino.cas/" target="_blank" rel="noopener" aria-label="Instagram Kina Čas"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg>Instagram</a>
-        </div>
-      </article>
-    </div>
-
-    <!-- v21: Partneři kina — decentní proužek log na konci Programu -->
-    <div class="partners-strip" aria-label="Partneři kina">
-      <h3 class="partners-title">Partneři kina</h3>
-      <div class="partners-row">
-        <a class="partner-tile" href="https://www.karlovyvary.cz/" target="_blank" rel="noopener">
-          <span class="partner-plate"><img src="assets/partner-mesto.png" alt="Logo: Město Karlovy Vary" loading="lazy" /></span>
-          <span class="partner-name">Město Karlovy Vary</span>
-        </a>
-        <a class="partner-tile" href="https://www.kr-karlovarsky.cz/" target="_blank" rel="noopener">
-          <span class="partner-plate"><img src="assets/partner-kraj.png" alt="Logo: Karlovarský kraj" loading="lazy" /></span>
-          <span class="partner-name">Karlovarský kraj</span>
-        </a>
-        <a class="partner-tile" href="https://www.rozhlas.cz/" target="_blank" rel="noopener">
-          <span class="partner-plate"><img src="assets/partner-rozhlas.png" alt="Logo: Český rozhlas Karlovy Vary" loading="lazy" /></span>
-          <span class="partner-name">Český rozhlas Karlovy Vary</span>
-        </a>
-        <a class="partner-tile" href="https://www.nadace-karlovyvary.cz/" target="_blank" rel="noopener">
-          <span class="partner-plate"><img src="assets/partner-nadace.png" alt="Logo: Nadace města Karlovy Vary" loading="lazy" /></span>
-          <span class="partner-name">Nadace města Karlovy Vary</span>
-        </a>
-      </div>
-    </div>
+    <div id="kategorie-list"></div>
   </section>
 
   <!-- ============ KALENDÁŘ ============ -->
   <section class="view" id="view-kalendar" aria-label="Kalendář akcí" hidden>
     <h2 class="section-title">Kalendář</h2>
-    <p class="section-sub">Klikněte na datum a hned uvidíte, co se ten den hraje v obou kinech. Tečky v kalendáři ukazují, ve kterém kině se promítá.</p>
     <div class="controls">
       <div class="chips" role="group" aria-label="Filtr kalendáře podle kina" id="cal-chips">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">Obě kina</button>
@@ -1788,7 +1626,6 @@
             <h2>Agentura VLNY<br />music agency</h2>
           </div>
         </div>
-        <p>Partnerské akce Agentury VLNY od prosince 2026 do srpna 2027. Některé se konají přímo v Kino Čas a Kino Drahomíra, další v Lidovém domě, Amfiteátru Loket a na dalších místech — u každé akce je místo jasně uvedené.</p>
         <div class="vlny-actions">
           <a class="btn-vlny" href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener">Web Agentury VLNY</a>
           <a class="btn-vlny-ghost" href="mailto:agenturavlny@seznam.cz">agenturavlny@seznam.cz</a>
@@ -1804,13 +1641,12 @@
     </div>
     <p class="agenda-sub" id="vlny-count" aria-live="polite"></p>
     <div class="vlny-grid" id="vlny-list"></div>
-    <p class="vlny-note">Akce ověřeny 13. 12. 2026 na <a href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener">vlny-musicag.cz</a>. Vstupenky, případné změny termínů a informace k partnerským akcím řeší Agentura VLNY.</p>
+    <p class="vlny-note">Vstupenky a změny termínů řeší <a href="https://www.vlny-musicag.cz/" target="_blank" rel="noopener">Agentura VLNY</a>.</p>
   </section>
 
   <!-- ============ PŘIPRAVUJEME (v30) ============ -->
   <section class="view" id="view-pripravujeme" aria-label="Připravujeme" hidden>
     <h2 class="section-title">Připravujeme</h2>
-    <p class="section-sub">Premiéry a filmové novinky, které teprve dorazí do obou kin. U každé najdeš první termín v každém kině a rovnou i vstupenky na první projekci.</p>
     <div id="pripravujeme-list"></div>
   </section>
 
@@ -1835,7 +1671,6 @@
 
   <section class="view" id="view-vouchery" aria-label="Naše vouchery" hidden>
     <h2 class="section-title">Naše vouchery</h2>
-    <p class="section-sub">Akční nabídka Kina Drahomíra a Kina Čas. Voucher stačí ukázat v appce.</p>
 
     <article class="voucher-hero" aria-label="Voucher Popcorn menu: 3 litry popcornu a nápoj za 100 Kč">
       <div class="voucher-top">
@@ -1923,14 +1758,13 @@
   <!-- ============ SOUTĚŽE ============ -->
   <section class="view" id="view-souteze" aria-label="Soutěže" hidden>
     <h2 class="section-title">Soutěže</h2>
-    <p class="section-sub">Když vyhlásíme soutěž o vstupenky nebo filmové zážitky, najdete ji tady.</p>
     <div id="comp-list"></div>
   </section>
 
   <!-- ============ VĚRNOSTNÍ KARTIČKA ============ -->
   <section class="view" id="view-karticka" aria-label="Věrnostní kartička" hidden>
     <h2 class="section-title">Věrnostní kartička</h2>
-    <p class="section-sub">Jedna kartička pro obě kina — razítka z Kina Drahomíra i Kina Čas se sčítají na jedné kartičce a vstup zdarma platí v obou kinech.</p>
+    <p class="section-sub">Jedna pro obě kina · 9 razítek = vstup zdarma</p>
 
     <article class="loyalty-card" aria-label="Věrnostní kartička pro obě kina">
       <div class="loyalty-head">
@@ -2027,7 +1861,7 @@
   <!-- ============ PERMANENTKA ============ -->
   <section class="view" id="view-permanentka" aria-label="Permanentka" hidden>
     <h2 class="section-title">Permanentka</h2>
-    <p class="section-sub">Zlatá permanentka karlovarských kin — platí v obou kinech bez časového omezení. Má ji jen registrovaný návštěvník a aktivuje se po zaplacení na pokladně.</p>
+    <p class="section-sub">Platí v obou kinech · bez časového omezení</p>
 
     <article class="pass-card" id="pass-card" aria-label="Zlatá permanentka pro obě kina" hidden>
       <div class="voucher-logos">
@@ -2095,7 +1929,7 @@
         <p>10 vstupů do obou kin, nejvýhodnější cena za vstup. A při 5. návštěvě popcorn zdarma. 🍿</p>
       </article>
     </div>
-    <p class="section-sub" style="margin-top:14px">K zakoupení na pokladně v Kině Drahomíra i v Kině Čas — nejdřív se zaregistruj výše, na pokladně ukaž kód permanentky, zaplať a pokladní ti ji aktivuje.</p>
+    <p class="section-sub" style="margin-top:14px">K zakoupení na pokladně obou kin · ukaž kód, zaplať, pokladní aktivuje</p>
 
     <div class="card-rules">
       <h3>Jak permanentka funguje</h3>
@@ -2156,6 +1990,10 @@
   <nav class="drawer-list">
     <button class="drawer-item" type="button" data-nav="moje" data-view="program" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Program</span></button>
     <button class="drawer-item" type="button" data-nav="kalendar" data-view="kalendar" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Kalendář</span></button>
+    <button class="drawer-item" type="button" data-nav="kat-kulturni" data-category-view="kulturni" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 14.2c1.1 1.3 2.3 2 3.7 2s2.6-.7 3.7-2"/><circle cx="9.2" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10" r=".6" fill="currentColor" stroke="none"/></svg><span>Kulturní akce</span></button>
+    <button class="drawer-item" type="button" data-nav="kat-topky" data-category-view="topky" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></svg><span>Naše topky</span></button>
+    <button class="drawer-item" type="button" data-nav="kat-senior" data-category-view="senior" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 8.1 5c1.6 0 3 .8 3.9 2a4.9 4.9 0 0 1 3.9-2 4.6 4.6 0 0 1 4.6 4.6c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span>Bio senior</span></button>
+    <button class="drawer-item" type="button" data-nav="kat-kids" data-category-view="kids" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8a5.4 5.4 0 0 1 5.4 5.4c0 3.3-2.8 5.9-5.4 5.9s-5.4-2.6-5.4-5.9A5.4 5.4 0 0 1 12 2.8Z"/><path d="m12 14.1-1.1 2.7h2.2L12 14.1ZM11.4 16.8c-.9 1.3-.9 2.2.4 4.2"/></svg><span>Děti v kině</span></button>
     <button class="drawer-item" type="button" data-nav="karticka" data-view="karticka" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v5h-4V3Z"/><path d="M12 8c-2.9 0-5 2.1-5 4.7H5.2A2.2 2.2 0 0 0 3 14.9V16h18v-1.1a2.2 2.2 0 0 0-2.2-2.2H17C17 10.1 14.9 8 12 8Z"/><path d="M4 20.5h16"/></svg><span>Kartička</span></button>
     <button class="drawer-item" type="button" data-nav="souteze" data-view="souteze" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg><span>Soutěže</span></button>
     <button class="drawer-item drawer-pass" type="button" data-nav="permanentka" data-view="permanentka" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l6.5 9L12 21l-6.5-9L12 3Z"/><path d="M5.5 12h13"/></svg><span>Permanentka</span></button>
@@ -2549,7 +2387,7 @@ function csfdBadgeHtml(title){
   var e = CSFD_RATINGS[title];
   if (!e) return "";
   return '<a class="csfd-badge" data-csfd href="'+esc(e.url)+'" target="_blank" rel="noopener" '+
-    'aria-label="Hodnocení na ČSFD: '+e.rating+' %">ČSFD '+e.rating+' %</a>';
+    'aria-label="Hodnocení na ČSFD: '+e.rating+' %">★ ČSFD '+e.rating+' %</a>';
 }
 /* Detaily filmů podle názvu — převzato z assets/programme.json (android-app,
    přegenerováno 13. 12. 2026 podle kontraktu description/durationMin/ageRating/
@@ -2871,6 +2709,7 @@ var state = {
   view: "program",
   programFilter: "all",
   category: "all",
+  categoryView: "kulturni",
   search: "",
   topSearch: "",
   calFilter: "all",
@@ -2918,7 +2757,7 @@ function screeningCard(s){
     artHtml(s, false)+
     trailerPlayHtml(s)+
     '<div class="hero-top"><span class="hero-cinema"><span class="cdot '+(s.cinema==="drahomira"?"d":"c")+'"></span>'+esc(c.name)+'</span>'+
-    '<span class="hero-time"><span class="t">'+esc(s.time)+'</span><span class="d">'+esc(fmtShort(s.date))+'</span></span></div>'+
+    '<span class="hero-time"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="t">'+esc(s.time)+'</span><span class="d">'+esc(fmtShort(s.date))+'</span></span></div>'+
     '<div class="hero-body">'+
     '<div class="hero-badges">'+badgesFor(s)+'</div>'+
     '<h3>'+esc(s.title)+'</h3>'+
@@ -2997,7 +2836,7 @@ function buyButtonHtml(s){
   var c = CINEMAS[s.cinema];
   return s.ticketUrl
     ? '<a class="btn-zakoupit" href="'+esc(s.ticketUrl)+'" target="_blank" rel="noopener" data-ticket '+
-      'aria-label="Zakoupit vstupenky na '+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+' v '+esc(s.time)+'">ZAKOUPIT VSTUPENKY</a>'
+      'aria-label="Zakoupit vstupenky na '+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+' v '+esc(s.time)+'"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V8Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>ZAKOUPIT VSTUPENKY</a>'
     : '<span class="btn-zakoupit none">VSTUPENKY NA POKLADNĚ</span>';
 }
 /* Velká filmová karta: jeden film v jednom kině, časy jako přepínatelné čipy.
@@ -3066,26 +2905,6 @@ function bindCards(root){
 }
 
 /* ================= Program ================= */
-function renderProgram(){
-  var q = norm(state.search.trim());
-  var list = SCREENINGS.filter(function(s){
-    if (state.programFilter !== "all" && s.cinema !== state.programFilter) return false;
-    if (!inCategory(s, state.category)) return false;
-    if (q && norm(s.title+" "+CINEMAS[s.cinema].name+" "+s.version+" "+s.note).indexOf(q) === -1) return false;
-    return true;
-  }).sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
-
-  var box = document.getElementById("program-list");
-  if (!list.length){
-    box.innerHTML = '<div class="empty"><strong>Nic jsme nenašli</strong>Zkuste jiný název, nebo si vyberte obě kina. Aktuální program najdete i na '+
-      '<a href="https://www.kinodrahomira.cz/" target="_blank" rel="noopener">kinodrahomira.cz</a> a '+
-      '<a href="https://www.kinocas.eu/" target="_blank" rel="noopener">kinocas.eu</a>.</div>';
-    return;
-  }
-  box.innerHTML = dayGroupsHtml(list);
-  bindCards(box);
-}
-
 /* Karty projekcí seskupené po dnech (záhlaví dne + odznaky Dnes/Zítra).
    Sdílí Celý program i výsledky hledání nahoře v Programu (v37). */
 function dayGroupsHtml(list){
@@ -3456,7 +3275,6 @@ function renderVlny(){
   document.getElementById("vlny-list").innerHTML = items.length
     ? items.map(vlnyCard).join("")
     : '<div class="empty"><strong>Další akce Agentury VLNY právě chystáme</strong>Nejnovější nabídku najdete na vlny-musicag.cz.</div>';
-  document.getElementById("vlny-home-list").innerHTML = vlnyUpcoming().slice(0, 4).map(vlnyCard).join("");
 }
 document.querySelectorAll("[data-vlny-filter]").forEach(function(el){
   el.addEventListener("click", function(){
@@ -3675,7 +3493,7 @@ function applyLanguage(lang, skipSave){
   applyLangArrays();
   /* Statické texty přeloží pozorovatel níže; dynamické sekce překreslíme. */
   translateTree(document.body);
-  [renderProgrammeVerified, renderDateStrip, renderFeed, renderHome, renderProgram,
+  [renderProgrammeVerified, renderDateStrip, renderFeed, renderCategory,
    renderCalendar, renderVlny, renderCompetitions, renderTopSearch].forEach(function(fn){
     try { fn(); } catch (e) {}
   });
@@ -3937,10 +3755,11 @@ function openDetail(id){
 /* ================= Navigace ================= */
 function showView(view, navKey, scrollId){
   state.view = view;
-  ["program","kalendar","vlny","vouchery","souteze","karticka","permanentka","pripravujeme","kinoguru"].forEach(function(v){
+  ["program","kalendar","vlny","vouchery","souteze","karticka","permanentka","pripravujeme","kinoguru","kategorie"].forEach(function(v){
     document.getElementById("view-"+v).hidden = v !== view;
   });
   if (view === "kinoguru" && typeof guruRender === "function") guruRender();
+  if (view === "kategorie" && typeof renderCategory === "function") renderCategory();
   if (typeof guruBubbleUpdate === "function") guruBubbleUpdate();
   /* Přilepený datový pruh patří jen na obrazovku Program. */
   var stripBar = document.getElementById("strip-bar");
@@ -4000,7 +3819,6 @@ function setCinema(value){
   renderDateStrip();
   renderBigCalendar();
   renderFeed();
-  renderProgram();
   renderCalendar();
 }
 document.querySelectorAll("[data-cinema-select]").forEach(function(el){
@@ -4021,11 +3839,7 @@ function bindChips(id, key, render){
     });
   });
 }
-bindChips("program-chips", "programFilter", renderProgram);
 bindChips("cal-chips", "calFilter", renderCalendar);
-document.getElementById("search").addEventListener("input", function(e){
-  state.search = e.target.value; renderProgram();
-});
 /* v37: hledání filmu nahoře v Programu */
 document.getElementById("search-top").addEventListener("input", function(e){
   state.topSearch = e.target.value; renderTopSearch();
@@ -4506,21 +4320,12 @@ function renderPripravujeme(){
 }
 
 function renderFeed(){
-  renderFilmDne();
+  /* build 50: jen filmy vybraného dne — žádný Film dne ani textové
+     záhlaví dne (den je vidět v datovém pruhu). */
   var items = SCREENINGS.filter(function(x){
     return x.date === state.feedDate &&
       (state.programFilter === "all" || x.cinema === state.programFilter);
   }).sort(function(a,b){ return a.time.localeCompare(b.time); });
-  var today = todayIso();
-  var tomorrow = iso(new Date(Date.now() + 864e5));
-  var title = document.getElementById("feed-title");
-  var sub = document.getElementById("feed-sub");
-  title.textContent = state.feedDate === today ? t("Dnes v kinech")
-    : state.feedDate === tomorrow ? t("Zítra v kinech") : fmtDay(state.feedDate);
-  var scope = state.programFilter === "all" ? t("v obou kinech") : "· " + CINEMAS[state.programFilter].name;
-  sub.textContent = items.length
-    ? items.length + t(" projekce a akce ") + scope
-    : t("Tento den") + " " + scope + " " + t("nic nehrajeme");
   var box = document.getElementById("feed-list");
   if (!items.length){
     var next = programmeDates().filter(function(ds){
@@ -4556,59 +4361,34 @@ function renderFeed(){
   bindCards(box);
   bindTimeChips(box);
 }
-function renderHome(){
-  var cultural = SCREENINGS.filter(isCultural)
-    .sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); })
-    .slice(0, 4);
-  document.getElementById("culture-list").innerHTML = cultural.length
-    ? cultural.map(function(x){
-        return '<div><p class="culture-date">'+esc(fmtDay(x.date))+'</p>'+screeningCard(x)+'</div>';
-      }).join("")
-    : '<div class="empty"><strong>Další kulturní akce právě chystáme</strong>Nejnovější program najdete na webech obou kin.</div>';
-  document.getElementById("topky-rail").innerHTML = TOP_TITLES.map(function(t){ return miniCard(t, "Topka"); }).join("");
-  document.getElementById("kids-grid").innerHTML = KIDS_TITLES.map(function(t){ return miniCard(t, ""); }).join("");
-  var seniors = SCREENINGS.filter(isSenior).sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
-  document.getElementById("senior-list").innerHTML = seniors.map(function(x){
-    return '<div><p class="agenda-sub" style="margin:0 0 8px">'+esc(fmtDay(x.date).charAt(0).toUpperCase()+fmtDay(x.date).slice(1))+'</p>'+screeningCard(x)+'</div>';
-  }).join("");
-  bindCards(document.getElementById("culture-list"));
-  bindCards(document.getElementById("topky-rail"));
-  bindCards(document.getElementById("kids-grid"));
-  bindCards(document.getElementById("senior-list"));
+/* ============ build 50: kategorie jako vlastní obrazovky ============
+   Kulturní akce / Naše topky / Bio senior / Děti v kině bývaly čipy a
+   naskládané sekce v Programu. Teď má každá svůj pohled (view-kategorie)
+   z vysouvacího menu: jen ikona + název a karty projekcí ze všech dnů. */
+var CATEGORY_VIEWS = {
+  kulturni: { icon: "🎭", title: "Kulturní akce" },
+  topky: { icon: "🏆", title: "Naše topky" },
+  senior: { icon: "♥", title: "Bio senior" },
+  kids: { icon: "🎈", title: "Děti v kině" }
+};
+function openCategory(cat){
+  state.categoryView = cat;
+  showView("kategorie", "kat-" + cat);
 }
-function setCategory(cat, scroll){
-  state.category = cat;
-  document.querySelectorAll("#category-chips .chip[data-category]").forEach(function(c){
-    c.setAttribute("aria-pressed", c.getAttribute("data-category") === cat ? "true" : "false");
-  });
-  var titles = {
-    all: "Celý program kin",
-    kulturni: "Kulturní akce",
-    topky: "Naše topky",
-    senior: "Bio senior",
-    kids: "Děti v kině"
-  };
-  var subs = {
-    all: "Nadcházející projekce a akce obou kin. U každé projekce stačí kliknout na „Zakoupit vstupenky“ — otevře se přímo výběr sedadel pro daný termín.",
-    kulturni: "Stand-up, divadlo, koncerty, LiStOVáNí, poezie, kvízy, přednášky a přímé přenosy obou kin. Vstupenky vedou přímo na přesný termín.",
-    topky: "Filmy, na které se u nás nejvíc těšíme. Vstupenky vedou přímo na přesný termín.",
-    senior: "Klidné projekce pro seniory v obou kinech. Vstupenky vedou přímo na přesný termín.",
-    kids: "Rodinné filmy pro malé i velké diváky. Vstupenky vedou přímo na přesný termín."
-  };
-  document.getElementById("program-title").textContent = titles[cat] || titles.all;
-  document.getElementById("program-sub").textContent = subs[cat] || subs.all;
-  renderProgram();
-  if (scroll){
-    document.documentElement.style.scrollBehavior = "auto";
-    document.getElementById("program-title").scrollIntoView({ behavior: "instant", block: "start" });
-    requestAnimationFrame(function(){ document.documentElement.style.scrollBehavior = ""; });
-  }
+function renderCategory(){
+  var meta = CATEGORY_VIEWS[state.categoryView] || CATEGORY_VIEWS.kulturni;
+  var titleEl = document.getElementById("kategorie-title");
+  if (titleEl) titleEl.textContent = meta.icon + " " + t(meta.title);
+  var list = SCREENINGS.filter(function(x){ return inCategory(x, state.categoryView); })
+    .sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
+  var box = document.getElementById("kategorie-list");
+  if (!box) return;
+  box.innerHTML = list.length ? dayGroupsHtml(list)
+    : '<div class="empty"><strong>' + esc(t("Zatím tu nic není.")) + '</strong></div>';
+  bindCards(box);
 }
-document.querySelectorAll("#category-chips .chip[data-category]").forEach(function(el){
-  el.addEventListener("click", function(){ setCategory(el.getAttribute("data-category"), false); });
-});
-document.querySelectorAll("[data-category-jump]").forEach(function(el){
-  el.addEventListener("click", function(){ setCategory(el.getAttribute("data-category-jump"), true); });
+document.querySelectorAll("[data-category-view]").forEach(function(el){
+  el.addEventListener("click", function(){ openCategory(el.getAttribute("data-category-view")); });
 });
 document.querySelectorAll("[data-goto-view]").forEach(function(el){
   el.addEventListener("click", function(){
@@ -6314,14 +6094,12 @@ guruBubbleUpdate();
 
 renderBigCalendar();
 renderFeed();
-renderHome();
-renderProgram();
 renderCalendar();
 renderVlny();
 renderCompetitions();
 renderPripravujeme();
 var startView = (location.hash || "").replace("#","");
-if (["kalendar","vlny","vouchery","souteze","karticka","permanentka","pripravujeme","kinoguru"].indexOf(startView) !== -1) showView(startView);
+if (["kalendar","vlny","vouchery","souteze","karticka","permanentka","pripravujeme","kinoguru","kategorie"].indexOf(startView) !== -1) showView(startView);
 </script>
 </body>
 </html>
