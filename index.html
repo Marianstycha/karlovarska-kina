@@ -23,7 +23,7 @@
     } else if (location.search.indexOf("install=1") !== -1) {
       document.documentElement.classList.add("qr-install");
     } else if (window.localStorage.getItem("kina-kv-entered") === "1" ||
-        ["#program","#kalendar","#vlny","#vouchery","#souteze","#karticka","#permanentka","#pripravujeme"].indexOf(location.hash) !== -1) {
+        ["#program","#kalendar","#vlny","#vouchery","#souteze","#karticka","#permanentka","#pripravujeme","#kinoguru"].indexOf(location.hash) !== -1) {
       document.documentElement.classList.add("skip-intro");
     }
   } catch (e) { /* úložiště není dostupné – úvod se ukáže při každém otevření */ }
@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "44";
+  window.APP_BUILD = "48";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -941,7 +941,7 @@
     padding:6px 8px calc(6px + var(--bottom-pad));
   }
   @media (max-width:899px){
-    nav.bottomnav{display:grid; grid-template-columns:repeat(4,1fr); gap:1px}
+    nav.bottomnav{display:grid; grid-template-columns:repeat(5,1fr); gap:1px}
     body{padding-bottom:calc(80px + var(--bottom-pad))}
   }
   .bottomnav button{
@@ -955,14 +955,18 @@
   .bottomnav button.nav-pass[aria-selected="true"]{background:#3a2c07; color:#ffd34d}
   .bottomnav .vlny-nav-logo{width:32px; height:32px; border-radius:8px; display:block;
     box-shadow:0 4px 10px rgba(0,0,0,.4)}
+  /* KinoGuru v dolní liště (build 47): animovaná postava jako ikona
+     položky, stejně velká jako dlaždice VLNY. */
+  .bottomnav .guru-avatar-nav{width:32px; height:32px}
   .vlny-nav-label{line-height:1.2; text-align:center}
   @media (min-width:640px){
   }
   .more-item .vlny-more-logo{width:34px; height:34px; border-radius:9px; display:block; flex:none}
 
   /* ---------- Vyjížděcí menu zprava (build 44) ----------
-     Marian: „Celé menu zprava" — spodní lišta drží jen Program /
-     Kalendář / VLNY / Menu a celé menu plynule vyjíždí zprava přes
+     Marian: „Celé menu zprava" — spodní lišta držela Program /
+     Kalendář / VLNY / Menu (build 47: přibyl KinoGuru vedle Programu,
+     lišta má teď 5 položek) a celé menu plynule vyjíždí zprava přes
      ztmavené pozadí. Panel má zaoblenou vnitřní (levou) hranu, měkký
      stín a položky naskakují postupně; Permanentka je zlatá. */
   .drawer-scrim{position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.62);
@@ -1020,6 +1024,15 @@
   @keyframes modal-in{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
   .promo-card{overflow:hidden}
   .promo-media img{width:100%; max-height:300px; object-fit:cover; object-position:center top; display:block}
+  /* Videoreklama (build 46): Doctor Doom spot — autoplay bez zvuku,
+     přepínač zvuku v rohu, křížek dialogu je vždy dostupný. */
+  .promo-video-wrap{position:relative; background:#000}
+  .promo-video-wrap video{width:100%; aspect-ratio:9/16; max-height:calc(100dvh - 240px);
+    object-fit:contain; display:block; background:#000; cursor:pointer}
+  .promo-video-sound{position:absolute; right:12px; bottom:12px; width:48px; height:48px;
+    border-radius:50%; border:1px solid var(--line-strong); background:rgba(10,10,13,.78);
+    color:#fff; font-size:1.25rem; cursor:pointer; display:grid; place-items:center; z-index:2}
+  .promo-video-sound:hover{background:rgba(30,30,40,.9)}
   /* Celoobrázková reklama (hotová grafika od Mariana): vždy CELÁ, bez
      ořezu — aspect-fit na tmavém pozadí karty; křížek sedí v pruhu
      nad obrázkem, nikdy přes něj. */
@@ -1297,9 +1310,63 @@
     .intro-sub{margin:12px 0 22px}
     .intro-menu{margin-top:18px}
   }
+  /* ===== KinoGuru (build 45; build 48: jen položka v dolní liště) ===== */
+  .guru-avatar{position:relative; display:inline-block; flex:none; border-radius:50%}
+  .guru-avatar img{position:absolute; inset:0; width:100%; height:100%; border-radius:50%; display:block}
+  .guru-avatar .guru-img-closed{opacity:0}
+  .guru-avatar-anim{animation:guruBob 3.2s ease-in-out infinite, guruGlow 3.2s ease-in-out infinite}
+  .guru-avatar-anim .guru-img-closed{animation:guruBlink 4.6s linear infinite}
+  @keyframes guruBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes guruGlow{0%,100%{box-shadow:0 0 12px 2px rgba(232,17,45,.35)}50%{box-shadow:0 0 22px 6px rgba(232,17,45,.6)}}
+  @keyframes guruBlink{0%,90%{opacity:0}94%,96.5%{opacity:1}100%{opacity:0}}
+  .guru-avatar-sm{width:30px;height:30px}
+  .guru-avatar-lg{width:72px;height:72px}
+  /* Idle bublina (build 48): kotvená těsně nad dolní lištou u položky
+     KinoGuru — vodorovnou pozici a ocásek (--guru-tail) nastavuje JS
+     podle skutečné polohy tlačítka KinoGuru v liště. */
+  #guru-bubble{position:fixed; left:8px; bottom:calc(94px + var(--bottom-pad)); z-index:80; max-width:250px; background:#1a1a22; color:#fff; border:1px solid var(--line-strong); border-radius:16px; padding:10px 14px; font-weight:700; font-size:.92rem; line-height:1.35; cursor:pointer; box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #guru-bubble::after{content:""; position:absolute; bottom:-6px; left:var(--guru-tail,40px); width:13px; height:13px; background:#1a1a22; border-right:1px solid var(--line-strong); border-bottom:1px solid var(--line-strong); transform:rotate(45deg)}
+  #guru-bubble[hidden]{display:none}
+  .guru-logos{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .guru-logos .logo-plate{display:inline-flex; background:#fff; border-radius:10px; padding:5px 9px}
+  .guru-logos img{display:block; width:auto}
+  .guru-logos .logo-d{height:20px}
+  .guru-logos .logo-c{height:30px}
+  .guru-intro-card{display:flex; align-items:center; gap:14px; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:14px; margin-bottom:16px}
+  .guru-intro-card h2{margin:0; font-size:1.55rem}
+  .guru-intro-card p{margin:2px 0 8px; color:var(--muted); font-weight:600; font-size:.9rem}
+  .guru-row{display:flex; gap:8px; margin:4px 0 10px; align-items:flex-start}
+  .guru-row.user{justify-content:flex-end; margin-left:52px}
+  .guru-bubble{border-radius:16px; padding:10px 14px; line-height:1.45; font-size:.98rem}
+  .guru-bubble.bot{background:#1a1a22; color:var(--ink); flex:1; min-width:0}
+  .guru-bubble.usr{background:var(--accent-deep); color:#fff}
+  .guru-rec{flex:1; min-width:0}
+  .guru-reason{background:#1a1a22; border-radius:16px; padding:8px 12px; margin-bottom:6px; font-size:.92rem; line-height:1.4}
+  .guru-rec-actions{display:flex; gap:8px; margin:6px 0 4px; flex-wrap:wrap}
+  .guru-chip-btn{display:inline-flex; align-items:center; gap:6px; background:#1e1e28; color:var(--ink); border:1px solid var(--line-strong); border-radius:14px; padding:9px 14px; font-weight:700; font-size:.9rem; text-decoration:none; cursor:pointer}
+  .guru-action-btn{display:block; width:100%; margin:4px 0 10px; background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep)); color:#fff; border:0; border-radius:16px; padding:14px; font-weight:800; font-size:1rem; cursor:pointer; text-align:center; text-decoration:none; box-sizing:border-box}
+  .guru-opts{display:flex; flex-direction:column; gap:8px; margin:2px 0 8px 38px}
+  .guru-opt{background:var(--surface); border:1px solid var(--line-strong); color:var(--ink); border-radius:16px; padding:14px 16px; font-weight:700; font-size:.98rem; text-align:left; cursor:pointer}
+  .guru-two{display:flex; gap:10px; margin:6px 0 4px}
+  .guru-two>*{flex:1}
+  .guru-restart{background:var(--surface); border:1px solid var(--line-strong); color:var(--ink); border-radius:16px; padding:14px; font-weight:800; font-size:1rem; cursor:pointer}
+  .guru-input-row{display:flex; gap:8px; margin-top:12px}
+  .guru-input-row input{flex:1; min-width:0; background:var(--surface); border:1px solid var(--line-strong); border-radius:16px; color:var(--ink); padding:13px 14px; font-size:1rem}
+  .guru-input-row button{background:linear-gradient(135deg,var(--accent-bright),var(--accent-deep)); color:#fff; border:0; border-radius:16px; padding:13px 20px; font-weight:800; cursor:pointer}
+  .guru-pass-card{background:linear-gradient(135deg,var(--gold),#c68a0a); color:#1a1404; border-radius:20px; padding:16px 14px; margin:4px 0 10px}
+  .guru-pass-card h4{margin:0 0 4px; font-size:1.05rem}
+  .guru-pass-card p{margin:2px 0; font-weight:600}
+  .guru-pass-btn{display:block; width:100%; margin-top:10px; background:#1a1404; color:#fff; border:0; border-radius:14px; padding:12px; font-weight:800; cursor:pointer}
+  .guru-offer-card{background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:14px; margin:4px 0 10px}
+  .guru-offer-top{display:flex; justify-content:space-between; align-items:center; gap:10px}
+  .guru-offer-badge{font-size:.78rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--gold)}
+  .guru-offer-price{font-weight:800; font-size:1.3rem}
+  .guru-offer-card h4{margin:6px 0 2px; font-size:1.15rem}
+  .guru-offer-card p{margin:0; color:var(--muted); font-weight:600}
+  .drawer.open .drawer-item:nth-child(9){transition-delay:.46s}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    #intro,.intro-inner,.intro-collage,.intro-wall,.wall-track,.modal-card,.hero-card .art img,.mini-main .poster,.drawer,.drawer-item,.drawer-scrim{animation:none; transition:none}
+    #intro,.intro-inner,.intro-collage,.intro-wall,.wall-track,.modal-card,.hero-card .art img,.mini-main .poster,.drawer,.drawer-item,.drawer-scrim,.guru-avatar-anim,.guru-avatar-anim .guru-img-closed{animation:none; transition:none}
   }
 
   /* ===== Detail filmu: popis, meta, trailery, hodnocení ===== */
@@ -1505,6 +1572,9 @@
     <!-- v30: Film dne — zvýrazněná karta jedné skutečné dnešní projekce
          (nebo nejbližšího hracího dne), hned pod datovým pruhem. -->
     <div class="film-dne" id="film-dne" hidden></div>
+    <!-- build 48: vstupní karta KinoGuru odstraněna — KinoGuru je jen
+         v dolní liště vedle Programu (Marian: „chci ho jen v tom
+         spodním menu"). -->
 
     <div class="feed-head">
       <h2 id="feed-title">Dnes v kinech</h2>
@@ -1745,6 +1815,24 @@
   </section>
 
   <!-- ============ NAŠE VOUCHERY ============ -->
+  <!-- KinoGuru (build 45): filmový parťák — chat, který doporučuje jen ze skutečného programu -->
+  <section class="view" id="view-kinoguru" aria-label="KinoGuru" hidden>
+    <div class="guru-intro-card">
+      <span class="guru-avatar guru-avatar-anim guru-avatar-lg" aria-hidden="true"><img class="guru-img-open" src="assets/kinoguru.png" alt="" /><img class="guru-img-closed" src="assets/kinoguru-closed.png" alt="" /></span>
+      <div>
+        <h2>KinoGuru</h2>
+        <p>Tvůj filmový parťák</p>
+        <span class="guru-logos"><span class="logo-plate"><img class="logo-d" src="assets/logo-drahomira.png" alt="Kino Drahomíra" /></span><span class="logo-plate"><img class="logo-c" src="assets/logo-cas.png" alt="Kino Čas" /></span></span>
+      </div>
+    </div>
+    <div id="guru-chat"></div>
+    <div id="guru-options"></div>
+    <div class="guru-input-row" id="guru-input-row">
+      <input id="guru-input" type="text" placeholder="Nebo napiš vlastními slovy…" autocomplete="off" aria-label="Napiš KinoGuru vlastními slovy" />
+      <button id="guru-send" type="button">Poslat</button>
+    </div>
+  </section>
+
   <section class="view" id="view-vouchery" aria-label="Naše vouchery" hidden>
     <h2 class="section-title">Naše vouchery</h2>
     <p class="section-sub">Akční nabídka Kina Drahomíra a Kina Čas. Voucher stačí ukázat v appce.</p>
@@ -2041,6 +2129,10 @@
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
     Program
   </button>
+<button type="button" data-nav="kinoguru" data-view="kinoguru" aria-selected="false" aria-label="KinoGuru – tvůj filmový parťák">
+    <span class="guru-avatar guru-avatar-anim guru-avatar-nav" aria-hidden="true"><img class="guru-img-open" src="assets/kinoguru.png" alt="" /><img class="guru-img-closed" src="assets/kinoguru-closed.png" alt="" /></span>
+    KinoGuru
+  </button>
 <button type="button" data-nav="kalendar" data-view="kalendar" aria-selected="false">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     Kalendář
@@ -2072,6 +2164,10 @@
     <button class="drawer-item" type="button" data-nav="vlny" data-view="vlny" aria-selected="false"><img class="drawer-vlny-logo" src="assets/logo-vlny.jpg" alt="" width="30" height="30" /><span>VLNY</span></button>
   </nav>
 </aside>
+
+<!-- KinoGuru: idle bublina (build 45; build 48 bez plovoucího tlačítka —
+     bublina se kotví nad položku KinoGuru v dolní liště) -->
+<div id="guru-bubble" role="button" tabindex="0" hidden></div>
 
 <!-- Detail projekce -->
 <div class="modal" id="detail-dialog" hidden>
@@ -3841,9 +3937,11 @@ function openDetail(id){
 /* ================= Navigace ================= */
 function showView(view, navKey, scrollId){
   state.view = view;
-  ["program","kalendar","vlny","vouchery","souteze","karticka","permanentka","pripravujeme"].forEach(function(v){
+  ["program","kalendar","vlny","vouchery","souteze","karticka","permanentka","pripravujeme","kinoguru"].forEach(function(v){
     document.getElementById("view-"+v).hidden = v !== view;
   });
+  if (view === "kinoguru" && typeof guruRender === "function") guruRender();
+  if (typeof guruBubbleUpdate === "function") guruBubbleUpdate();
   /* Přilepený datový pruh patří jen na obrazovku Program. */
   var stripBar = document.getElementById("strip-bar");
   if (stripBar) stripBar.hidden = view !== "program";
@@ -4223,10 +4321,12 @@ function openModal(id, focusSelector){
   var target = focusSelector ? m.querySelector(focusSelector) : null;
   if (!target || target.hidden) target = m.querySelector("[data-close]");
   if (target) target.focus();
+  if (typeof guruBubbleUpdate === "function") guruBubbleUpdate();
 }
 function closeModal(m){
   m.hidden = true;
   if (!document.body.classList.contains("intro-open")) document.body.style.overflow = "";
+  if (typeof guruBubbleUpdate === "function") guruBubbleUpdate();
 }
 document.querySelectorAll(".modal").forEach(function(m){
   m.querySelectorAll("[data-close]").forEach(function(btn){
@@ -4265,6 +4365,7 @@ function openDrawer(){
     menuOpenBtn.setAttribute("aria-expanded", "true");
   }
   document.body.style.overflow = "hidden";
+  if (typeof guruBubbleUpdate === "function") guruBubbleUpdate();
 }
 function closeDrawer(){
   if (!menuDrawer || !menuScrim) return;
@@ -4278,6 +4379,7 @@ function closeDrawer(){
   }
   if (menuCloseTimer) clearTimeout(menuCloseTimer);
   menuCloseTimer = setTimeout(function(){ menuScrim.hidden = true; menuCloseTimer = null; }, 340);
+  if (typeof guruBubbleUpdate === "function") guruBubbleUpdate();
 }
 if (menuOpenBtn) menuOpenBtn.addEventListener("click", openDrawer);
 var menuCloseBtn = document.getElementById("menu-close");
@@ -4590,6 +4692,12 @@ if (document.documentElement.classList.contains("qr-install")){
    endsAt vánoční reklamy = 24. 12. 2026 23:59 (epoch 1798153140000),
    stand-upu = 26. 12. 2026 20:00 (epoch 1798311600000). */
 var PROMOS = [
+  { id: "avengers-doom-video-2026", badge: "AVENGERS: DOOMSDAY", title: "Avengers: Doomsday",
+    text: "Doctor Doom přichází do Kina Čas!", price: "", image: "",
+    video: "assets/kino-cas-avengers-doom.mp4",
+    buttonLabel: "Koupit vstupenky", actionType: "avengers-tickets",
+    actionValue: "",
+    startsAt: 0, endsAt: 1797807540000 },
   { id: "vanocni-tip-2026", badge: "", title: "Vánoční tip – TOP 10 akcí",
     text: "", price: "", image: "assets/promo-vanocni-tip.jpg", fullImage: true,
     buttonLabel: "", actionType: "programme", actionValue: "",
@@ -4610,17 +4718,49 @@ var promoQueue = [];
 var promoIndex = 0;
 var promoFlowActive = false;
 var promoActionClose = false;
+/* Vstupenky na nejbližší projekci Avengers — přednostně Kino Čas
+   (Doom spot je reklama Kina Čas), jinak kterékoli kino. */
+function avengersTicketUrl(){
+  var now = Date.now(), bestCas = null, bestAny = null;
+  SCREENINGS.forEach(function(s){
+    if (norm(s.title).indexOf("avengers") === -1 || !s.ticketUrl) return;
+    var st = guruStartsRef(s);
+    if (st <= now) return;
+    if (!bestAny || st < guruStartsRef(bestAny)) bestAny = s;
+    if (s.cinema === "cas" && (!bestCas || st < guruStartsRef(bestCas))) bestCas = s;
+  });
+  var pick = bestCas || bestAny;
+  return pick ? pick.ticketUrl : "";
+}
+function guruStartsRef(s){
+  var d = parseDate(s.date);
+  d.setHours(parseInt(s.time.slice(0, 2), 10) || 0, parseInt(s.time.slice(3, 5), 10) || 0, 0, 0);
+  return d.getTime();
+}
 function maybeShowPromo(){
   if (promoChecked) return;
   promoChecked = true;
   var now = Date.now();
-  promoQueue = [];
+  var active = [];
   for (var i = 0; i < PROMOS.length; i++){
     var promo = PROMOS[i];
     if (promo.startsAt && now < promo.startsAt) continue;
     if (promo.endsAt && now > promo.endsAt) continue;
-    promoQueue.push(promo);
-    if (promoQueue.length >= 2) break;
+    active.push(promo);
+  }
+  /* Build 46: dvojice reklam se při každém vstupu ROTUJE (počítadlo
+     spuštění v localStorage posouvá startovní offset), aby se časem
+     ukázaly všechny aktivní reklamy, ne pořád ty první dvě. */
+  promoQueue = [];
+  if (active.length){
+    var launchCount = 0;
+    try {
+      launchCount = parseInt(localStorage.getItem("promoLaunchCount") || "0", 10) || 0;
+      localStorage.setItem("promoLaunchCount", String(launchCount + 1));
+    } catch (e) { }
+    var offset = active.length > 2 ? launchCount % active.length : 0;
+    var take = Math.min(2, active.length);
+    for (var j = 0; j < take; j++) promoQueue.push(active[(offset + j) % active.length]);
   }
   promoIndex = 0;
   if (promoQueue.length){
@@ -4633,6 +4773,9 @@ function maybeShowPromo(){
 new MutationObserver(function(){
   var dlg = document.getElementById("promo-dialog");
   if (!dlg.hidden || !promoFlowActive) return;
+  /* Videoreklama po zavření dialogu nikdy nehraje dál. */
+  var vid = document.getElementById("promo-video");
+  if (vid){ try { vid.pause(); } catch (e) { } }
   if (promoActionClose){
     promoActionClose = false;
     promoFlowActive = false;
@@ -4651,6 +4794,62 @@ new MutationObserver(function(){
 function showPromo(promo){
   var card = document.querySelector("#promo-dialog .modal-card");
   if (card) card.classList.toggle("promo-card--full", !!promo.fullImage);
+  if (promo.video){
+    /* Videoreklama (build 46): Doom spot — autoplay bez zvuku,
+       přepínač zvuku, křížek dialogu pořád po ruce; klepnutí na
+       video i tlačítko vede na vstupenky nejbližších Avengers.
+       Když video nejde načíst (např. soubor ještě není nahraný
+       na GitHubu), reklama se tiše přeskočí na další ve frontě. */
+    var ticketUrl = avengersTicketUrl();
+    document.getElementById("promo-body").innerHTML =
+      '<div class="promo-video-wrap">'
+      + '<video id="promo-video" src="' + promo.video + '" autoplay muted playsinline preload="auto" aria-label="' + esc(promo.title) + '"></video>'
+      + '<button class="promo-video-sound" id="promo-video-sound" type="button" aria-label="Přepnout zvuk videa">🔇</button>'
+      + '</div>'
+      + '<div class="promo-body">'
+      + '<span class="promo-badge">' + esc(promo.badge) + '</span>'
+      + '<h3 class="promo-title" id="promo-title">' + esc(promo.title) + '</h3>'
+      + '<p class="promo-text">' + esc(promo.text) + '</p>'
+      + (ticketUrl
+          ? '<a class="promo-cta" id="promo-cta-link" href="' + ticketUrl + '" target="_blank" rel="noopener">🎟️ ' + esc(promo.buttonLabel) + '</a>'
+          : '<button class="promo-cta" type="button" id="promo-cta-btn">🎟️ ' + esc(promo.buttonLabel) + '</button>')
+      + '</div>';
+    openModal("promo-dialog");
+    var vid = document.getElementById("promo-video");
+    var skip = function(){
+      if (!promoFlowActive) return;
+      closeModal(document.getElementById("promo-dialog"));
+    };
+    vid.addEventListener("error", skip, true);
+    window.setTimeout(function(){
+      /* Nic se nenačetlo ani po 10 s (soubor chybí / síť) — přeskoč. */
+      if (promoFlowActive && vid.readyState === 0) skip();
+    }, 10000);
+    vid.addEventListener("click", function(){
+      promoActionClose = true;
+      closeModal(document.getElementById("promo-dialog"));
+      if (ticketUrl) window.open(ticketUrl, "_blank", "noopener");
+      else showView("program");
+    });
+    document.getElementById("promo-video-sound").addEventListener("click", function(){
+      vid.muted = !vid.muted;
+      this.textContent = vid.muted ? "🔇" : "🔊";
+      this.setAttribute("aria-label", vid.muted ? "Zapnout zvuk videa" : "Vypnout zvuk videa");
+    });
+    if (ticketUrl){
+      document.getElementById("promo-cta-link").addEventListener("click", function(){
+        promoActionClose = true;
+        closeModal(document.getElementById("promo-dialog"));
+      });
+    } else {
+      document.getElementById("promo-cta-btn").addEventListener("click", function(){
+        promoActionClose = true;
+        closeModal(document.getElementById("promo-dialog"));
+        showView("program");
+      });
+    }
+    return;
+  }
   if (promo.fullImage){
     /* Hotová grafika: jen obrázek, celý a bez ořezu. Křížek dialogu
        sedí v pruhu nad ním. Klepnutí otevře program kin. */
@@ -5452,6 +5651,667 @@ function refreshPass(){
 applyLanguage(APP_LANG, true);
 renderProgrammeVerified();
 renderDateStrip();
+/* ============ KinoGuru (build 45) ============
+   Postava a filmový parťák přímo v appce. Běží celý na zařízení:
+   doporučuje JEN ze skutečného načteného programu obou kin (žádné
+   externí AI, žádné vymyšlené filmy, časy, žánry ani hodnocení).
+   Párování = bodování klíčových slov nad reálnými poli dat (žánry,
+   popis, verze, kategorie, délka, ČSFD) + znalostní odpovědi z obsahu
+   appky (vouchery, Zlatá permanentka, Kartička, adresy, VLNY, pomoc). */
+var guruLog = [];
+var guruStep = 0;
+var guruMood = "", guruCompanion = "", guruWhen = "", guruCinema = "", guruLength = "", guruVersionPref = "";
+var guruShown = {};
+var guruRelaxed = false, guruPromoUsed = false, guruLastTitle = "";
+function g(cz, en){ return APP_LANG === "en" ? en : cz; }
+function guruFd(s){ return (typeof FILM_DETAILS !== "undefined" && FILM_DETAILS[s.title]) || {}; }
+function guruGenres(s){ var v = s.genres || guruFd(s).genres || ""; return Array.isArray(v) ? v.join(", ") : v; }
+function guruDesc(s){ return s.description || guruFd(s).description || ""; }
+function guruDur(s){ return s.durationMin || guruFd(s).durationMin || 0; }
+function guruAge(s){ return s.ageRating || guruFd(s).ageRating || ""; }
+function guruCsfd(s){ var e = CSFD_RATINGS[s.title]; return e ? e.rating : 0; }
+function guruStarts(s){ var d = parseDate(s.date); d.setHours(parseInt(s.time.slice(0, 2), 10) || 0, parseInt(s.time.slice(3, 5), 10) || 0, 0, 0); return d.getTime(); }
+function guruHay(s){ return norm(s.title + " " + guruGenres(s) + " " + guruDesc(s) + " " + (s.note || "")); }
+function guruKw(hay){ for (var i = 1; i < arguments.length; i++) if (hay.indexOf(arguments[i]) !== -1) return true; return false; }
+function guruDatePlus(days){ var d = new Date(); d.setDate(d.getDate() + days); return iso(d); }
+function guruInWindow(s, when){
+  var today = todayIso();
+  if (when === "dnes") return s.date === today;
+  if (when === "vecer") return s.date === today && (parseInt(s.time.slice(0, 2), 10) || 0) >= 17;
+  if (when === "zitra") return s.date === guruDatePlus(1);
+  if (when === "vikend"){
+    if (s.date < today || s.date > guruDatePlus(7)) return false;
+    var dow = parseDate(s.date).getDay();
+    return dow === 5 || dow === 6 || dow === 0;
+  }
+  return true;
+}
+function guruScore(s){
+  var sc = 0, hay = guruHay(s), genresN = norm(guruGenres(s));
+  var cultural = isCultural(s), kids = isKids(s), senior = isSenior(s);
+  if (cultural){
+    if (guruMood === "smat" && guruKw(hay, "stand-up", "stand up", "komedi", "humor")) return 55;
+    if (guruMood === "cokoliv") return 5;
+    return -1000;
+  }
+  switch (guruMood){
+    case "smat":
+      if (guruKw(genresN, "komedi") || guruKw(hay, "komedi")) sc += 50; else if (kids) sc += 15; break;
+    case "bat":
+      if (guruKw(genresN, "horor") || guruKw(hay, "horor", "strasid", "desiv")) sc += 55;
+      else if (guruKw(genresN, "thriller")) sc += 20; break;
+    case "dojmout":
+      if (guruKw(genresN, "drama") || guruKw(hay, "dojemn", "dojak")) sc += 50;
+      else if (guruKw(genresN, "romanti")) sc += 15; break;
+    case "napeti":
+      if (guruKw(genresN, "thriller", "krimi", "mysterioz") || guruKw(hay, "detektiv", "napinav")) sc += 50;
+      else if (guruKw(genresN, "akcni")) sc += 15; break;
+    case "romantika":
+      if (guruKw(genresN, "romanti") || guruKw(hay, "laska")) sc += 50;
+      else if (guruKw(genresN, "drama", "komedi")) sc += 15; break;
+    case "akce":
+      if (guruKw(genresN, "akcni", "dobrodruz", "sci-fi", "fantasy") || guruKw(hay, "superhrdin")) sc += 50;
+      else if (guruKw(genresN, "thriller")) sc += 15; break;
+    default: sc += 10;
+  }
+  switch (guruCompanion){
+    case "deti": {
+      var age = norm(guruAge(s));
+      if (guruKw(age, "od 15 let", "od 18 let", "15+", "18+")) return -1000;
+      if (kids) sc += 45;
+      else if (guruKw(genresN, "rodinn", "animovan", "pohadk")) sc += 40;
+      else if (guruKw(genresN, "horor")) sc -= 40;
+      break;
+    }
+    case "seniori":
+      if (senior) sc += 45;
+      else if (guruKw(genresN, "drama", "komedi", "romanti")) sc += 15;
+      if (guruKw(genresN, "horor")) sc -= 30;
+      break;
+    case "partner": if (guruKw(genresN, "romanti")) sc += 20; break;
+    case "parta": if (guruKw(genresN, "akcni", "komedi", "horor")) sc += 15; break;
+  }
+  if (guruCinema && guruCinema !== s.cinema) return -1000;
+  var dur = guruDur(s);
+  if (guruLength === "short" && dur > 0){ if (dur <= 105) sc += 25; else if (dur > 130) sc -= 25; }
+  if (guruLength === "long" && dur > 0){ if (dur >= 130) sc += 25; else if (dur <= 100) sc -= 15; }
+  if (guruVersionPref){
+    var v = norm(s.version || "");
+    if (guruVersionPref === "dabing") sc += v.indexOf("dabing") !== -1 ? 45 : -45;
+    else if (guruVersionPref === "titulky") sc += v.indexOf("titulky") !== -1 ? 45 : -45;
+    else if (guruVersionPref === "original") sc += v.indexOf("original") !== -1 ? 45 : -30;
+    else if (guruVersionPref === "ukrajinsky") sc += v.indexOf("ukrajin") !== -1 ? 60 : -30;
+  }
+  return sc;
+}
+function guruRanked(){
+  var now = Date.now();
+  var future = SCREENINGS.filter(function(s){ return guruStarts(s) > now; });
+  guruRelaxed = false;
+  var pool = future.filter(function(s){ return !guruWhen || guruInWindow(s, guruWhen); });
+  var scored = [];
+  pool.forEach(function(s){ var sc = guruScore(s); if (sc > -100) scored.push({ s: s, sc: sc }); });
+  if (!scored.length){
+    guruRelaxed = true;
+    scored = future.map(function(s){ return { s: s, sc: Math.max(0, guruScore(s)) }; });
+  }
+  scored.sort(function(a, b){
+    var ta = a.sc >= 55 ? 2 : a.sc >= 25 ? 1 : 0;
+    var tb = b.sc >= 55 ? 2 : b.sc >= 25 ? 1 : 0;
+    if (ta !== tb) return tb - ta;
+    var d = guruStarts(a.s) - guruStarts(b.s);
+    if (d) return d;
+    return guruCsfd(b.s) - guruCsfd(a.s);
+  });
+  return scored.map(function(x){ return x.s; });
+}
+function guruReason(s){
+  var parts = [], genresN = norm(guruGenres(s));
+  switch (guruMood){
+    case "smat": if (guruKw(genresN, "komedi")) parts.push(g("Chceš se smát — a tohle je komedie.", "You want a laugh — and this is a comedy.")); break;
+    case "bat":
+      if (guruKw(genresN, "horor")) parts.push(g("Chceš se bát? Tady se budeš.", "Want a scare? This one delivers."));
+      else if (guruKw(genresN, "thriller")) parts.push(g("Pořádně napínavé.", "Properly tense.")); break;
+    case "dojmout": if (guruKw(genresN, "drama")) parts.push(g("Silný příběh, který dojme.", "A powerful, moving story.")); break;
+    case "napeti": if (guruKw(genresN, "thriller", "krimi", "mysterioz")) parts.push(g("Napětí od začátku do konce.", "Suspense from start to finish.")); break;
+    case "romantika": if (guruKw(genresN, "romanti")) parts.push(g("Romantika, jak má být.", "Romance as it should be.")); break;
+    case "akce": if (guruKw(genresN, "akcni", "dobrodruz")) parts.push(g("Akce, která tě nenechá vydechnout.", "Action that never lets up.")); break;
+  }
+  if (!parts.length && guruGenres(s)) parts.push(g("Žánr: ", "Genre: ") + guruGenres(s));
+  if (guruCompanion === "deti" && isKids(s)) parts.push(g("Skvělé pro děti.", "Great for kids."));
+  if (guruCompanion === "seniori" && isSenior(s)) parts.push(g("Z nabídky Bio senior.", "From the Bio senior selection."));
+  if (s.date === todayIso()) parts.push(g("Hraje už dnes", "Plays today") + " " + s.time + " · " + CINEMAS[s.cinema].name);
+  else parts.push(fmtShort(s.date) + " " + s.time + " · " + CINEMAS[s.cinema].name);
+  var joined = parts.join(" ");
+  var cs = guruCsfd(s);
+  if (cs > 0) joined += " · ČSFD " + cs + " %";
+  return joined;
+}
+function guruRecommend(more){
+  guruStep = 3;
+  var ranked = guruRanked();
+  var strong = [];
+  if (!guruRelaxed) ranked.forEach(function(s){ if (guruScore(s) >= 25) strong.push(s); });
+  var weak = !guruRelaxed && !strong.length;
+  var source = strong.length ? strong : ranked;
+  var picks = [], seenNow = {};
+  for (var i = 0; i < source.length && picks.length < 3; i++){
+    var key = norm(source[i].title);
+    if (guruShown[key] || seenNow[key]) continue;
+    seenNow[key] = true;
+    picks.push(source[i]);
+  }
+  if (!more){
+    if (guruRelaxed || weak) guruLog.push({ kind: "bot", text: g("Přesně podle tvých přání jsem v programu nic nenašel — ale tohle je tomu nejblíž, co u nás hraje: 🎬", "Nothing in the programme matches your wishes exactly — but these come closest: 🎬") });
+    else guruLog.push({ kind: "bot", text: g("Mám to! Tady jsou moje tipy pro tebe: 🎬", "Got it! Here are my picks for you: 🎬") });
+  } else if (!picks.length){
+    guruLog.push({ kind: "bot", text: g("Víc už toho z programu teď nevymáčknu 🎬 Zkus začít znovu s jinou náladou — nebo mrkni na celý program.", "That's everything the programme has for this combo 🎬 Try starting over with a different mood — or browse the full programme.") });
+    guruLog.push({ kind: "action", label: g("📅 Celý program", "📅 Full programme"), target: "program" });
+  }
+  picks.forEach(function(s){
+    guruShown[norm(s.title)] = true;
+    guruLog.push({ kind: "rec", screening: s, text: guruReason(s) });
+  });
+  if (picks.length){
+    guruLastTitle = picks[0].title;
+    if (!guruPromoUsed){
+      guruPromoUsed = true;
+      guruLog.push({ kind: "bot", text: g("A když už v tom budeš — k filmu si dej naše Popcorn menu. 🍿", "And while you're at it — grab our Popcorn menu with the film. 🍿") });
+      guruLog.push({ kind: "offer", offer: "popcorn" });
+    }
+  }
+}
+function guruQuestion(step){
+  if (step === 0) return g("Na co máš chuť?", "What are you in the mood for?");
+  if (step === 1) return g("S kým jdeš do kina?", "Who are you going with?");
+  return g("A kdy chceš jít?", "And when do you want to go?");
+}
+function guruStart(){
+  guruStep = 0;
+  guruLog.push({ kind: "bot", text: g("Ahoj, jsem KinoGuru, tvůj filmový parťák z Kina Čas a Drahomíry. 🎬 Znám celý program obou kin. Řekni mi, na co máš chuť, s kým jdeš a kdy — a já ti vyberu film a pošlu tě rovnou na vstupenky. Poradím i s kulturními akcemi, nabídkami, permanentkou a kartičkou.", "Hi, I'm KinoGuru, your film buddy from Kino Čas and Drahomíra. 🎬 I know both cinemas' whole programme. Tell me what you're in the mood for, who you're going with and when — and I'll pick a film and send you straight to tickets. I can also help with cultural events, offers, the season pass and the loyalty card.") });
+  guruLog.push({ kind: "bot", text: guruQuestion(0) });
+}
+function guruAskNext(){
+  var missing = !guruMood ? 0 : !guruCompanion ? 1 : !guruWhen ? 2 : -1;
+  if (missing < 0){ guruRecommend(false); return; }
+  guruStep = missing;
+  var q = guruQuestion(missing);
+  var last = guruLog[guruLog.length - 1];
+  if (!last || last.kind !== "bot" || last.text !== q) guruLog.push({ kind: "bot", text: q });
+}
+function guruChoose(kind, value, label){
+  guruLog.push({ kind: "user", text: label });
+  if (kind === 0) guruMood = value;
+  else if (kind === 1) guruCompanion = value;
+  else guruWhen = value;
+  guruAskNext();
+  guruRender();
+}
+function guruRestart(){
+  guruLog = [];
+  guruMood = ""; guruCompanion = ""; guruWhen = ""; guruCinema = ""; guruLength = ""; guruVersionPref = "";
+  guruShown = {}; guruRelaxed = false;
+  guruStart();
+  guruRender();
+}
+function guruAvatarHtml(cls){
+  return '<span class="guru-avatar ' + cls + '" aria-hidden="true"><img src="assets/kinoguru.png" alt=""/></span>';
+}
+function guruOfferHtml(kind){
+  if (kind === "avengers"){
+    return '<div class="guru-offer-card"><div class="guru-offer-top"><span class="guru-offer-badge">' + esc(g("VOUCHER · KINO ČAS", "VOUCHER · KINO ČAS")) + '</span><span class="guru-offer-price">490 Kč</span></div><h4>Avengers menu</h4><p>' + esc(g("nápoj + velký popcorn", "a drink + large popcorn")) + ' · Kino Čas</p></div>';
+  }
+  return '<div class="guru-offer-card"><div class="guru-offer-top"><span class="guru-offer-badge">' + esc(g("AKČNÍ NABÍDKA · VÝHODNÝ VOUCHER", "SPECIAL OFFER · GREAT VOUCHER")) + '</span><span class="guru-offer-price">100 Kč</span></div><h4>Popcorn menu</h4><p>' + esc(g("3 l popcorn + nápoj", "3 l of popcorn + a drink")) + ' · Kino Drahomíra · Kino Čas</p></div>';
+}
+function guruPassHtml(){
+  return '<div class="guru-pass-card"><h4>' + esc(g("🎟️ Zlatá permanentka", "🎟️ Golden season pass")) + '</h4><p><strong>' + esc(g("6 filmů · 1 000 Kč      10 filmů · 1 500 Kč", "6 films · 1 000 Kč      10 films · 1 500 Kč")) + '</strong></p><p>' + esc(g("Platí v obou kinech. Při 5. návštěvě popcorn zdarma 🍿", "Valid at both cinemas. Free popcorn on your 5th visit 🍿")) + '</p><button type="button" class="guru-pass-btn" data-guru-action="permanentka">' + esc(g("Otevřít Permanentku", "Open the season pass")) + '</button></div>';
+}
+function guruMsgHtml(m){
+  if (m.kind === "user") return '<div class="guru-row user"><div class="guru-bubble usr">' + esc(m.text) + '</div></div>';
+  if (m.kind === "rec"){
+    var s = m.screening;
+    var tr = trailerUrlFor(s) || s.trailerSearchUrl || "";
+    var h = '<div class="guru-row">' + guruAvatarHtml("guru-avatar-sm") + '<div class="guru-rec">';
+    if (m.text) h += '<div class="guru-reason">' + esc(m.text) + '</div>';
+    h += screeningCard(s);
+    h += '<div class="guru-rec-actions"><a class="guru-chip-btn" href="' + esc(CINEMAS[s.cinema].map) + '" target="_blank" rel="noopener">🧭 ' + esc(t("Navigovat")) + '</a>';
+    if (tr) h += '<a class="guru-chip-btn" href="' + esc(tr) + '" target="_blank" rel="noopener">▶ ' + esc(t("Trailer")) + '</a>';
+    h += '</div></div></div>';
+    return h;
+  }
+  if (m.kind === "action"){
+    if (m.target.indexOf("url:") === 0) return '<a class="guru-action-btn" href="' + esc(m.target.slice(4)) + '" target="_blank" rel="noopener">' + esc(m.label) + '</a>';
+    return '<button type="button" class="guru-action-btn" data-guru-action="' + esc(m.target) + '">' + esc(m.label) + '</button>';
+  }
+  if (m.kind === "offer") return guruOfferHtml(m.offer);
+  if (m.kind === "pass") return guruPassHtml();
+  return '<div class="guru-row">' + guruAvatarHtml("guru-avatar-sm") + '<div class="guru-bubble bot">' + esc(m.text).replace(/\n/g, "<br>") + '</div></div>';
+}
+function guruOptionsHtml(){
+  if (guruStep >= 3){
+    return '<div class="guru-two"><button type="button" class="guru-action-btn" style="margin:0" data-guru-more>' + esc(g("🎲 Jiné filmy", "🎲 More films")) + '</button><button type="button" class="guru-restart" data-guru-restart>' + esc(g("🔄 Začít znovu", "🔄 Start over")) + '</button></div>';
+  }
+  var sets = [
+    [["smat", "😄 " + g("Rozesmát mě", "Make me laugh")], ["bat", "😱 " + g("Trochu se bát", "A good scare")], ["dojmout", "🥹 " + g("Dojmout mě", "Move me")], ["napeti", "🕵️ " + g("Napětí a záhady", "Suspense & mystery")], ["romantika", "❤️ " + g("Romantika", "Romance")], ["akce", "💥 " + g("Akce a dobrodružství", "Action & adventure")], ["cokoliv", "🎲 " + g("Je mi to jedno", "Surprise me")]],
+    [["sam", "🙋 " + g("Jdu sám / sama", "Just me")], ["partner", "💑 " + g("S partnerem / partnerkou", "With my partner")], ["deti", "👨‍👧 " + g("S dětmi / rodinně", "With kids / family")], ["parta", "🎉 " + g("S partou kamarádů", "With friends")], ["seniori", "🌷 " + g("Se seniory", "With seniors")]],
+    [["dnes", "📅 " + g("Dnes", "Today")], ["vecer", "🌙 " + g("Dnes večer", "Tonight")], ["zitra", "➡️ " + g("Zítra", "Tomorrow")], ["vikend", "🗓️ " + g("O víkendu", "At the weekend")], ["kdykoliv", "🕒 " + g("Kdykoliv", "Any time")]]
+  ];
+  var h = '<div class="guru-opts">';
+  sets[guruStep].forEach(function(o){
+    h += '<button type="button" class="guru-opt" data-guru-opt="' + guruStep + '|' + o[0] + '" data-guru-label="' + esc(o[1]) + '">' + esc(o[1]) + '</button>';
+  });
+  return h + '</div>';
+}
+function guruRender(){
+  var chat = document.getElementById("guru-chat");
+  var opts = document.getElementById("guru-options");
+  if (!chat || !opts) return;
+  if (!guruLog.length) guruStart();
+  chat.innerHTML = guruLog.map(guruMsgHtml).join("");
+  if (typeof bindCards === "function") bindCards(chat);
+  opts.innerHTML = guruOptionsHtml();
+  if (state.view === "kinoguru"){
+    var row = document.getElementById("guru-input-row");
+    if (row) setTimeout(function(){ row.scrollIntoView({ block: "end" }); }, 60);
+  }
+}
+function guruClick(e){
+  var a = e.target.closest("[data-guru-action]");
+  if (a){ var tg = a.getAttribute("data-guru-action"); showView(tg, tg); return; }
+  var o = e.target.closest("[data-guru-opt]");
+  if (o){ var p = o.getAttribute("data-guru-opt").split("|"); guruChoose(parseInt(p[0], 10), p[1], o.getAttribute("data-guru-label")); return; }
+  if (e.target.closest("[data-guru-more]")){ guruRecommend(true); guruRender(); return; }
+  if (e.target.closest("[data-guru-restart]")){ guruRestart(); return; }
+}
+var guruChatEl = document.getElementById("guru-chat");
+var guruOptsEl = document.getElementById("guru-options");
+if (guruChatEl) guruChatEl.addEventListener("click", guruClick);
+if (guruOptsEl) guruOptsEl.addEventListener("click", guruClick);
+var guruInputEl = document.getElementById("guru-input");
+var guruSendEl = document.getElementById("guru-send");
+function guruSend(){
+  var v = (guruInputEl.value || "").trim();
+  if (!v) return;
+  guruInputEl.value = "";
+  guruFreeText(v);
+}
+if (guruSendEl) guruSendEl.addEventListener("click", guruSend);
+if (guruInputEl) guruInputEl.addEventListener("keydown", function(e){ if (e.key === "Enter") guruSend(); });
+
+/* ----- KinoGuru znalostní odpovědi (jen z obsahu appky) ----- */
+function guruPopcornAnswer(){
+  guruLog.push({ kind: "bot", text: g("Jasně — naše Popcorn menu! 🍿 3 l popcornu + nápoj za 100 Kč. A dobrá zpráva: cokoliv si koupíš na našem baru, můžeš si vzít s sebou do sálu.", "Sure — our Popcorn menu! 🍿 3 l of popcorn + a drink for 100 Kč. And good news: anything you buy at our bar can go with you into the auditorium.") });
+  guruLog.push({ kind: "offer", offer: "popcorn" });
+  guruLog.push({ kind: "action", label: g("🎟️ Všechny vouchery", "🎟️ All vouchers"), target: "vouchery" });
+}
+function guruOffersAnswer(){
+  guruLog.push({ kind: "bot", text: g("Tohle teď u nás frčí: 🎉", "Here's what's on offer right now: 🎉") });
+  guruLog.push({ kind: "offer", offer: "popcorn" });
+  guruLog.push({ kind: "offer", offer: "avengers" });
+  guruLog.push({ kind: "pass" });
+  guruLog.push({ kind: "action", label: g("🎟️ Otevřít Naše vouchery", "🎟️ Open our vouchers"), target: "vouchery" });
+}
+function guruPermanentkaAnswer(){
+  guruLog.push({ kind: "bot", text: g("Zlatá permanentka 🎟️ — pro ty, co chodí do kina často. 6 filmů za 1 000 Kč, nebo 10 filmů za 1 500 Kč. Platí v obou kinech, vstupy ti v čase nepropadají a při 5. návštěvě dostaneš voucher na popcorn zdarma. Založíš si ji tady v appce — stačí jméno, e-mail a telefon. Zaplatíš na pokladně a jakmile ji Marian schválí, je aktivní.", "The Golden season pass 🎟️ — for frequent cinema-goers. 6 films for 1 000 Kč, or 10 films for 1 500 Kč. Valid at both cinemas, entries never expire, and on your 5th visit you get a free popcorn voucher. Register right here in the app — name, e-mail and phone. Pay at the box office and once Marian approves it, it's active.") });
+  guruLog.push({ kind: "pass" });
+}
+function guruKartickaAnswer(){
+  guruLog.push({ kind: "bot", text: g("Věrnostní kartička ⭐ Funguje jednoduše: za každou koupenou vstupenku ti pokladní přidá 1 razítko a za 9 razítek máš vstup zdarma. Kartička je jedna pro obě kina — razítka se sčítají. Zaregistruj se v sekci Kartička, pokladní ti ji při návštěvě aktivuje a razítka pak vidíš živě tady v appce.", "The loyalty card ⭐ Simple: the cashier adds 1 stamp for every ticket you buy, and 9 stamps earn you a free entry. One card covers both cinemas — stamps add up. Register in the Kartička section, the cashier activates it on your visit, and you watch your stamps live here in the app.") });
+  guruLog.push({ kind: "action", label: g("🪪 Otevřít Kartičku", "🪪 Open the loyalty card"), target: "karticka" });
+}
+function guruNavigationAnswer(){
+  guruLog.push({ kind: "bot", text: g("Jasně, naviguju tě! 📍 Kino Drahomíru najdeš na adrese Vítězná 50, Karlovy Vary a Kino Čas na T. G. Masaryka 541/3, Karlovy Vary. Klepni a Mapy Google tě dovedou až ke dveřím:", "Sure, I'll navigate you! 📍 Kino Drahomíra is at Vítězná 50, Karlovy Vary and Kino Čas at T. G. Masaryka 541/3, Karlovy Vary. Tap and Google Maps will take you right to the door:") });
+  guruLog.push({ kind: "action", label: g("🧭 Navigovat do Drahomíry", "🧭 Navigate to Drahomíra"), target: "url:" + CINEMAS.drahomira.map });
+  guruLog.push({ kind: "action", label: g("🧭 Navigovat do Kina Čas", "🧭 Navigate to Kino Čas"), target: "url:" + CINEMAS.cas.map });
+}
+function guruVlnyAnswer(){
+  guruLog.push({ kind: "bot", text: g("Agentura VLNY — náš partner — chystá tyhle akce: 🎶", "Agentura VLNY — our partner — has these events coming up: 🎶") });
+  var today = todayIso(), lines = [];
+  for (var i = 0; i < VLNY_EVENTS.length && lines.length < 3; i++){
+    var x = VLNY_EVENTS[i];
+    if (x[0] >= today) lines.push("• " + x[2] + " · " + x[1] + " · " + x[3]);
+  }
+  if (lines.length) guruLog.push({ kind: "bot", text: lines.join("\n") });
+  guruLog.push({ kind: "action", label: g("🎶 Otevřít Agenturu VLNY", "🎶 Open Agentura VLNY"), target: "vlny" });
+}
+function guruCulturalAnswer(){
+  var now = Date.now();
+  var fut = SCREENINGS.filter(function(s){ return isCultural(s) && guruStarts(s) > now; })
+    .sort(function(a, b){ return guruStarts(a) - guruStarts(b); });
+  if (!fut.length){
+    guruLog.push({ kind: "bot", text: g("Žádnou kulturní akci teď v programu nevidím — ale filmy hrajeme pořád. Mrkni na program: 🎬", "I don't see a cultural event in the programme right now — but films are always on. Check the programme: 🎬") });
+    guruLog.push({ kind: "action", label: g("📅 Celý program", "📅 Full programme"), target: "program" });
+    return;
+  }
+  guruLog.push({ kind: "bot", text: g("Nejbližší kulturní akce u nás: 🎭", "The nearest cultural events with us: 🎭") });
+  var seen = {}, count = 0;
+  for (var i = 0; i < fut.length && count < 3; i++){
+    var key = norm(fut[i].title) + fut[i].date;
+    if (seen[key]) continue;
+    seen[key] = true;
+    guruLog.push({ kind: "rec", screening: fut[i], text: "" });
+    count++;
+  }
+}
+function guruHelpAnswer(kind){
+  if (kind === "tickets"){
+    guruLog.push({ kind: "bot", text: g("Vstupenky koupíš raz dva: 🎟️\n1) V Programu si vyber film a čas.\n2) Na kartě projekce klepni na Vstupenky — otevře se prodej přesně na tuhle projekci.\n3) Vyber si sedadla a zaplať online.\nA samozřejmě je koupíš i na pokladně kina.", "Tickets are easy: 🎟️\n1) Pick a film and time in the Programme.\n2) Tap Tickets on the screening card — it opens sales for exactly that screening.\n3) Choose your seats and pay online.\nOr just buy them at the box office.") });
+    guruLog.push({ kind: "action", label: g("📅 Otevřít Program", "📅 Open the Programme"), target: "program" });
+  } else if (kind === "karticka"){
+    guruLog.push({ kind: "bot", text: g("Kartičku získáš takhle: 🪪\n1) V menu otevři Kartičku a zaregistruj se (jméno + e-mail).\n2) Při návštěvě kina ukaž na pokladně svůj kód/QR — pokladní ti kartičku aktivuje.\n3) Za každou vstupenku pak dostaneš razítko a za 9 razítek máš vstup zdarma. Razítka vidíš živě v appce.", "Here's how to get the loyalty card: 🪪\n1) Open Kartička in the menu and register (name + e-mail).\n2) At the cinema, show your code/QR at the box office — the cashier activates your card.\n3) You then earn a stamp per ticket, and 9 stamps mean a free entry. Stamps show live in the app.") });
+    guruLog.push({ kind: "action", label: g("🪪 Otevřít Kartičku", "🪪 Open the loyalty card"), target: "karticka" });
+  } else if (kind === "permanentka"){
+    guruLog.push({ kind: "bot", text: g("Permanentku získáš takhle: 🎟️\n1) V sekci Permanentka vyplň jméno, e-mail a telefon a vyber si 6 nebo 10 filmů.\n2) Na pokladně zaplať (1 000 Kč / 1 500 Kč).\n3) Pokladní označí zaplaceno a pošle žádost ke schválení.\n4) Po schválení je permanentka aktivní a vstupy čerpáš na pokladně.", "Here's how to get the season pass: 🎟️\n1) In the Permanentka section, fill in your name, e-mail and phone and pick 6 or 10 films.\n2) Pay at the box office (1 000 Kč / 1 500 Kč).\n3) The cashier marks it paid and sends it for approval.\n4) Once approved, the pass is active and you redeem entries at the box office.") });
+    guruLog.push({ kind: "action", label: g("🎟️ Otevřít Permanentku", "🎟️ Open the season pass"), target: "permanentka" });
+  } else if (kind === "install"){
+    guruLog.push({ kind: "bot", text: g("Appku si uložíš na plochu takhle: 📲\niPhone: otevři ji v Safari, klepni na ikonu Sdílet a zvol Přidat na plochu.\nAndroid: v Chromu klepni na ⋮ a zvol Přidat na plochu / Nainstalovat aplikaci.\nPak máš kino pořád po ruce.", "Save the app to your home screen like this: 📲\niPhone: open it in Safari, tap Share and choose Add to Home Screen.\nAndroid: in Chrome tap ⋮ and choose Add to Home screen / Install app.\nThen the cinema is always at hand.") });
+  } else {
+    guruLog.push({ kind: "bot", text: g("Všechno najdeš v menu — klepni na ☰ Menu vpravo dole. Je tam Kartička, KinoGuru, Soutěže, Zlatá permanentka, Naše kina i Agentura VLNY. A Program s Kalendářem máš pořád dole na liště. 🧭", "Everything lives in the menu — tap ☰ Menu at bottom right. You'll find the loyalty card, KinoGuru, competitions, the Golden season pass, Our cinemas and Agentura VLNY. The Programme and Calendar are always on the bottom bar. 🧭") });
+  }
+}
+var GURU_TITLE_STOP = ["neco", "rodina", "film", "filmu", "filmy", "kino", "kina", "dnes", "zitra", "vecer", "velky", "velka", "novy", "nova", "nove", "posledni", "jako", "cast"];
+function guruTokenHit(tok, n){
+  if (n.indexOf(tok) !== -1) return true;
+  var need = tok.length - 1;
+  if (need < 3) return false;
+  var pre = tok.slice(0, need);
+  var words = n.split(" ");
+  for (var i = 0; i < words.length; i++){
+    var clean = words[i].replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
+    if (clean.length >= 4 && clean.indexOf(pre) === 0) return true;
+  }
+  return false;
+}
+function guruFindFilm(n, allowToken){
+  var titles = [];
+  SCREENINGS.forEach(function(s){ if (titles.indexOf(s.title) === -1) titles.push(s.title); });
+  var bestTitle = null;
+  titles.forEach(function(tt){
+    var nt = norm(tt);
+    if (nt && n.indexOf(nt) !== -1 && (bestTitle === null || nt.length > norm(bestTitle).length)) bestTitle = tt;
+  });
+  if (bestTitle === null && allowToken){
+    var bestLen = 0;
+    titles.forEach(function(tt){
+      var toks = norm(tt).split(" ");
+      for (var i = 0; i < toks.length; i++){
+        var tok = toks[i].replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
+        var candidate = (i === 0 && tok.length >= 4) || tok.length >= 6;
+        if (!candidate || GURU_TITLE_STOP.indexOf(tok) !== -1) continue;
+        if (guruTokenHit(tok, n) && tok.length > bestLen){ bestLen = tok.length; bestTitle = tt; }
+      }
+    });
+  }
+  if (bestTitle === null) return null;
+  var now = Date.now(), best = null;
+  SCREENINGS.forEach(function(s){
+    if (s.title !== bestTitle || guruStarts(s) <= now) return;
+    if (!best || guruStarts(s) < guruStarts(best)) best = s;
+  });
+  if (!best) SCREENINGS.forEach(function(s){ if (s.title === bestTitle) best = s; });
+  return best;
+}
+function guruFilmInfo(rep){
+  guruLastTitle = rep.title;
+  var fd = guruFd(rep);
+  var lines = ["🎬 " + rep.title];
+  var facts = [];
+  if (guruGenres(rep)) facts.push(guruGenres(rep));
+  var dur = guruDur(rep);
+  if (dur > 0) facts.push(dur + " min");
+  if (guruAge(rep)) facts.push(guruAge(rep));
+  var cs = guruCsfd(rep);
+  if (cs > 0) facts.push("ČSFD " + cs + " %");
+  var director = rep.director || fd.director || "";
+  if (director) facts.push(g("Režie: ", "Director: ") + director);
+  if (facts.length) lines.push(facts.join(" · "));
+  var desc = guruDesc(rep);
+  if (desc) lines.push("", desc);
+  else lines.push("", g("Oficiální popisek u tohohle filmu v datech nemám — ale vím, kde a kdy hraje:", "I don't have an official synopsis for this one in my data — but I know where and when it plays:"));
+  guruLog.push({ kind: "bot", text: lines.join("\n") });
+  var now = Date.now();
+  ["drahomira", "cas"].forEach(function(cin){
+    var best = null;
+    SCREENINGS.forEach(function(s){
+      if (s.title !== rep.title || s.cinema !== cin || guruStarts(s) <= now) return;
+      if (!best || guruStarts(s) < guruStarts(best)) best = s;
+    });
+    if (best) guruLog.push({ kind: "rec", screening: best, text: "" });
+  });
+  var tr = trailerUrlFor(rep) || rep.trailerSearchUrl || "";
+  if (tr) guruLog.push({ kind: "action", label: "▶ " + g("Trailer", "Trailer"), target: "url:" + tr });
+  var ce = CSFD_RATINGS[rep.title];
+  if (ce) guruLog.push({ kind: "action", label: "ČSFD " + ce.rating + " %", target: "url:" + ce.url });
+}
+function guruParseFacets(n){
+  var found = false, mood = "";
+  if (guruKw(n, "smat", "zasmat", "komedi", "vtipn", "sranda", "humor", "stand-up", "stand up")) mood = "smat";
+  else if (guruKw(n, "bat se", "strach", "horor", "desiv", "strasid", "duchar")) mood = "bat";
+  else if (guruKw(n, "dojmout", "dojemn", "dojak", "drama", "slz")) mood = "dojmout";
+  else if (guruKw(n, "napeti", "napinav", "thriller", "detektiv", "zlocin", "zahad")) mood = "napeti";
+  else if (guruKw(n, "romanti", "laska", "rande", "zamilovan")) mood = "romantika";
+  else if (guruKw(n, "akcni", "dobrodruz", "scifi", "sci-fi", "fantasy", "superhrdin")) mood = "akce";
+  else if (guruKw(n, "cokoliv", "prekvap", "je mi to jedno")) mood = "cokoliv";
+  if (mood){ guruMood = mood; found = true; }
+  var comp = "";
+  if (guruKw(n, "deti", "detmi", "rodin", "synem", "dcerou", "vnouc", "pohadk")) comp = "deti";
+  else if (guruKw(n, "pritel", "partner", "manzel", "holkou", "klukem", "rande")) comp = "partner";
+  else if (guruKw(n, "parta", "partou", "kamarad", "kamos")) comp = "parta";
+  else if (guruKw(n, "senior", "babick", "dedeck", "duchodc")) comp = "seniori";
+  else if (guruKw(n, "jdu sam", "o samote", "samot")) comp = "sam";
+  if (comp){ guruCompanion = comp; found = true; }
+  var when = "";
+  if (n.indexOf("vecer") !== -1) when = "vecer";
+  else if (n.indexOf("dnes") !== -1) when = "dnes";
+  else if (n.indexOf("zitra") !== -1) when = "zitra";
+  else if (guruKw(n, "vikend", "sobot", "nedel", "patek")) when = "vikend";
+  if (when){ guruWhen = when; found = true; }
+  if (n.indexOf("drahomir") !== -1){ guruCinema = "drahomira"; found = true; }
+  else if (guruKw(n, "kino cas", "v case", "do casu")){ guruCinema = "cas"; found = true; }
+  if (guruKw(n, "kratk", "kratsi")){ guruLength = "short"; found = true; }
+  else if (n.indexOf("dlouh") !== -1){ guruLength = "long"; found = true; }
+  if (guruKw(n, "dabing", "dabov")){ guruVersionPref = "dabing"; found = true; }
+  else if (n.indexOf("titulk") !== -1){ guruVersionPref = "titulky"; found = true; }
+  else if (n.indexOf("ukrajin") !== -1){ guruVersionPref = "ukrajinsky"; found = true; }
+  else if (n.indexOf("originaln") !== -1){ guruVersionPref = "original"; found = true; }
+  return found;
+}
+function guruFreeText(raw){
+  var n = norm(raw);
+  guruLog.push({ kind: "user", text: raw });
+  function done(){ guruRender(); }
+  if (n.length <= 24 && (n.indexOf("ahoj") === 0 || n.indexOf("cau") === 0 || n.indexOf("zdar") === 0 || n.indexOf("dobry den") === 0 || n.indexOf("hej") === 0)){
+    guruLog.push({ kind: "bot", text: g("Ahoj! 👋 Tak co, jdeme na film?", "Hi! 👋 So, shall we pick a film?") });
+    if (guruStep < 3) guruAskNext();
+    return done();
+  }
+  if (n.length <= 30 && guruKw(n, "dekuju", "dekuji", "diky")){
+    guruLog.push({ kind: "bot", text: g("Rádo se stalo! 🍿 Uvidíme se v kině.", "You're welcome! 🍿 See you at the cinema.") });
+    return done();
+  }
+  if (n.indexOf("kde najdu") !== -1 || n.indexOf("kde je") !== -1){
+    var target = "", label = "";
+    if (n.indexOf("kartick") !== -1){ target = "karticka"; label = "🪪 Kartička"; }
+    else if (n.indexOf("permanent") !== -1){ target = "permanentka"; label = "🎟️ Permanentka"; }
+    else if (guruKw(n, "voucher", "nabidk")){ target = "vouchery"; label = "🎟️ Naše vouchery"; }
+    else if (n.indexOf("soutez") !== -1){ target = "souteze"; label = "🏆 Soutěže"; }
+    else if (n.indexOf("vlny") !== -1){ target = "vlny"; label = "🎶 Agentura VLNY"; }
+    else if (n.indexOf("program") !== -1){ target = "program"; label = "📅 Program"; }
+    else if (n.indexOf("kalendar") !== -1){ target = "kalendar"; label = "🗓️ Kalendář"; }
+    guruLog.push({ kind: "bot", text: g("Najdeš to v menu (☰ Menu vpravo dole) — nebo tě tam vezmu rovnou:", "It's in the menu (☰ Menu, bottom right) — or let me take you straight there:") });
+    if (target) guruLog.push({ kind: "action", label: label, target: target });
+    else guruHelpAnswer("where");
+    return done();
+  }
+  if (guruKw(n, "nabidk", "slev") || (n.indexOf("akce") !== -1 && guruKw(n, "jak", "mate", "probiha"))){
+    guruOffersAnswer();
+    return done();
+  }
+  if (guruKw(n, "dostanu", "dostaneme", "navigac", "adres", "dojedu", "dojdu", "kde sidli", "jak se k vam")){
+    guruNavigationAnswer();
+    return done();
+  }
+  if (n.indexOf("jak") !== -1 && guruKw(n, "vstupenk", "koupim", "koupit")){ guruHelpAnswer("tickets"); return done(); }
+  if (n.indexOf("jak") !== -1 && n.indexOf("kartick") !== -1){ guruHelpAnswer("karticka"); return done(); }
+  if (n.indexOf("jak") !== -1 && n.indexOf("permanent") !== -1){ guruHelpAnswer("permanentka"); return done(); }
+  if (guruKw(n, "plochu", "ulozim", "ulozit appku", "nainstal")){ guruHelpAnswer("install"); return done(); }
+  if (n.indexOf("trailer") !== -1){
+    var f = guruFindFilm(n, true);
+    if (!f && guruLastTitle) f = guruFindFilm(norm(guruLastTitle), true);
+    if (f){
+      guruLastTitle = f.title;
+      var tr = trailerUrlFor(f) || f.trailerSearchUrl || "";
+      if (tr){
+        guruLog.push({ kind: "bot", text: g("Tady je trailer: 🎬 ", "Here's the trailer: 🎬 ") + f.title });
+        guruLog.push({ kind: "action", label: "▶ " + g("Trailer", "Trailer"), target: "url:" + tr });
+      } else {
+        guruLog.push({ kind: "bot", text: g("Trailer k filmu ", "I don't have a trailer for ") + f.title + g(" v datech nemám — ale hraje u nás:", " in my data — but it plays with us:") });
+        guruLog.push({ kind: "rec", screening: f, text: "" });
+      }
+    } else {
+      guruLog.push({ kind: "bot", text: g("Ke kterému filmu? Napiš mi jeho název 🎬", "For which film? Tell me its title 🎬") });
+    }
+    return done();
+  }
+  var infoTrigger = guruKw(n, "o cem", "rekni mi", "jaky je", "jaka je", "info o", "popis", "predstav", "ukaz mi", "chci vedet");
+  var film = guruFindFilm(n, infoTrigger);
+  if (film){ guruFilmInfo(film); return done(); }
+  if (n.indexOf("permanent") !== -1){ guruPermanentkaAnswer(); return done(); }
+  if (n.indexOf("kartick") !== -1 || n.indexOf("razitk") !== -1){ guruKartickaAnswer(); return done(); }
+  if (n.indexOf("vlny") !== -1){ guruVlnyAnswer(); return done(); }
+  if (guruKw(n, "kulturni", "stand-up", "stand up", "koncert", "divadl", "listovan", "zive akce")){ guruCulturalAnswer(); return done(); }
+  if (guruKw(n, "popcorn", "obcerstven", "baru", "napoj", "jidlo", "piti")){ guruPopcornAnswer(); return done(); }
+  if (guruKw(n, "porad", "doporuc", "nevim na co", "co vybrat", "co hraj", "co davaj")){
+    guruLog.push({ kind: "bot", text: g("Rád poradím! 🎬", "Happy to help! 🎬") });
+    guruParseFacets(n);
+    if (guruMood && guruCompanion && guruWhen){ guruShown = {}; guruRecommend(false); }
+    else guruAskNext();
+    return done();
+  }
+  if (guruParseFacets(n)){
+    if (guruStep >= 3){ guruShown = {}; guruRecommend(false); }
+    else guruAskNext();
+    return done();
+  }
+  guruLog.push({ kind: "bot", text: g("Hmm, tohle je mimo můj filmový obzor 🎬 Jsem guru přes naše kina — umím vybrat film z programu, říct ti o filmu, o kulturních akcích, nabídkách, permanentce i kartičce a navigovat tě k nám. Zkus to jinak — nebo si vyber z možností.", "Hmm, that's beyond my film horizon 🎬 I'm the guru for our cinemas — I can pick a film from the programme, tell you about a film, cultural events, offers, the season pass or the loyalty card, and navigate you to us. Try asking differently — or pick from the options.") });
+  done();
+}
+
+/* ----- KinoGuru: idle bublina (build 48: bez plovoucího tlačítka,
+   bublina se kotví nad položku KinoGuru v dolní liště) ----- */
+var guruBubbleEl = document.getElementById("guru-bubble");
+var guruNavBtn = document.querySelector('.bottomnav [data-nav="kinoguru"]');
+var guruLastAct = Date.now();
+var guruNudgesShown = {};
+var guruBubbleType = "", guruBubbleScreening = null, guruBubbleTimer = null;
+function guruBubbleAllowed(){
+  return (state.view === "program" || state.view === "kalendar")
+    && !document.body.classList.contains("intro-open")
+    && !document.querySelector(".modal:not([hidden])")
+    && !(typeof menuDrawer !== "undefined" && menuDrawer && menuDrawer.classList.contains("open"));
+}
+function guruBubbleUpdate(){
+  if (!guruBubbleAllowed()) guruHideBubble();
+}
+function guruHideBubble(){
+  if (guruBubbleTimer){ clearTimeout(guruBubbleTimer); guruBubbleTimer = null; }
+  if (guruBubbleEl) guruBubbleEl.hidden = true;
+  guruBubbleType = ""; guruBubbleScreening = null;
+}
+/* Centers the bubble horizontally on the KinoGuru bottom-bar item and
+   points its tail (--guru-tail) at the item. Must run while the bubble
+   is visible so offsetWidth is real. */
+function guruPositionBubble(){
+  if (!guruBubbleEl || !guruNavBtn) return;
+  var r = guruNavBtn.getBoundingClientRect();
+  if (!r.width) return;
+  var bw = guruBubbleEl.offsetWidth;
+  var center = r.left + r.width / 2;
+  var left = center - bw / 2;
+  var maxLeft = window.innerWidth - bw - 8;
+  if (left > maxLeft) left = maxLeft;
+  if (left < 8) left = 8;
+  guruBubbleEl.style.left = left + "px";
+  var tail = center - left - 7;
+  var maxTail = bw - 26;
+  if (tail > maxTail) tail = maxTail;
+  if (tail < 10) tail = 10;
+  guruBubbleEl.style.setProperty("--guru-tail", tail + "px");
+}
+["pointerdown", "keydown"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    guruLastAct = Date.now();
+    if (guruBubbleEl && !guruBubbleEl.hidden && e.target !== guruBubbleEl) guruHideBubble();
+  }, true);
+});
+function guruNearestAtCinema(cinema){
+  var today = todayIso(), now = Date.now(), best = null;
+  SCREENINGS.forEach(function(s){
+    if (s.cinema !== cinema || s.date !== today) return;
+    var st = guruStarts(s);
+    if (st <= now) return;
+    if (!best || st < guruStarts(best)) best = s;
+  });
+  return best;
+}
+function guruIdleTick(){
+  guruBubbleUpdate();
+  if (!guruBubbleAllowed()) return;
+  if (!guruBubbleEl || !guruBubbleEl.hidden) return;
+  if (Date.now() - guruLastAct < 50000) return;
+  var ae = document.activeElement;
+  if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA")) return;
+  var order = ["vyber", "cas", "popcorn", "drahomira", "filmdne", "popcorn2"];
+  for (var i = 0; i < order.length; i++){
+    var type = order[i];
+    if (guruNudgesShown[type]) continue;
+    var text = null, target = null;
+    if (type === "vyber") text = g("Už máš vybraný film? 🎬", "Picked a film yet? 🎬");
+    else if (type === "cas" || type === "drahomira"){
+      var s = guruNearestAtCinema(type);
+      if (!s) continue;
+      target = s;
+      text = APP_LANG === "en"
+        ? "Shall we go to " + CINEMAS[type].name + "? Today: " + s.title + " at " + s.time + " 🎬"
+        : "Jdeme do " + (type === "cas" ? "Kina Čas" : "Drahomíry") + "? Dnes hrají " + s.title + " v " + s.time + " 🎬";
+    }
+    else if (type === "popcorn") text = g("Nebo dáme popcorn? 🍿", "How about some popcorn? 🍿");
+    else if (type === "popcorn2") text = g("Dáš si Popcorn menu za 100 Kč? 🍿", "Fancy the Popcorn menu for 100 Kč? 🍿");
+    else if (type === "filmdne"){
+      var f = (typeof filmDnePick === "function") ? filmDnePick() : null;
+      if (!f || f.date !== todayIso()) continue;
+      target = f;
+      text = g("Už jsi viděl dnešní Film dne? 🎬", "Seen today's Film of the Day yet? 🎬");
+    }
+    if (!text) continue;
+    guruNudgesShown[type] = true;
+    guruBubbleType = type; guruBubbleScreening = target;
+    guruBubbleEl.textContent = text;
+    guruBubbleEl.hidden = false;
+    guruPositionBubble();
+    guruBubbleTimer = setTimeout(guruHideBubble, 6000);
+    return;
+  }
+}
+function guruBubbleTap(){
+  var type = guruBubbleType, target = guruBubbleScreening;
+  guruHideBubble();
+  showView("kinoguru", "kinoguru");
+  if (type === "popcorn" || type === "popcorn2"){
+    guruPopcornAnswer();
+    guruRender();
+  } else if (target){
+    guruLog.push({ kind: "bot", text: g("Jasně, jdeme na to! 🎬", "Let's go! 🎬") });
+    guruLog.push({ kind: "rec", screening: target, text: guruReason(target) });
+    guruLastTitle = target.title;
+    guruStep = 3;
+    guruRender();
+  }
+}
+if (guruBubbleEl) guruBubbleEl.addEventListener("click", guruBubbleTap);
+setInterval(guruIdleTick, 15000);
+guruBubbleUpdate();
+
 renderBigCalendar();
 renderFeed();
 renderHome();
@@ -5461,7 +6321,7 @@ renderVlny();
 renderCompetitions();
 renderPripravujeme();
 var startView = (location.hash || "").replace("#","");
-if (["kalendar","vlny","vouchery","souteze","karticka","permanentka","pripravujeme"].indexOf(startView) !== -1) showView(startView);
+if (["kalendar","vlny","vouchery","souteze","karticka","permanentka","pripravujeme","kinoguru"].indexOf(startView) !== -1) showView(startView);
 </script>
 </body>
 </html>
