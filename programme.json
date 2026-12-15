@@ -1,167 +1,12 @@
 {
- "updatedAt": "2026-12-14",
- "generatedAt": "2026-12-14T14:14:17.212119+01:00",
+ "updatedAt": "2026-12-15",
+ "generatedAt": "2026-12-15T20:21:48.509587+01:00",
  "sources": [
   "https://www.kinocas.eu/",
   "https://www.kinodrahomira.cz/"
  ],
- "count": 85,
+ "count": 78,
  "screenings": [
-  {
-   "cinema": "cas",
-   "date": "2026-12-14",
-   "time": "17:00",
-   "title": "Něco jako rodina",
-   "version": "2D projekce · Originální verze",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/9158fbe4e3ce099e359296578997a57d0e17cf50-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142862",
-   "categories": [],
-   "description": "Vila bohatého Viktora Hoffmana se během víkendu zaplní hosty, kteří si myslí, že přijeli pro kus dědictví. Spisovatel v tvůrčí krizi, jeho unavená manželka, bývalá milenka, ambiciózní realitní makléř a teatrální kadeřník s čivavou tvoří výbušnou směs, která nepotřebuje jiskru – stačí trochu vína. A když se ukáže, že všechno je jinak, než si mysleli, spustí se bláznivá lavina, protože všichni chtějí přijít pravdě na kloub – a trochu i k majetku.",
-   "durationMin": 97,
-   "genres": "Komedie",
-   "director": "Zuzana Marianková",
-   "cast": "Tereza Ramba, Jakub Prachař, Zuzana Mauréry, Elizaveta Maximová, Stanislav Majer, Tomáš Maštalír",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=N%C4%9Bco+jako+rodina+trailer",
-   "csfdUrl": "https://www.csfd.cz/film/1799850-neco-jako-rodina/prehled/",
-   "csfdRating": 65
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-14",
-   "time": "19:30",
-   "title": "Spider-Man: /Zbrusu/ Zbrusu nový den",
-   "version": "2D projekce · České titulky",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/e118b1557ad0fa6667f231d81cc2c82c41a431f2-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142863",
-   "categories": [
-    "topky"
-   ],
-   "description": "Spider-Man se vrací na velká plátna! Prodloužená verze úspěšného filmu s názvem Spider-Man: (Zbrusu) Zbrusu nový den (Spider-Man: (Brand New) Brand New Day) dorazí do českých kin 3. prosince 2026. Předprodej vstupenek odstartuje již 19. listopadu 2026. Po mimořádném úspěchu v kinech, kde snímek Spider-Man: Zbrusu nový den od Sony Pictures lámal rekordy v tržbách i návštěvnosti, se oblíbený superhrdina vrací na velká plátna v prodloužené verzi. Ta nabídne dosud neviděné scény, včetně nové scény s Rosario Dawson v roli Claire Templeové, zdravotní sestry, která na noční směně ošetřuje raněné superhrdiny, a několik dalších překvapení. Diváci tak budou mít možnost objevit další části příběhu Petera Parkera",
-   "durationMin": 152,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Destin Daniel Cretton",
-   "cast": "Tom Holland, Zendaya, Sadie Sink, Jacob Batalon, Jon Bernthal, Liza Colón-Zayas",
-   "trailerUrl": "https://www.youtube.com/embed/2brblD_a14w",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdUrl": "https://www.csfd.cz/film/1591126-spider-man-zbrusu-novy-den/prehled/",
-   "csfdRating": 83
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-14",
-   "time": "19:45",
-   "title": "Na nové začátky!",
-   "version": "české titulky",
-   "note": "",
-   "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/na-nove-zacatky.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142961?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Na+nov%C3%A9+za%C4%8D%C3%A1tky%21+trailer",
-   "csfdUrl": "https://www.csfd.cz/film/1628019-na-nove-zacatky/prehled/",
-   "csfdRating": 72
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-15",
-   "time": "15:00",
-   "title": "Dřevorubec /Projekce pro seniory/",
-   "version": "2D projekce · Originální verze",
-   "note": "Projekce pro seniory",
-   "poster": "https://attendio-library.attendio.online/266a1fa4cb1f097135b99431c5068ce007506afb-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142865",
-   "categories": [
-    "senior"
-   ],
-   "description": "Jana má perfektně rozjetou kariéru v hlavním městě, vztah se svým šéfem a jasnou představu o budoucnosti. Jenže místo vysněného života a svatby končí na rodinné pile svého problematického otce, kterou její přítel tajně koupil. Uprostřed beskydských lesů rychle zjistí, že marketingové prezentace na řízení pily nestačí. Když navíc vyhodí Pavla – muže, bez kterého se podnik neobejde – spustí řetězec událostí, jež jí převrátí život naruby. Romantická komedie o návratech, které jsme neplánovali, a o tom, že někdy musíme ztratit půdu pod nohama, abychom konečně našli místo, kam skutečně patříme.",
-   "durationMin": 98,
-   "genres": "Romantický, Komedie",
-   "director": "Petr Zahrádka",
-   "cast": "Pavla Gajdošíková, Adam Vacula, Marek Lambora, Martin Pechlát, Michaela Petřeková",
-   "trailerUrl": "https://www.youtube.com/embed/WxpNcBp73Rs",
-   "ageRating": "Přístupné bez omezení",
-   "csfdUrl": "https://www.csfd.cz/film/1826382-drevorubac/prehled/",
-   "csfdRating": 60
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-15",
-   "time": "17:00",
-   "title": "Asterix a Obelix: Království Núbie",
-   "version": "2D projekce · Český dabing",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/430bd1b9110c563f720896a399615423177ef2dc-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142867",
-   "categories": [
-    "topky",
-    "deti"
-   ],
-   "description": "Vesnice, která už tolikrát odolala římské přesile, tentokrát čelí úplně jinému problému. Do kouzelného lektvaru se nešťastnou náhodou přimíchá elixír mládí a její obyvatelé se promění v děti. Zatímco Římané představují hrozbu, na kterou teď malí Galové rozhodně nejsou připraveni, Asterix a Obelix musí najít způsob, jak nečekanou pohromu zvrátit. Záchrana však leží daleko za hranicemi Galie – v tajemném království Núbie, kde se nachází potřebná protilátka. Začíná tak výprava za lékem, který má slavnou vesnici postavit zpátky na nohy…",
-   "durationMin": 100,
-   "genres": "Animovaný, Pro děti",
-   "director": "Alexandre Heboyan",
-   "trailerUrl": "https://www.youtube.com/embed/ha0rNxdueJc",
-   "ageRating": "Přístupné bez omezení",
-   "csfdUrl": "https://www.csfd.cz/film/1689647-asterix-a-obelix-kralovstvi-nubie/prehled/",
-   "csfdRating": 73
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-15",
-   "time": "17:00",
-   "title": "Dřevorubec /Projekce pro seniory/",
-   "version": "originální verze",
-   "note": "Projekce pro seniory",
-   "poster": "https://attendio-library.attendio.online/266a1fa4cb1f097135b99431c5068ce007506afb-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142962?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [
-    "senior"
-   ],
-   "description": "Jana má perfektně rozjetou kariéru v hlavním městě, vztah se svým šéfem a jasnou představu o budoucnosti. Jenže místo vysněného života a svatby končí na rodinné pile svého problematického otce, kterou její přítel tajně koupil. Uprostřed beskydských lesů rychle zjistí, že marketingové prezentace na řízení pily nestačí. Když navíc vyhodí Pavla – muže, bez kterého se podnik neobejde – spustí řetězec událostí, jež jí převrátí život naruby. Romantická komedie o návratech, které jsme neplánovali, a o tom, že někdy musíme ztratit půdu pod nohama, abychom konečně našli místo, kam skutečně patříme.",
-   "durationMin": 98,
-   "genres": "Romantický, Komedie",
-   "director": "Petr Zahrádka",
-   "cast": "Pavla Gajdošíková, Adam Vacula, Marek Lambora, Martin Pechlát, Michaela Petřeková",
-   "trailerUrl": "https://www.youtube.com/embed/WxpNcBp73Rs",
-   "csfdUrl": "https://www.csfd.cz/film/1826382-drevorubac/prehled/",
-   "csfdRating": 60
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-15",
-   "time": "19:30",
-   "title": "Spider-Man: /Zbrusu/ Zbrusu nový den",
-   "version": "2D projekce · České titulky",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/e118b1557ad0fa6667f231d81cc2c82c41a431f2-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142871",
-   "categories": [],
-   "description": "Spider-Man se vrací na velká plátna! Prodloužená verze úspěšného filmu s názvem Spider-Man: (Zbrusu) Zbrusu nový den (Spider-Man: (Brand New) Brand New Day) dorazí do českých kin 3. prosince 2026. Předprodej vstupenek odstartuje již 19. listopadu 2026. Po mimořádném úspěchu v kinech, kde snímek Spider-Man: Zbrusu nový den od Sony Pictures lámal rekordy v tržbách i návštěvnosti, se oblíbený superhrdina vrací na velká plátna v prodloužené verzi. Ta nabídne dosud neviděné scény, včetně nové scény s Rosario Dawson v roli Claire Templeové, zdravotní sestry, která na noční směně ošetřuje raněné superhrdiny, a několik dalších překvapení. Diváci tak budou mít možnost objevit další části příběhu Petera Parkera",
-   "durationMin": 152,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Destin Daniel Cretton",
-   "cast": "Tom Holland, Zendaya, Sadie Sink, Jacob Batalon, Jon Bernthal, Liza Colón-Zayas",
-   "trailerUrl": "https://www.youtube.com/embed/2brblD_a14w",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdUrl": "https://www.csfd.cz/film/1591126-spider-man-zbrusu-novy-den/prehled/",
-   "csfdRating": 83
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-15",
-   "time": "19:30",
-   "title": "Láska nebeská",
-   "version": "české titulky",
-   "note": "",
-   "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/laska-nebeska.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142963?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=L%C3%A1ska+nebesk%C3%A1+trailer",
-   "csfdUrl": "https://www.csfd.cz/film/43677-laska-nebeska/prehled/",
-   "csfdRating": 85
-  },
   {
    "cinema": "cas",
    "date": "2026-12-16",
@@ -224,9 +69,9 @@
    "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/poeta.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/142965?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Poeta+trailer",
    "csfdUrl": "https://www.csfd.cz/film/1670291-poeta/prehled/",
-   "csfdRating": 79
+   "csfdRating": 79,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Poeta+trailer"
   },
   {
    "cinema": "cas",
@@ -304,18 +149,19 @@
    "cinema": "cas",
    "date": "2026-12-17",
    "time": "19:30",
-   "title": "VLADIMÍR HRON – NAROZENINOVÁ ONE MAN SHOW",
-   "version": "2D",
+   "title": "Avengers: Doomsday",
+   "version": "2D projekce · Český dabing",
    "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/1529652aec219d65db5d8b5043ab8d3f738fbb63-poster-large.png",
-   "ticketUrl": "https://shop.entradio.cz/event/118499",
-   "categories": [
-    "kulturni"
-   ],
-   "description": "VLADIMÍR HRON – NAROZENINOVÁ ONE MAN SHOW Nekorunovaný král českých hudebních imitátorů míří do Kina ČAS v Karlových Varech se svou narozeninovou ONE MAN SHOW! Vladimír Hron během jediného večera provede diváky šesti dekádami hudby, humoru a vzpomínek. Za svou kariéru se potkal se stovkami písní a známých tváří české i světové hudební scény – a právě z nich sestavil devadesátiminutovou hudební kroniku svého života. Čekají vás známé hity, nezaměnitelné imitace, humor i střípky z Vladimírovy vlastní hudební a textové tvorby. A hlavně – žádný playback. Vše zpívá živě a v originálních tóninách. Jeden muž. Desítky hlasů. Šest dekád hudby. A večer, během kterého se bude nejen vzpomínat, ale především zpívat a bavit. 17. prosince 2026 | 19:30Kino ČAS | Karlovy Vary Vstupné: 300 Kč Přijďte si užít narozeninovou ONE MAN SHOW Vladimíra Hrona naživo!",
-   "durationMin": 90,
-   "genres": "Různé, Parodie, Politický, Tanec, Show, Společenská událost, Párty, Diskotéka",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=VLADIM%C3%8DR+HRON+%E2%80%93+NAROZENINOV%C3%81+ONE+MAN+SHOW+trailer"
+   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
+   "ticketUrl": "https://shop.entradio.cz/event/147631",
+   "categories": [],
+   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
+   "durationMin": 165,
+   "genres": "Akční, Dobrodružný, Sci-fi",
+   "director": "Anthony Russo, Joe Russo",
+   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
+   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
+   "ageRating": "Nevhodné pro nezletilé osoby do 12 let"
   },
   {
    "cinema": "drahomira",
@@ -667,17 +513,12 @@
    "title": "Něco jako rodina",
    "version": "",
    "note": "",
-   "poster": "https://attendio-library.attendio.online/9158fbe4e3ce099e359296578997a57d0e17cf50-poster-large.jpg",
+   "poster": "https://attendio-library.attendio.online/0ccfb200fe97daaf97d3bf6fbf919f3d683da651-photo-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/142977?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
-   "description": "Vila bohatého Viktora Hoffmana se během víkendu zaplní hosty, kteří si myslí, že přijeli pro kus dědictví. Spisovatel v tvůrčí krizi, jeho unavená manželka, bývalá milenka, ambiciózní realitní makléř a teatrální kadeřník s čivavou tvoří výbušnou směs, která nepotřebuje jiskru – stačí trochu vína. A když se ukáže, že všechno je jinak, než si mysleli, spustí se bláznivá lavina, protože všichni chtějí přijít pravdě na kloub – a trochu i k majetku.",
-   "durationMin": 97,
-   "genres": "Komedie",
-   "director": "Zuzana Marianková",
-   "cast": "Tereza Ramba, Jakub Prachař, Zuzana Mauréry, Elizaveta Maximová, Stanislav Majer, Tomáš Maštalír",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=N%C4%9Bco+jako+rodina+trailer",
    "csfdUrl": "https://www.csfd.cz/film/1799850-neco-jako-rodina/prehled/",
-   "csfdRating": 65
+   "csfdRating": 65,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=N%C4%9Bco+jako+rodina+trailer"
   },
   {
    "cinema": "cas",
@@ -746,9 +587,9 @@
    "description": "SÁM DOMA (1990)🎄 Vánoční klasika, bez které si Vánoce neumíme představit, se vrací na velké plátno! Co se stane, když početná rodina McCallisterových odletí na Vánoce do Paříže a doma omylem zapomene osmiletého Kevina? Pro Kevina začínají ty nejlepší Vánoce! Žádní rodiče, žádná pravidla, zmrzlina k večeři a celý dům jen pro sebe. Jenže idylka brzy skončí, když si na jejich dům brousí zuby dva nešikovní zloději. Ti ovšem netuší, že malý Kevin má pořádnou fantazii a dokáže připravit pasti, na které nikdy nezapomenou! Legendární vánoční komedie plná humoru, nezapomenutelných scén a kouzelné vánoční atmosféry, která baví už celé generace. Přijďte si užít Kevina na velkém plátně den před Štědrým dnem! 🎬 23. 12. 2026 Kino Drahomíra – 17:00 Kino ČAS – 19:30 🎟️ Vstupenky již v prodeji!",
    "durationMin": 103,
    "genres": "Rodinné, Pro děti, Komedie",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=S%C3%81M+DOMA+%281990%29+trailer",
    "csfdUrl": "https://www.csfd.cz/film/1628-sam-doma/prehled/",
-   "csfdRating": 86
+   "csfdRating": 86,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=S%C3%81M+DOMA+%281990%29+trailer"
   },
   {
    "cinema": "cas",
@@ -763,9 +604,9 @@
    "description": "SÁM DOMA (1990)🎄 Vánoční klasika, bez které si Vánoce neumíme představit, se vrací na velké plátno! Co se stane, když početná rodina McCallisterových odletí na Vánoce do Paříže a doma omylem zapomene osmiletého Kevina? Pro Kevina začínají ty nejlepší Vánoce! Žádní rodiče, žádná pravidla, zmrzlina k večeři a celý dům jen pro sebe. Jenže idylka brzy skončí, když si na jejich dům brousí zuby dva nešikovní zloději. Ti ovšem netuší, že malý Kevin má pořádnou fantazii a dokáže připravit pasti, na které nikdy nezapomenou! Legendární vánoční komedie plná humoru, nezapomenutelných scén a kouzelné vánoční atmosféry, která baví už celé generace. Přijďte si užít Kevina na velkém plátně den před Štědrým dnem! 🎬 23. 12. 2026 Kino Drahomíra – 17:00 Kino ČAS – 19:30 🎟️ Vstupenky již v prodeji!",
    "durationMin": 103,
    "genres": "Rodinné, Pro děti, Komedie",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=S%C3%81M+DOMA+%281990%29+trailer",
    "csfdUrl": "https://www.csfd.cz/film/1628-sam-doma/prehled/",
-   "csfdRating": 86
+   "csfdRating": 86,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=S%C3%81M+DOMA+%281990%29+trailer"
   },
   {
    "cinema": "drahomira",
@@ -777,9 +618,9 @@
    "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/hamnet.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/142979?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Hamnet+trailer",
    "csfdUrl": "https://www.csfd.cz/film/1580027-hamnet/prehled/",
-   "csfdRating": 82
+   "csfdRating": 82,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Hamnet+trailer"
   },
   {
    "cinema": "drahomira",
@@ -981,18 +822,15 @@
    "title": "Asterix a Obelix: Království Núbie",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://attendio-library.attendio.online/430bd1b9110c563f720896a399615423177ef2dc-poster-large.jpg",
+   "poster": "https://attendio-library.attendio.online/81799f39a91a8d056f7cac202d6e2a85191bd078-photo-large.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142990?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
+    "topky",
     "deti"
    ],
-   "description": "Vesnice, která už tolikrát odolala římské přesile, tentokrát čelí úplně jinému problému. Do kouzelného lektvaru se nešťastnou náhodou přimíchá elixír mládí a její obyvatelé se promění v děti. Zatímco Římané představují hrozbu, na kterou teď malí Galové rozhodně nejsou připraveni, Asterix a Obelix musí najít způsob, jak nečekanou pohromu zvrátit. Záchrana však leží daleko za hranicemi Galie – v tajemném království Núbie, kde se nachází potřebná protilátka. Začíná tak výprava za lékem, který má slavnou vesnici postavit zpátky na nohy…",
-   "durationMin": 100,
-   "genres": "Animovaný, Pro děti",
-   "director": "Alexandre Heboyan",
-   "trailerUrl": "https://www.youtube.com/embed/ha0rNxdueJc",
    "csfdUrl": "https://www.csfd.cz/film/1689647-asterix-a-obelix-kralovstvi-nubie/prehled/",
-   "csfdRating": 73
+   "csfdRating": 73,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Asterix+a+Obelix%3A+Kr%C3%A1lovstv%C3%AD+N%C3%BAbie+trailer"
   },
   {
    "cinema": "cas",
@@ -1024,9 +862,9 @@
    "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/laska-nebeska.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/142991?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=L%C3%A1ska+nebesk%C3%A1+trailer",
    "csfdUrl": "https://www.csfd.cz/film/43677-laska-nebeska/prehled/",
-   "csfdRating": 85
+   "csfdRating": 85,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=L%C3%A1ska+nebesk%C3%A1+trailer"
   },
   {
    "cinema": "cas",
@@ -1286,9 +1124,9 @@
    "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/divoky-kun.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/142998?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Divok%C3%BD+k%C5%AF%C5%88+Dev%C3%ADtka+trailer",
    "csfdUrl": "https://www.csfd.cz/film/1653175-divoky-kun-devitka/prehled/",
-   "csfdRating": 86
+   "csfdRating": 86,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Divok%C3%BD+k%C5%AF%C5%88+Dev%C3%ADtka+trailer"
   },
   {
    "cinema": "cas",
@@ -1405,6 +1243,23 @@
     "kulturni"
    ],
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=HLASY+ZLO%C4%8CINU+EXKLUZIVN%C4%9A%3A+GURU+J%C3%81RA+trailer"
+  },
+  {
+   "cinema": "cas",
+   "date": "2027-02-25",
+   "time": "19:30",
+   "title": "VLADIMÍR HRON – NAROZENINOVÁ ONE MAN SHOW",
+   "version": "2D",
+   "note": "Kulturní akce",
+   "poster": "https://attendio-library.attendio.online/89f148b268593c83e3472f68134a4f608dfa06f2-poster-large.png",
+   "ticketUrl": "https://shop.entradio.cz/event/118499",
+   "categories": [
+    "kulturni"
+   ],
+   "description": "VLADIMÍR HRON – NAROZENINOVÁ ONE MAN SHOW Nekorunovaný král českých hudebních imitátorů míří do Kina ČAS v Karlových Varech se svou narozeninovou ONE MAN SHOW! Vladimír Hron během jediného večera provede diváky šesti dekádami hudby, humoru a vzpomínek. Za svou kariéru se potkal se stovkami písní a známých tváří české i světové hudební scény – a právě z nich sestavil devadesátiminutovou hudební kroniku svého života. Čekají vás známé hity, nezaměnitelné imitace, humor i střípky z Vladimírovy vlastní hudební a textové tvorby. A hlavně – žádný playback. Vše zpívá živě a v originálních tóninách. Jeden muž. Desítky hlasů. Šest dekád hudby. A večer, během kterého se bude nejen vzpomínat, ale především zpívat a bavit. 25.2.2027 | 19:30Kino ČAS | Karlovy Vary Vstupné: 300 Kč Přijďte si užít narozeninovou ONE MAN SHOW Vladimíra Hrona naživo!",
+   "durationMin": 90,
+   "genres": "Různé, Parodie, Politický, Tanec, Show, Společenská událost, Párty, Diskotéka",
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=VLADIM%C3%8DR+HRON+%E2%80%93+NAROZENINOV%C3%81+ONE+MAN+SHOW+trailer"
   },
   {
    "cinema": "drahomira",
