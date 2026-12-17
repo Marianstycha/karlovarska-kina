@@ -1,11 +1,11 @@
 {
- "updatedAt": "2026-12-15",
- "generatedAt": "2026-12-15T20:21:48.509587+01:00",
+ "updatedAt": "2026-12-17",
+ "generatedAt": "2026-12-17T11:11:01.318007+01:00",
  "sources": [
   "https://www.kinocas.eu/",
   "https://www.kinodrahomira.cz/"
  ],
- "count": 78,
+ "count": 79,
  "screenings": [
   {
    "cinema": "cas",
@@ -1229,6 +1229,21 @@
     "kulturni"
    ],
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=DIVADLO+PRO+D%C4%9ATI+-+%C4%8CERT+TO+NEM%C3%81+NIKDY+LEHK%C3%89%21+trailer"
+  },
+  {
+   "cinema": "cas",
+   "date": "2027-02-06",
+   "time": "19:30",
+   "title": "SVOJOST – autorské čtení Kateřiny Pokorné",
+   "version": "2D",
+   "note": "Kulturní akce",
+   "poster": "https://attendio-library.attendio.online/ceea8db7575be09da603fbac8f414eb5bf72b7be-poster-large.jpg",
+   "ticketUrl": "https://shop.entradio.cz/event/148239",
+   "categories": [
+    "kulturni"
+   ],
+   "description": "SVOJOST – autorské čtení Kateřiny Pokorné Poezie, která jde až na dřeň. Bez příkras, bez póz – jen slova, která v sobě nosíme všichni, ale málokdo je dokáže vyslovit nahlas. Kateřina Pokorná aka Svojost si získala srdce diváků v Česko Slovensko má talent, kde si od Leoše Mareše odnesla zlatý buzzer, a jako host vyprodaného turné Marka Ztraceného dokázala, že poezie patří i na velká pódia. Do Kina Čas přiváží večer, na který se nezapomíná. Autorské čtení z nové knihy Znamení, která navazuje na její bestseller Millennials, básně z prvního hudebního EP včetně singlu Millennials – a především svůj nezaměnitelný přednes, ve kterém propojuje vlastní příběh s tématy, která zná celá jedna generace: tlak být úspěšná, svobodná, výkonná i citlivá zároveň, hledání sebe sama a odvahu začít znovu. Svojost mluví o věcech, o kterých se obvykle mlčí. Právě proto její slova na sociálních sítích oslovují statisíce lidí – a naživo, v intimní atmosféře kina, zasáhnou ještě silněji. Přijďte si pro večer plný emocí, ticha mezi verši i momentů, kdy se poznáte v každém druhém řádku. Sobota 6. února 2027 | 19:30 | Kino Čas Karlovy Vary Vstupné: 350 Kč",
+   "trailerUrl": "https://www.youtube.com/embed/ftc-hQzFUYc"
   },
   {
    "cinema": "drahomira",
