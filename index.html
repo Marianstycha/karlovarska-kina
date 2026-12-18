@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "52";
+  window.APP_BUILD = "53";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -2242,11 +2242,11 @@
 <script>
 "use strict";
 /* ================= Data =================
-   Program ověřen 17. 12. 2026 v 11:11 z oficiálních webů kinodrahomira.cz
+   Program ověřen 18. 12. 2026 v 13:50 z oficiálních webů kinodrahomira.cz
    a kinocas.eu. Už zahájené projekce se návštěvníkům automaticky nezobrazují.
    Nové soutěže se přidávají do pole COMPETITIONS (title, prize, description,
    howToEnter, endsAt "2026-12-31", entryUrl) a objeví se v sekci Soutěže. */
-var PROGRAMME_VERIFIED_AT = "17. 12. 2026 v 11:11";
+var PROGRAMME_VERIFIED_AT = "18. 12. 2026 v 13:50";
 var CINEMAS = {
   drahomira: { name: "Kino Drahomíra", short: "Drahomíra", address: "Vítězná 50, Karlovy Vary",
     phone: "+420 353 222 963", phoneHref: "tel:+420353222963",
@@ -2278,7 +2278,6 @@ var SCREENINGS = [
   ["drahomira","2026-12-17","19:00","Avengers: Doomsday","2D, české titulky","",0,"https://shop.entradio.cz/event/142967?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
   ["cas","2026-12-17","19:30","Avengers: Doomsday","2D, český dabing","",0,"https://shop.entradio.cz/event/147631"],
   ["drahomira","2026-12-18","16:00","Avengers: Doomsday","2D, český dabing","",0,"https://shop.entradio.cz/event/142968?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
-  ["cas","2026-12-18","19:30","CHANTAL POULLAIN & TRIO ŠTĚPÁNA MARKOVIČE","","Kulturní akce",0,"https://shop.entradio.cz/event/132391"],
   ["drahomira","2026-12-18","19:30","Duna: Část třetí","2D, české titulky","",0,"https://shop.entradio.cz/event/142970?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
   ["cas","2026-12-19","13:30","Avengers: Doomsday","3D, český dabing","",0,"https://shop.entradio.cz/event/129703"],
   ["drahomira","2026-12-19","14:30","Angry Birds ve filmu 3","2D, český dabing","Děti v kině",0,"https://shop.entradio.cz/event/142971?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
@@ -2572,7 +2571,6 @@ var COMPETITIONS = [];
    že prodej vstupenek zatím není zveřejněn – u takové akce se ukazuje jen „Info u partnera".
    Partnerské akce záměrně nejsou v SCREENINGS, aby se nepočítaly do programu a kalendáře kin. */
 var VLNY_EVENTS = [
-  ["2026-12-18","pátek 18. prosince 2026","Chantal Poullain & Trio Štěpána Markoviče","Kino ČAS Karlovy Vary",370,1,"https://shop.entradio.cz/event/132391"],
   ["2026-12-22","úterý 22. prosince 2026","Předvánoční bluesový večírek | Steven's & Crossroad Bros.","FilmCafé a Kino Drahomíra",408,1,"https://shop.entradio.cz/event/137771?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top"],
   ["2027-01-15","pátek 15. ledna 2027","Evropa 2 COMEDY TOUR v Karlových Varech","Kino ČAS Karlovy Vary",322,1,"https://shop.entradio.cz/event/132387"],
   ["2027-01-23","sobota 23. ledna 2027","Imodium & Vojtaano • All Inclusive TOUR","Kino ČAS Karlovy Vary",403,1,""],

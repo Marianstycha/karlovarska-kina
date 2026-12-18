@@ -1,11 +1,11 @@
 {
- "updatedAt": "2026-12-17",
- "generatedAt": "2026-12-17T11:11:01.318007+01:00",
+ "updatedAt": "2026-12-18",
+ "generatedAt": "2026-12-18T13:51:01.350891+01:00",
  "sources": [
   "https://www.kinocas.eu/",
   "https://www.kinodrahomira.cz/"
  ],
- "count": 79,
+ "count": 78,
  "screenings": [
   {
    "cinema": "cas",
@@ -193,23 +193,6 @@
    "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "csfdRating": 63,
    "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-18",
-   "time": "19:30",
-   "title": "CHANTAL POULLAIN & TRIO ŠTĚPÁNA MARKOVIČE",
-   "version": "2D",
-   "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/6cd69e310d42fb2234e153c4a2ef73ba0bb2cf65-poster-large.png",
-   "ticketUrl": "https://shop.entradio.cz/event/132391",
-   "categories": [
-    "kulturni"
-   ],
-   "description": "CHANTAL POULLAIN & TRIO ŠTĚPÁNA MARKOVIČEKouzelný večer francouzských šansonů v Kině ČASZažijte neopakovatelný večer plný francouzského šarmu, romantiky, podmanivé hudby a nezaměnitelného humoru. Do Karlových Varů přijíždí výjimečná Chantal Poullain v doprovodu skvělého Tria Štěpána Markoviče. Nechte se přenést do kouzelných pařížských uliček, útulných kaváren a světa, kde hudba vypráví příběhy o lásce, vášni, radosti i životě samotném. Chantal Poullain, charismatická herečka a zpěvačka s nezaměnitelným hlasem a okouzlujícím francouzským přízvukem, vás provede večerem plným emocí, osobních vzpomínek, laskavého humoru a nádherných šansonů. Její osobitý projev dokonale doplní Trio Štěpána Markoviče, jehož hudební mistrovství dodává známým i méně známým melodiím jedinečnou atmosféru, eleganci a hloubku. Tohle není jen koncert. Je to hudební cesta do srdce Francie, kde se snoubí elegance, humor, romantika a opravdové umění. Dopřejte si v předvánočním čase chvíli, kdy se zastaví čas a necháte se unášet hudbou, která pohladí duši. Datum: pátek 18. prosince 2026Místo: Kino ČAS, Karlovy VaryVstupenky: www.kinocas.eu Francouzská elegance, výjimečná hudba a nezapomenutelná Chantal Poullain. Večer, který si zamilujete.",
-   "durationMin": 90,
-   "genres": "Šanson",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=CHANTAL+POULLAIN+%26+TRIO+%C5%A0T%C4%9AP%C3%81NA+MARKOVI%C4%8CE+trailer"
   },
   {
    "cinema": "drahomira",
