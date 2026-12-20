@@ -4569,6 +4569,14 @@ new MutationObserver(function(){
   }
 }).observe(document.getElementById("promo-dialog"),
   { attributes: true, attributeFilter: ["hidden"] });
+/* Build 54: když se obrázek celoplošné reklamy nenačte (např. binární
+   soubor ještě není nahraný na GitHubu), reklama se tiše přeskočí na
+   další ve frontě místo prázdného rámečku. */
+function promoFullImgError(){
+  if (!promoFlowActive) return;
+  var dlg = document.getElementById("promo-dialog");
+  if (dlg && !dlg.hidden) closeModal(dlg);
+}
 function showPromo(promo){
   var card = document.querySelector("#promo-dialog .modal-card");
   if (card) card.classList.toggle("promo-card--full", !!promo.fullImage);
@@ -4646,7 +4654,7 @@ function showPromo(promo){
        sedí v pruhu nad ním. Klepnutí otevře program kin. */
     document.getElementById("promo-body").innerHTML =
       '<div class="promo-fullimage"><img id="promo-full-img" src="' + promo.image
-      + '" alt="' + esc(promo.title) + '" /></div>';
+      + '" alt="' + esc(promo.title) + '" onerror="promoFullImgError()" /></div>';
     openModal("promo-dialog");
     document.getElementById("promo-full-img").addEventListener("click", function(){
       promoActionClose = true;
