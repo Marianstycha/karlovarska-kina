@@ -1,442 +1,12 @@
 {
- "updatedAt": "2026-12-18",
- "generatedAt": "2026-12-18T13:51:01.350891+01:00",
+ "updatedAt": "2026-12-21",
+ "generatedAt": "2026-12-21T12:47:58.391103+01:00",
  "sources": [
   "https://www.kinocas.eu/",
   "https://www.kinodrahomira.cz/"
  ],
- "count": 78,
+ "count": 57,
  "screenings": [
-  {
-   "cinema": "cas",
-   "date": "2026-12-16",
-   "time": "00:05",
-   "title": "Avengers: Doomsday",
-   "version": "2D projekce · České titulky",
-   "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/129693",
-   "categories": [
-    "topky"
-   ],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-16",
-   "time": "16:30",
-   "title": "Avengers: Doomsday",
-   "version": "2D projekce · České titulky",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/129708",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-16",
-   "time": "18:00",
-   "title": "POEZIE & JAZZ: ALENA NÁDVORNÍKOVÁ – Poesie",
-   "version": "",
-   "note": "Jazz a poezie",
-   "poster": "https://attendio-library.attendio.online/6b9630bdd4a457c2a32e1c0f7e84d4dafd0533e9-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142964?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [
-    "kulturni"
-   ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=POEZIE+%26+JAZZ%3A+ALENA+N%C3%81DVORN%C3%8DKOV%C3%81+%E2%80%93+Poesie+trailer"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-16",
-   "time": "19:30",
-   "title": "Poeta",
-   "version": "české titulky",
-   "note": "Filmový klub",
-   "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/poeta.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142965?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [],
-   "csfdUrl": "https://www.csfd.cz/film/1670291-poeta/prehled/",
-   "csfdRating": 79,
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Poeta+trailer"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-16",
-   "time": "20:00",
-   "title": "Avengers: Doomsday",
-   "version": "2D projekce · České titulky",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/129695",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-17",
-   "time": "16:00",
-   "title": "Avengers: Doomsday",
-   "version": "2D projekce · Český dabing",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/129696",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-17",
-   "time": "17:00",
-   "title": "Angry Birds ve filmu 3",
-   "version": "český dabing",
-   "note": "Děti v kině",
-   "poster": "https://attendio-library.attendio.online/4f34c3993e248a2e8c6205041c52c9983909b5d2-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142966?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [
-    "topky",
-    "deti"
-   ],
-   "description": "Je náročnější zachránit svět před katastrofou, nebo vychovávat tři děti? V pokračování adaptace legendární hry Angry Birds zjistíte, že paradoxně spíš to druhé. Oblíbená hra, v níž naštvaní ptáci likvidují obydlí protivných zelených prasat, aby se jim pomstili za krádež vajec, se dočkala už tří filmových zpracování. V tom nejnovějším se hrdina Ruďák bude muset vypořádat hned se třemi velkými hrozbami najednou. Jednak se blíží prestižní fotbalové utkání proti týmu prasat, které ptáci nesmějí za žádnou cenu prohrát. Současně ho čím dál víc zmáhá výchova tří vlastních ratolestí – dvě starší jsou totiž v tom choulostivém věku, kdy se z hodných dětí stala šílená pubertální monstra, a to malé zatím nemá rozum, ale zato má spoustu životu nebezpečných nápadů. A do toho všeho se na Ruďákův domov řítí katastrofa gigantických rozměrů. Nemá to zkrátka lehké. Naštěstí pro tyhle ptáky platí, že když se správně naštvou, dokážou překonat i víc nepřekonatelných překážek zároveň. Angry Birds ve filmu 3 jsou ale především komedie plná situačních a slovních gagů, které dostávají patřičný lesk i díky skvělému obsazení v české verzi, jemuž vévodí Petr Rychlý, Jan Dolanský, Matěj Ruppert nebo Iva Pazderková.",
-   "durationMin": 96,
-   "genres": "Animovaný, Komedie, Pro děti",
-   "director": "John Rice",
-   "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-17",
-   "time": "19:00",
-   "title": "Avengers: Doomsday",
-   "version": "české titulky",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142967?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-17",
-   "time": "19:30",
-   "title": "Avengers: Doomsday",
-   "version": "2D projekce · Český dabing",
-   "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/147631",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-18",
-   "time": "16:00",
-   "title": "Avengers: Doomsday",
-   "version": "český dabing",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142968?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-18",
-   "time": "19:30",
-   "title": "Duna: Část třetí",
-   "version": "české titulky",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/05e84cfb298cc23b7701bf4721ad24cfa4b43701-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142970?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [
-    "topky"
-   ],
-   "description": "Duna: Část třetí se odehrává téměř dvě desetiletí poté, co se Paul Atreides ujal vlády nad Impériem. Nyní jako nelítostný císař čelí důsledkům své vlády – do jeho života se vracejí staří spojenci, objevují se nové hrozby a nebezpečí zrady číhá na každém kroku. Pronásledovaný vidinami blížícího se pádu Impéria a návratem své dávno ztracené lásky, se Paul ocitá uprostřed rozsáhlého spiknutí, jehož tajemství je neodmyslitelně spojeno s Chani. Zatímco sílí náznaky povstání a nepřátelé se neúprosně přibližují, musí Paul čelit skutečné ceně moci a rozhodnout o osudu těch, na kterých mu záleží nejvíce. Ve filmu se vrací Timothée Chalamet jako Paul Atreides, Zendaya jako Chani, Jason Momoa, Florence Pugh, Rebecca Ferguson, Isaach de Bankolé, Charlotte Rampling, Anya Taylor-Joy, Robert Pattinson a držitel Oscara Javier Bardem. Režie se opět ujímá Denis Villeneuve, který spolu s Brianem K. Vaughanem napsal scénář podle ikonických románů Franka Herberta. Producenty filmu jsou Oscaroví nominanti Mary Parent, Cale Boyter, Denis Villeneuve a Tanya Lapointe spolu s Joem Caracciolou. Na vzniku filmu se podílel také špičkový tvůrčí tým vedený oscarovým kameramanem Linusem Sandgrenem, oscarovým architektem výpravy Patricem Vermettem, oscarovým střihačem Joem Walkerem, oscarovou nominantkou za kostýmy Jacqueline West, oscarovou nominantkou za casting Francine Maisler a držitelem Oscara, skladatelem Hansem Zimmerem. Duna: Část třetí představuje závěrečnou kapitolu monumentální filmové ságy Denise Villeneuvea inspirované literárním světem Franka Herberta. Film vstoupí do českých kin 17. prosince 2026.",
-   "durationMin": 140,
-   "genres": "Sci-fi, Akční, Dobrodružný, Drama",
-   "director": "Denis Villeneuve",
-   "cast": "Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh, Rebecca Ferguson, Anya Taylor-Joy, Robert Pattinson, Isaach De Bankolé, Charlotte Rampling, Javier Bardem, Josh Brolin",
-   "trailerUrl": "https://www.youtube.com/embed/TpH-Vditvwc",
-   "csfdRating": 81,
-   "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-19",
-   "time": "13:30",
-   "title": "Avengers: Doomsday",
-   "version": "3D projekce · Český dabing",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/129703",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-19",
-   "time": "14:30",
-   "title": "Angry Birds ve filmu 3",
-   "version": "český dabing",
-   "note": "Děti v kině",
-   "poster": "https://attendio-library.attendio.online/4f34c3993e248a2e8c6205041c52c9983909b5d2-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142971?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [
-    "deti"
-   ],
-   "description": "Je náročnější zachránit svět před katastrofou, nebo vychovávat tři děti? V pokračování adaptace legendární hry Angry Birds zjistíte, že paradoxně spíš to druhé. Oblíbená hra, v níž naštvaní ptáci likvidují obydlí protivných zelených prasat, aby se jim pomstili za krádež vajec, se dočkala už tří filmových zpracování. V tom nejnovějším se hrdina Ruďák bude muset vypořádat hned se třemi velkými hrozbami najednou. Jednak se blíží prestižní fotbalové utkání proti týmu prasat, které ptáci nesmějí za žádnou cenu prohrát. Současně ho čím dál víc zmáhá výchova tří vlastních ratolestí – dvě starší jsou totiž v tom choulostivém věku, kdy se z hodných dětí stala šílená pubertální monstra, a to malé zatím nemá rozum, ale zato má spoustu životu nebezpečných nápadů. A do toho všeho se na Ruďákův domov řítí katastrofa gigantických rozměrů. Nemá to zkrátka lehké. Naštěstí pro tyhle ptáky platí, že když se správně naštvou, dokážou překonat i víc nepřekonatelných překážek zároveň. Angry Birds ve filmu 3 jsou ale především komedie plná situačních a slovních gagů, které dostávají patřičný lesk i díky skvělému obsazení v české verzi, jemuž vévodí Petr Rychlý, Jan Dolanský, Matěj Ruppert nebo Iva Pazderková.",
-   "durationMin": 96,
-   "genres": "Animovaný, Komedie, Pro děti",
-   "director": "John Rice",
-   "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-19",
-   "time": "16:30",
-   "title": "Sv. Mikuláš a ztracený dopis",
-   "version": "české titulky",
-   "note": "",
-   "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/mikulas.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142972?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [
-    "deti"
-   ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Sv.+Mikul%C3%A1%C5%A1+a+ztracen%C3%BD+dopis+trailer"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-19",
-   "time": "16:45",
-   "title": "Avengers: Doomsday /Ukrajinská verze/",
-   "version": "2D projekce · Ukrajinsky",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/129704",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-19",
-   "time": "19:30",
-   "title": "FILMOVÝ KVÍZ",
-   "version": "",
-   "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/993fe3a47310b7709eaca726a74549b1c9a8cd0d-poster-large.png",
-   "ticketUrl": "https://shop.entradio.cz/event/142973?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [
-    "kulturni"
-   ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=FILMOV%C3%9D+KV%C3%8DZ+trailer"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-19",
-   "time": "20:15",
-   "title": "Avengers: Doomsday",
-   "version": "2D projekce · České titulky",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/129709",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-20",
-   "time": "13:30",
-   "title": "Avengers: Doomsday",
-   "version": "2D projekce · Český dabing",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142886",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-20",
-   "time": "14:30",
-   "title": "Angry Birds ve filmu 3",
-   "version": "český dabing",
-   "note": "Děti v kině",
-   "poster": "https://attendio-library.attendio.online/4f34c3993e248a2e8c6205041c52c9983909b5d2-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142974?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [
-    "deti"
-   ],
-   "description": "Je náročnější zachránit svět před katastrofou, nebo vychovávat tři děti? V pokračování adaptace legendární hry Angry Birds zjistíte, že paradoxně spíš to druhé. Oblíbená hra, v níž naštvaní ptáci likvidují obydlí protivných zelených prasat, aby se jim pomstili za krádež vajec, se dočkala už tří filmových zpracování. V tom nejnovějším se hrdina Ruďák bude muset vypořádat hned se třemi velkými hrozbami najednou. Jednak se blíží prestižní fotbalové utkání proti týmu prasat, které ptáci nesmějí za žádnou cenu prohrát. Současně ho čím dál víc zmáhá výchova tří vlastních ratolestí – dvě starší jsou totiž v tom choulostivém věku, kdy se z hodných dětí stala šílená pubertální monstra, a to malé zatím nemá rozum, ale zato má spoustu životu nebezpečných nápadů. A do toho všeho se na Ruďákův domov řítí katastrofa gigantických rozměrů. Nemá to zkrátka lehké. Naštěstí pro tyhle ptáky platí, že když se správně naštvou, dokážou překonat i víc nepřekonatelných překážek zároveň. Angry Birds ve filmu 3 jsou ale především komedie plná situačních a slovních gagů, které dostávají patřičný lesk i díky skvělému obsazení v české verzi, jemuž vévodí Petr Rychlý, Jan Dolanský, Matěj Ruppert nebo Iva Pazderková.",
-   "durationMin": 96,
-   "genres": "Animovaný, Komedie, Pro děti",
-   "director": "John Rice",
-   "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-20",
-   "time": "16:30",
-   "title": "Avengers: Doomsday /Ukrajinská verze/",
-   "version": "ukrajinsky",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142969?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-20",
-   "time": "16:45",
-   "title": "Avengers: Doomsday",
-   "version": "3D projekce · Český dabing",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142887",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-20",
-   "time": "19:30",
-   "title": "Duna: Část třetí",
-   "version": "český dabing",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/05e84cfb298cc23b7701bf4721ad24cfa4b43701-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142975?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [],
-   "description": "Duna: Část třetí se odehrává téměř dvě desetiletí poté, co se Paul Atreides ujal vlády nad Impériem. Nyní jako nelítostný císař čelí důsledkům své vlády – do jeho života se vracejí staří spojenci, objevují se nové hrozby a nebezpečí zrady číhá na každém kroku. Pronásledovaný vidinami blížícího se pádu Impéria a návratem své dávno ztracené lásky, se Paul ocitá uprostřed rozsáhlého spiknutí, jehož tajemství je neodmyslitelně spojeno s Chani. Zatímco sílí náznaky povstání a nepřátelé se neúprosně přibližují, musí Paul čelit skutečné ceně moci a rozhodnout o osudu těch, na kterých mu záleží nejvíce. Ve filmu se vrací Timothée Chalamet jako Paul Atreides, Zendaya jako Chani, Jason Momoa, Florence Pugh, Rebecca Ferguson, Isaach de Bankolé, Charlotte Rampling, Anya Taylor-Joy, Robert Pattinson a držitel Oscara Javier Bardem. Režie se opět ujímá Denis Villeneuve, který spolu s Brianem K. Vaughanem napsal scénář podle ikonických románů Franka Herberta. Producenty filmu jsou Oscaroví nominanti Mary Parent, Cale Boyter, Denis Villeneuve a Tanya Lapointe spolu s Joem Caracciolou. Na vzniku filmu se podílel také špičkový tvůrčí tým vedený oscarovým kameramanem Linusem Sandgrenem, oscarovým architektem výpravy Patricem Vermettem, oscarovým střihačem Joem Walkerem, oscarovou nominantkou za kostýmy Jacqueline West, oscarovou nominantkou za casting Francine Maisler a držitelem Oscara, skladatelem Hansem Zimmerem. Duna: Část třetí představuje závěrečnou kapitolu monumentální filmové ságy Denise Villeneuvea inspirované literárním světem Franka Herberta. Film vstoupí do českých kin 17. prosince 2026.",
-   "durationMin": 140,
-   "genres": "Sci-fi, Akční, Dobrodružný, Drama",
-   "director": "Denis Villeneuve",
-   "cast": "Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh, Rebecca Ferguson, Anya Taylor-Joy, Robert Pattinson, Isaach De Bankolé, Charlotte Rampling, Javier Bardem, Josh Brolin",
-   "trailerUrl": "https://www.youtube.com/embed/TpH-Vditvwc",
-   "csfdRating": 81,
-   "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-20",
-   "time": "20:15",
-   "title": "Avengers: Doomsday",
-   "version": "2D projekce · České titulky",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142889",
-   "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
-  },
   {
    "cinema": "cas",
    "date": "2026-12-21",
@@ -446,7 +16,9 @@
    "note": "",
    "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/142891",
-   "categories": [],
+   "categories": [
+    "topky"
+   ],
    "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
    "durationMin": 165,
    "genres": "Akční, Dobrodružný, Sci-fi",
@@ -454,22 +26,24 @@
    "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
    "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
+   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
    "date": "2026-12-21",
    "time": "17:00",
-   "title": "ŽENY V LIHU - DÁMSKÁ JÍZDA",
+   "title": "Ženy v lihu - dámská jízda",
    "version": "",
    "note": "Kulturní akce",
-   "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/zeny-v-lihu.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/2b498bf376dd005c7dc5581e781fda4c.webp",
    "ticketUrl": "https://shop.entradio.cz/event/140917?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "kulturni"
    ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=%C5%BDENY+V+LIHU+-+D%C3%81MSK%C3%81+J%C3%8DZDA+trailer"
+   "description": "ŽENY V LIHUÚKLID POČKÁ! PŘEDVÁNOČNÍ DÁMSKÁ JÍZDA V KINĚ DRAHOMÍRA! 🥂Vánoční úklid, pečení a shánění dárků? To všechno chvíli počká! Vezměte kamarádky a přijďte si užít odpoledne plné smíchu, vína a ženského přátelství.Tři kamarádky, jedna dovolená a pořádná dávka průšvihů!Marie, Alena a Gábina se po letech trochu odcizily. Každá žije svůj vlastní život a řeší své starosti. Společný výlet na jižní Moravu má být příležitostí připomenout si bezstarostné mládí a znovu najít ztracené přátelství.Jenže vysněnou dovolenou jim pořádně zamotá trojice mladých sebevědomých dívek. Nevinné naschvály se rychle mění v sérii komických katastrof, víno teče proudem a nikdo nehodlá ustoupit!Do toho přichází nečekaná romance, staré křivdy i nová přátelství. Protože mezi moravskými vinicemi je možné úplně všechno. A na nový začátek není nikdy pozdě!🎬 Ženy v lihu – česká komedie (2026)🕔 Začátek: 17:00📍 Kino Drahomíra, Karlovy Vary⏱️ Délka: 93 minut | Přístupnost: od 12 letÚklid počká. Smích s kamarádkami ne! 🍷Vstupenky na www.kinodrahomira.cz",
+   "durationMin": 93,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=%C5%BDeny+v+lihu+-+d%C3%A1msk%C3%A1+j%C3%ADzda+trailer"
   },
   {
    "cinema": "drahomira",
@@ -478,17 +52,15 @@
    "title": "Avengers: Doomsday",
    "version": "české titulky",
    "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/4751b6ab5fbbd207ec92f98a6b73855b.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142976?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
    "durationMin": 165,
    "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
+   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
    "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
+   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM"
   },
   {
    "cinema": "cas",
@@ -499,15 +71,17 @@
    "note": "",
    "poster": "https://attendio-library.attendio.online/05e84cfb298cc23b7701bf4721ad24cfa4b43701-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/142895",
-   "categories": [],
+   "categories": [
+    "topky"
+   ],
    "description": "Duna: Část třetí se odehrává téměř dvě desetiletí poté, co se Paul Atreides ujal vlády nad Impériem. Nyní jako nelítostný císař čelí důsledkům své vlády – do jeho života se vracejí staří spojenci, objevují se nové hrozby a nebezpečí zrady číhá na každém kroku. Pronásledovaný vidinami blížícího se pádu Impéria a návratem své dávno ztracené lásky, se Paul ocitá uprostřed rozsáhlého spiknutí, jehož tajemství je neodmyslitelně spojeno s Chani. Zatímco sílí náznaky povstání a nepřátelé se neúprosně přibližují, musí Paul čelit skutečné ceně moci a rozhodnout o osudu těch, na kterých mu záleží nejvíce. Ve filmu se vrací Timothée Chalamet jako Paul Atreides, Zendaya jako Chani, Jason Momoa, Florence Pugh, Rebecca Ferguson, Isaach de Bankolé, Charlotte Rampling, Anya Taylor-Joy, Robert Pattinson a držitel Oscara Javier Bardem. Režie se opět ujímá Denis Villeneuve, který spolu s Brianem K. Vaughanem napsal scénář podle ikonických románů Franka Herberta. Producenty filmu jsou Oscaroví nominanti Mary Parent, Cale Boyter, Denis Villeneuve a Tanya Lapointe spolu s Joem Caracciolou. Na vzniku filmu se podílel také špičkový tvůrčí tým vedený oscarovým kameramanem Linusem Sandgrenem, oscarovým architektem výpravy Patricem Vermettem, oscarovým střihačem Joem Walkerem, oscarovou nominantkou za kostýmy Jacqueline West, oscarovou nominantkou za casting Francine Maisler a držitelem Oscara, skladatelem Hansem Zimmerem. Duna: Část třetí představuje závěrečnou kapitolu monumentální filmové ságy Denise Villeneuvea inspirované literárním světem Franka Herberta. Film vstoupí do českých kin 17. prosince 2026.",
    "durationMin": 140,
    "genres": "Sci-fi, Akční, Dobrodružný, Drama",
    "director": "Denis Villeneuve",
    "cast": "Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh, Rebecca Ferguson, Anya Taylor-Joy, Robert Pattinson, Isaach De Bankolé, Charlotte Rampling, Javier Bardem, Josh Brolin",
    "trailerUrl": "https://www.youtube.com/embed/TpH-Vditvwc",
-   "csfdRating": 81,
-   "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/"
+   "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/",
+   "csfdRating": 81
   },
   {
    "cinema": "cas",
@@ -526,8 +100,8 @@
    "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
    "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
+   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -536,9 +110,11 @@
    "title": "Něco jako rodina",
    "version": "",
    "note": "",
-   "poster": "https://attendio-library.attendio.online/0ccfb200fe97daaf97d3bf6fbf919f3d683da651-photo-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/1ca514449445d2e167f2039ad11dc1d4.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142977?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
+   "description": "Vila bohatého Viktora Hoffmana se během víkendu zaplní hosty, kteří si myslí, že přijeli pro kus dědictví. Spisovatel v tvůrčí krizi, jeho unavená manželka, bývalá milenka, ambiciózní realitní makléř a teatrální kadeřník s čivavou tvoří výbušnou směs, která nepotřebuje jiskru – stačí trochu vína. A když se ukáže, že všechno je jinak, než si mysleli, spustí se bláznivá lavina, protože všichni chtějí přijít pravdě na kloub – a trochu i k majetku.",
+   "durationMin": 97,
    "csfdUrl": "https://www.csfd.cz/film/1799850-neco-jako-rodina/prehled/",
    "csfdRating": 65,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=N%C4%9Bco+jako+rodina+trailer"
@@ -559,22 +135,24 @@
    "director": "Denis Villeneuve",
    "cast": "Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh, Rebecca Ferguson, Anya Taylor-Joy, Robert Pattinson, Isaach De Bankolé, Charlotte Rampling, Javier Bardem, Josh Brolin",
    "trailerUrl": "https://www.youtube.com/embed/TpH-Vditvwc",
-   "csfdRating": 81,
-   "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/"
+   "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/",
+   "csfdRating": 81
   },
   {
    "cinema": "drahomira",
    "date": "2026-12-22",
    "time": "19:30",
-   "title": "PŘEDVÁNOČNÍ BLUESOVÝ VEČÍREK V DRAHOMÍŘE",
+   "title": "Předvánoční bluesový večírek v Drahomíře",
    "version": "",
    "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/3e7e57cdb93aaec21d67feeb7ab40aa1ea2eb8ba-poster-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/95245f6cff45adb31332360aee777daa.webp",
    "ticketUrl": "https://shop.entradio.cz/event/137771?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "kulturni"
    ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=P%C5%98EDV%C3%81NO%C4%8CN%C3%8D+BLUESOV%C3%9D+VE%C4%8C%C3%8DREK+V+DRAHOM%C3%8D%C5%98E+trailer"
+   "description": "🎸 PŘEDVÁNOČNÍ BLUESOVÝ VEČÍREK V DRAHOMÍŘESteven's & Crossroad Bros.Úterý 22. prosince 2026 | 19:30 | Kino Drahomíra, Karlovy Vary🎶 Vánoce se blíží, ale než vypukne sváteční shon, přijďte si užít večer plný skvělé muziky, pohody a pravé bluesové atmosféry!Kino Drahomíra se promění v místo, kde budou vládnout blues, rock, country a především dobrá nálada.Na jednom pódiu se představí hned dvě skvělé kapely!🎸 CROSSROAD BROS. – dvojice muzikantů, která vás provede pestrým bluesovým repertoárem v originálních aranžích.🎤 STEVEN'S – karlovarská kapela, která nabídne akustický set plný blues, rocku a country.Čeká vás příjemný předvánoční večer, živá hudba, přátelská atmosféra a možnost na chvíli zapomenout na všechny vánoční starosti.🎟️ VSTUPNÉ DOBROVOLNÉ⚠️ REZERVACE MÍST NUTNÁ!Rezervace na telefonním čísle 771 522 280 (Kateřina Štychová).Přijďte si s námi užít jeden z posledních hudebních večerů letošního roku. Těšíme se na vás v Kině Drahomíra!",
+   "durationMin": 120,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=P%C5%99edv%C3%A1no%C4%8Dn%C3%AD+bluesov%C3%BD+ve%C4%8D%C3%ADrek+v+Drahom%C3%AD%C5%99e+trailer"
   },
   {
    "cinema": "cas",
@@ -601,10 +179,10 @@
    "cinema": "drahomira",
    "date": "2026-12-23",
    "time": "17:00",
-   "title": "SÁM DOMA (1990)",
+   "title": "Sám doma (1990)",
    "version": "",
-   "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/b11f72d5ed6a925e3af87ef4bf511be5b69ec5ef-poster-large.jpg",
+   "note": "",
+   "poster": "https://kinodrahomira.cz/assets/posters/b6e1f3d93d337f58338c6bea0c688195.webp",
    "ticketUrl": "https://shop.entradio.cz/event/140921?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "topky"
@@ -614,7 +192,7 @@
    "genres": "Rodinné, Pro děti, Komedie",
    "csfdUrl": "https://www.csfd.cz/film/1628-sam-doma/prehled/",
    "csfdRating": 86,
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=S%C3%81M+DOMA+%281990%29+trailer"
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=S%C3%A1m+doma+%281990%29+trailer"
   },
   {
    "cinema": "cas",
@@ -639,10 +217,12 @@
    "time": "19:30",
    "title": "Hamnet",
    "version": "české titulky",
-   "note": "Filmový klub",
-   "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/hamnet.jpg",
+   "note": "",
+   "poster": "https://kinodrahomira.cz/assets/posters/76a3fa2b362c515348b185e8b82967df.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142979?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
+   "description": "Oscarová režisérka Chloé Zhao natočila mimořádný příběh o lásce a bolesti, z nichž vzešlo jedno z nejslavnějších děl světového dramatu – Shakespearův Hamlet.Když věčně hladový domácí učitel William Shakespeare (Paul Mescal) potká divokou volnomyšlenkářku Agnes (Jessie Buckley), zrodí se příslovečná láska jako trám, v jejímž průběhu se jim narodí tři děti. Protože rodinu je třeba živit a zároveň uspokojovat Williamův dramatický talent, tráví on většinu času v Londýně budováním svých snů, zatímco Anges se na zdánlivě idylickém anglickém venkově snaží ve všech směrech zabezpečit domácnost a všechny tři děti, dvě dcery a syna Hamneta, jenž touží pokračovat v otcových šlépějích. Jenže neštěstí nechodí po horách, ale po lidech a v Anglii za vlády královny Alžběty I. to platilo obzvlášť. Když rodinu postihne nevýslovná tragédie, otřese to i zdánlivě nezničitelným vztahem mezi Williamem a Agnes. V temnotě a zoufalství se Shakespeare vybičuje k napsání svého vrcholného díla, tragédie o Hamletovi. Světu tím nadělí nezapomenutelný příběh a sobě a své ženě lék na žal a trápení.Pod vznik filmu Hamnet se podepsalo několik pozoruhodných jmen. Na začátku byla stejnojmenná kniha spisovatelky Maggie O´Farrell, jež se stala jedním z bestsellerů roku 2020. Při její adaptaci spojili síly v rolích producentů legendární filmaři Steven Spielberg a Sam Mendes, kteří svěřili tu nejdůležitější roli oscarové režisérce Chloé Zhao (Země nomádů). „Už při čtení mi před očima vyskakovaly filmové obrazy, což byl pro mě jasný signál. Do toho příběhu jsem se navíc okamžitě zamilovala. Mám ráda příběhy, které jsou velmi univerzální, přitom ale zároveň výjimečné. A přesně takový je Hamnet,“ říká režisérka.",
+   "durationMin": 125,
    "csfdUrl": "https://www.csfd.cz/film/1580027-hamnet/prehled/",
    "csfdRating": 82,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Hamnet+trailer"
@@ -651,15 +231,16 @@
    "cinema": "drahomira",
    "date": "2026-12-25",
    "time": "19:30",
-   "title": "Lajna - konečně film! Předpremiéra",
+   "title": "Lajna - konečně film!",
    "version": "český dabing",
    "note": "Předpremiéra",
-   "poster": "https://attendio-library.attendio.online/2f64ffc60d1f1fed9d00894861d02ff2ab2ad6fd-poster-large.png",
+   "poster": "https://kinodrahomira.cz/assets/posters/843d3356bea79ce9084803a89f563d85.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142980?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "topky"
    ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+P%C5%99edpremi%C3%A9ra+trailer"
+   "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas.A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje.A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+trailer"
   },
   {
    "cinema": "drahomira",
@@ -668,15 +249,15 @@
    "title": "Angry Birds ve filmu 3",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://attendio-library.attendio.online/4f34c3993e248a2e8c6205041c52c9983909b5d2-poster-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/25fab3807f0dfd805183e417fbf64527.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142984?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
+    "topky",
     "deti"
    ],
    "description": "Je náročnější zachránit svět před katastrofou, nebo vychovávat tři děti? V pokračování adaptace legendární hry Angry Birds zjistíte, že paradoxně spíš to druhé. Oblíbená hra, v níž naštvaní ptáci likvidují obydlí protivných zelených prasat, aby se jim pomstili za krádež vajec, se dočkala už tří filmových zpracování. V tom nejnovějším se hrdina Ruďák bude muset vypořádat hned se třemi velkými hrozbami najednou. Jednak se blíží prestižní fotbalové utkání proti týmu prasat, které ptáci nesmějí za žádnou cenu prohrát. Současně ho čím dál víc zmáhá výchova tří vlastních ratolestí – dvě starší jsou totiž v tom choulostivém věku, kdy se z hodných dětí stala šílená pubertální monstra, a to malé zatím nemá rozum, ale zato má spoustu životu nebezpečných nápadů. A do toho všeho se na Ruďákův domov řítí katastrofa gigantických rozměrů. Nemá to zkrátka lehké. Naštěstí pro tyhle ptáky platí, že když se správně naštvou, dokážou překonat i víc nepřekonatelných překážek zároveň. Angry Birds ve filmu 3 jsou ale především komedie plná situačních a slovních gagů, které dostávají patřičný lesk i díky skvělému obsazení v české verzi, jemuž vévodí Petr Rychlý, Jan Dolanský, Matěj Ruppert nebo Iva Pazderková.",
    "durationMin": 96,
    "genres": "Animovaný, Komedie, Pro děti",
-   "director": "John Rice",
    "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA"
   },
   {
@@ -696,8 +277,8 @@
    "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
    "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
+   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -705,12 +286,14 @@
    "time": "16:30",
    "title": "Sv. Mikuláš a ztracený dopis",
    "version": "české titulky",
-   "note": "",
-   "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/mikulas.jpg",
+   "note": "Děti v kině",
+   "poster": "https://kinodrahomira.cz/assets/posters/6f1f2ea3537e520df2e8c67bd367332a.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142985?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti"
    ],
+   "description": "Svatý Mikuláš se zrovna chystal na další rozvoz vánoční naděje, když v hromadě staré pošty narazil na neotevřený dopis. Před třiceti lety mu ho poslal malý chlapec jménem Borys. Z chlapce je dnes sice úspěšný byznysmen, ale životní rány a tvrdá realita světa ho připravily o schopnost vnímat krásu a kouzlo okamžiku. Legendární dárce se proto vydává na zběsilý závod s časem, aby v zlomeném muži znovu probudil dětský úžas. V sázce je všechno: pokud neuspěje, jeden z nich navždy ztratí schopnost cítit radost a ten druhý přijde o své magické schopnosti.",
+   "durationMin": 90,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Sv.+Mikul%C3%A1%C5%A1+a+ztracen%C3%BD+dopis+trailer"
   },
   {
@@ -722,9 +305,7 @@
    "note": "",
    "poster": "https://attendio-library.attendio.online/2f64ffc60d1f1fed9d00894861d02ff2ab2ad6fd-poster-large.png",
    "ticketUrl": "https://shop.entradio.cz/event/142918",
-   "categories": [
-    "topky"
-   ],
+   "categories": [],
    "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
    "genres": "Komedie",
    "director": "Vladimír Skórka",
@@ -736,15 +317,17 @@
    "cinema": "drahomira",
    "date": "2026-12-26",
    "time": "20:00",
-   "title": "VÁNOČNÍ STAND-UP V KINĚ DRAHOMÍRA!",
+   "title": "Vánoční stand-up s Underground Comedy Club",
    "version": "",
    "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/429906d7e971df1fdd3a487c37733ead3adaacc1-poster-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/845d17bf073fddc380f8a80c6414de0c.webp",
    "ticketUrl": "https://shop.entradio.cz/event/143608?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "kulturni"
    ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=V%C3%81NO%C4%8CN%C3%8D+STAND-UP+V+KIN%C4%9A+DRAHOM%C3%8DRA%21+trailer"
+   "description": "VÁNOČNÍ STAND-UP S UNDERGROUND COMEDY CLUBCukroví už máte dost, pohádky znáte nazpaměť a rodinných návštěv bylo tak akorát? Přijďte se na druhý svátek vánoční pořádně zasmát!Tři komici, jeden mikrofon a humor, který si rozhodně nebere servítky.🔥 TOMÁŠ PLHOŇProdukt Českých Budějovic, kde dle jeho slov všechno chutná jako Budvar. Možná proto je tak zahořklý. Nicméně rozhodl se toho využít nejlepším možným způsobem a začal kariéru ve stand-upu, kde může z pódia řvát na lidi, aniž by se o něj zajímala policie.🔥 JIŘÍ CHARVÁTVykouřil halucinogenní žábu a zjistil, že neexistuje. Jeho humor ocení zejména ti, kdo měli tu smůlu, že v téhle inkarnaci vyfasovali jako avatara nahatou opici.🔥 ANNA BEDNÁŘOVÁŽena v nejlepších kilech, která se nebojí nahlas říct, co si ostatní šeptají po víně.📅 Sobota 26. prosince 2026⏰ 20:00📍 Kino Drahomíra – Karlovy Vary🎟️ www.kinodrahomira.czUdělejte si o Vánocích volno od slušného chování a přijďte se pobavit!#KinoDrahomíra #StandUp #KarlovyVary #Vánoce",
+   "durationMin": 120,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=V%C3%A1no%C4%8Dn%C3%AD+stand-up+s+Underground+Comedy+Club+trailer"
   },
   {
    "cinema": "drahomira",
@@ -753,7 +336,7 @@
    "title": "Angry Birds ve filmu 3",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://attendio-library.attendio.online/4f34c3993e248a2e8c6205041c52c9983909b5d2-poster-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/25fab3807f0dfd805183e417fbf64527.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142986?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti"
@@ -761,7 +344,6 @@
    "description": "Je náročnější zachránit svět před katastrofou, nebo vychovávat tři děti? V pokračování adaptace legendární hry Angry Birds zjistíte, že paradoxně spíš to druhé. Oblíbená hra, v níž naštvaní ptáci likvidují obydlí protivných zelených prasat, aby se jim pomstili za krádež vajec, se dočkala už tří filmových zpracování. V tom nejnovějším se hrdina Ruďák bude muset vypořádat hned se třemi velkými hrozbami najednou. Jednak se blíží prestižní fotbalové utkání proti týmu prasat, které ptáci nesmějí za žádnou cenu prohrát. Současně ho čím dál víc zmáhá výchova tří vlastních ratolestí – dvě starší jsou totiž v tom choulostivém věku, kdy se z hodných dětí stala šílená pubertální monstra, a to malé zatím nemá rozum, ale zato má spoustu životu nebezpečných nápadů. A do toho všeho se na Ruďákův domov řítí katastrofa gigantických rozměrů. Nemá to zkrátka lehké. Naštěstí pro tyhle ptáky platí, že když se správně naštvou, dokážou překonat i víc nepřekonatelných překážek zároveň. Angry Birds ve filmu 3 jsou ale především komedie plná situačních a slovních gagů, které dostávají patřičný lesk i díky skvělému obsazení v české verzi, jemuž vévodí Petr Rychlý, Jan Dolanský, Matěj Ruppert nebo Iva Pazderková.",
    "durationMin": 96,
    "genres": "Animovaný, Komedie, Pro děti",
-   "director": "John Rice",
    "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA"
   },
   {
@@ -781,20 +363,21 @@
    "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
    "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
+   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
    "date": "2026-12-27",
    "time": "17:00",
-   "title": "Lajna - konečně film! Předpremiéra",
+   "title": "Lajna - konečně film!",
    "version": "český dabing",
    "note": "Předpremiéra",
-   "poster": "https://attendio-library.attendio.online/2f64ffc60d1f1fed9d00894861d02ff2ab2ad6fd-poster-large.png",
+   "poster": "https://kinodrahomira.cz/assets/posters/843d3356bea79ce9084803a89f563d85.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142988?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+P%C5%99edpremi%C3%A9ra+trailer"
+   "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas.A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje.A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+trailer"
   },
   {
    "cinema": "cas",
@@ -817,13 +400,14 @@
    "cinema": "drahomira",
    "date": "2026-12-27",
    "time": "19:30",
-   "title": "Lajna - konečně film! Předpremiéra",
+   "title": "Lajna - konečně film!",
    "version": "český dabing",
    "note": "Předpremiéra",
-   "poster": "https://attendio-library.attendio.online/2f64ffc60d1f1fed9d00894861d02ff2ab2ad6fd-poster-large.png",
+   "poster": "https://kinodrahomira.cz/assets/posters/843d3356bea79ce9084803a89f563d85.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142989?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+P%C5%99edpremi%C3%A9ra+trailer"
+   "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas.A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje.A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+trailer"
   },
   {
    "cinema": "cas",
@@ -851,12 +435,14 @@
    "title": "Asterix a Obelix: Království Núbie",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://attendio-library.attendio.online/81799f39a91a8d056f7cac202d6e2a85191bd078-photo-large.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/3715618cb7841950934d69ed3c1b0532.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142990?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "topky",
     "deti"
    ],
+   "description": "Vesnice, která už tolikrát odolala římské přesile, tentokrát čelí úplně jinému problému. Do kouzelného lektvaru se nešťastnou náhodou přimíchá elixír mládí a její obyvatelé se promění v děti. Zatímco Římané představují hrozbu, na kterou teď malí Galové rozhodně nejsou připraveni, Asterix a Obelix musí najít způsob, jak nečekanou pohromu zvrátit. Záchrana však leží daleko za hranicemi Galie – v tajemném království Núbie, kde se nachází potřebná protilátka. Začíná tak výprava za lékem, který má slavnou vesnici postavit zpátky na nohy…",
+   "durationMin": 100,
    "csfdUrl": "https://www.csfd.cz/film/1689647-asterix-a-obelix-kralovstvi-nubie/prehled/",
    "csfdRating": 73,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Asterix+a+Obelix%3A+Kr%C3%A1lovstv%C3%AD+N%C3%BAbie+trailer"
@@ -888,9 +474,11 @@
    "title": "Láska nebeská",
    "version": "české titulky",
    "note": "",
-   "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/laska-nebeska.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/30925a7289a8687c4ed68f00aefda8b5.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142991?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
+   "description": "Po 20 letech od své premiéry se do kin vrací veleúspěšný filmový hit s hvězdným hereckým obsazením a úžasným soundtrackem v remasterované verzi. Láska nebeská s vtipem odhaluje citová vzplanutí v období vánočních svátků. Milenci a milenky, manželé a manželky, tátové a synové, rockové hvězdy a jejich manažeři, ti všichni prožívají nejednu Lásku nebeskou, ale hned deset jejích různých podob.",
+   "durationMin": 135,
    "csfdUrl": "https://www.csfd.cz/film/43677-laska-nebeska/prehled/",
    "csfdRating": 85,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=L%C3%A1ska+nebesk%C3%A1+trailer"
@@ -912,8 +500,8 @@
    "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
    "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdRating": 63,
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/"
+   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -922,17 +510,15 @@
    "title": "Poslední kapsář v New Yorku",
    "version": "české titulky",
    "note": "",
-   "poster": "https://attendio-library.attendio.online/05d91e570d24ad3c44e23a35a36ac7b8da30a6bc-poster-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/5e31cb2e5f2cd51f851f42fbb246beba.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142992?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Harry Lehman se živí jako kapsář už od osmdesátých let. Jenže New York se změnil. Peněženky plné bankovek nahradily platební karty, lidé koukají do mobilů a staré triky přestávají fungovat. Když Harry při jedné z krádeží získá flashku, jejíž skutečnou hodnotu si ani neuvědomuje, ocitne se v nebezpečném závodu s časem napříč ulicemi města. Režisér Noah Segan vytváří nostalgický portrét muže žijícího ve světě, kterému pomalu přestává rozumět. Melancholická kriminálka s Johnem Turturrem v hlavní roli je zároveň poctou starému New Yorku i zamyšlením nad tím, co všechno v době digitalizace mizí.",
    "durationMin": 88,
    "genres": "Krimi, Thriller",
-   "director": "Noah Segan",
-   "cast": "John Turturro, Giancarlo Esposito, Will Price, Tatiana Maslany, Steve Buscemi, Karina Arroyave, Ethan Herschenfeld, Victoria Moroles",
-   "trailerUrl": "https://www.youtube.com/embed/YgLqc8KPnRw",
    "csfdUrl": "https://www.csfd.cz/film/1795596-posledni-kapsar-v-new-yorku/prehled/",
-   "csfdRating": 74
+   "csfdRating": 74,
+   "trailerUrl": "https://www.youtube.com/embed/YgLqc8KPnRw"
   },
   {
    "cinema": "drahomira",
@@ -941,7 +527,7 @@
    "title": "Angry Birds ve filmu 3",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://attendio-library.attendio.online/4f34c3993e248a2e8c6205041c52c9983909b5d2-poster-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/25fab3807f0dfd805183e417fbf64527.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142993?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti"
@@ -949,7 +535,6 @@
    "description": "Je náročnější zachránit svět před katastrofou, nebo vychovávat tři děti? V pokračování adaptace legendární hry Angry Birds zjistíte, že paradoxně spíš to druhé. Oblíbená hra, v níž naštvaní ptáci likvidují obydlí protivných zelených prasat, aby se jim pomstili za krádež vajec, se dočkala už tří filmových zpracování. V tom nejnovějším se hrdina Ruďák bude muset vypořádat hned se třemi velkými hrozbami najednou. Jednak se blíží prestižní fotbalové utkání proti týmu prasat, které ptáci nesmějí za žádnou cenu prohrát. Současně ho čím dál víc zmáhá výchova tří vlastních ratolestí – dvě starší jsou totiž v tom choulostivém věku, kdy se z hodných dětí stala šílená pubertální monstra, a to malé zatím nemá rozum, ale zato má spoustu životu nebezpečných nápadů. A do toho všeho se na Ruďákův domov řítí katastrofa gigantických rozměrů. Nemá to zkrátka lehké. Naštěstí pro tyhle ptáky platí, že když se správně naštvou, dokážou překonat i víc nepřekonatelných překážek zároveň. Angry Birds ve filmu 3 jsou ale především komedie plná situačních a slovních gagů, které dostávají patřičný lesk i díky skvělému obsazení v české verzi, jemuž vévodí Petr Rychlý, Jan Dolanský, Matěj Ruppert nebo Iva Pazderková.",
    "durationMin": 96,
    "genres": "Animovaný, Komedie, Pro děti",
-   "director": "John Rice",
    "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA"
   },
   {
@@ -997,10 +582,10 @@
    "cinema": "drahomira",
    "date": "2026-12-29",
    "time": "17:00",
-   "title": "Máma a Táta jsou Boží /Projekce pro seniory/",
+   "title": "Máma a Táta jsou Boží",
    "version": "originální verze",
    "note": "Projekce pro seniory",
-   "poster": "https://attendio-library.attendio.online/23754e01deec9d3307afa25ee2cc7418e9d6685e-poster-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/d4ad08f4a530bb1367aa579cc77061be.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142994?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "senior"
@@ -1008,11 +593,9 @@
    "description": "Snímek propojuje s lehkostí a laskavým humorem staroslovanské mýty se současností. V dobrodružství plném magie, humoru a nečekaných situací musí čtveřice dětí držet při sobě, aby ochránila nejen své rodiny, ale i všechno, na čem jim záleží. Příběh Novotných, jejichž život se nečekaně propojí s dávnými magickými silami. Z pradávných časů se do současnosti probudí dva teenageři. Zatímco si hledají své místo v novém světě, slovanští bohové si nenápadně vyberou svoji lidskou podobu...V hlavních rolích se představí Petr Lněnička, Vica Kerekes, Anna Dvořáková, Jakub Jenčík, Anna Vyčítalová nebo Jiří Chadraba.",
    "durationMin": 95,
    "genres": "Fantasy, Rodinné, Dobrodružný",
-   "director": "Adam Hobzik, Jan Chramosta",
-   "cast": "Vica Kerekes, Petr Lněnička, Anna Dvořáková, Jakub Jenčík, Anna Vyčítalová, Jiří Chadraba, Jiří Lábus",
-   "trailerUrl": "https://www.youtube.com/embed/chWy3RWISZw",
    "csfdUrl": "https://www.csfd.cz/film/1449402-mama-a-tata-jsou-bozi/prehled/",
-   "csfdRating": 68
+   "csfdRating": 68,
+   "trailerUrl": "https://www.youtube.com/embed/chWy3RWISZw"
   },
   {
    "cinema": "cas",
@@ -1030,8 +613,8 @@
    "director": "Denis Villeneuve",
    "cast": "Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh, Rebecca Ferguson, Anya Taylor-Joy, Robert Pattinson, Isaach De Bankolé, Charlotte Rampling, Javier Bardem, Josh Brolin",
    "trailerUrl": "https://www.youtube.com/embed/TpH-Vditvwc",
-   "csfdRating": 81,
-   "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/"
+   "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/",
+   "csfdRating": 81
   },
   {
    "cinema": "drahomira",
@@ -1040,17 +623,15 @@
    "title": "Duna: Část třetí",
    "version": "české titulky",
    "note": "",
-   "poster": "https://attendio-library.attendio.online/05e84cfb298cc23b7701bf4721ad24cfa4b43701-poster-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/20bb4449562e543e0b597c399949e10c.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142995?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Duna: Část třetí se odehrává téměř dvě desetiletí poté, co se Paul Atreides ujal vlády nad Impériem. Nyní jako nelítostný císař čelí důsledkům své vlády – do jeho života se vracejí staří spojenci, objevují se nové hrozby a nebezpečí zrady číhá na každém kroku. Pronásledovaný vidinami blížícího se pádu Impéria a návratem své dávno ztracené lásky, se Paul ocitá uprostřed rozsáhlého spiknutí, jehož tajemství je neodmyslitelně spojeno s Chani. Zatímco sílí náznaky povstání a nepřátelé se neúprosně přibližují, musí Paul čelit skutečné ceně moci a rozhodnout o osudu těch, na kterých mu záleží nejvíce. Ve filmu se vrací Timothée Chalamet jako Paul Atreides, Zendaya jako Chani, Jason Momoa, Florence Pugh, Rebecca Ferguson, Isaach de Bankolé, Charlotte Rampling, Anya Taylor-Joy, Robert Pattinson a držitel Oscara Javier Bardem. Režie se opět ujímá Denis Villeneuve, který spolu s Brianem K. Vaughanem napsal scénář podle ikonických románů Franka Herberta. Producenty filmu jsou Oscaroví nominanti Mary Parent, Cale Boyter, Denis Villeneuve a Tanya Lapointe spolu s Joem Caracciolou. Na vzniku filmu se podílel také špičkový tvůrčí tým vedený oscarovým kameramanem Linusem Sandgrenem, oscarovým architektem výpravy Patricem Vermettem, oscarovým střihačem Joem Walkerem, oscarovou nominantkou za kostýmy Jacqueline West, oscarovou nominantkou za casting Francine Maisler a držitelem Oscara, skladatelem Hansem Zimmerem. Duna: Část třetí představuje závěrečnou kapitolu monumentální filmové ságy Denise Villeneuvea inspirované literárním světem Franka Herberta. Film vstoupí do českých kin 17. prosince 2026.",
    "durationMin": 140,
    "genres": "Sci-fi, Akční, Dobrodružný, Drama",
-   "director": "Denis Villeneuve",
-   "cast": "Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh, Rebecca Ferguson, Anya Taylor-Joy, Robert Pattinson, Isaach De Bankolé, Charlotte Rampling, Javier Bardem, Josh Brolin",
-   "trailerUrl": "https://www.youtube.com/embed/TpH-Vditvwc",
+   "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/",
    "csfdRating": 81,
-   "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/"
+   "trailerUrl": "https://www.youtube.com/embed/TpH-Vditvwc"
   },
   {
    "cinema": "cas",
@@ -1079,7 +660,7 @@
    "title": "Angry Birds ve filmu 3",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://attendio-library.attendio.online/4f34c3993e248a2e8c6205041c52c9983909b5d2-poster-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/25fab3807f0dfd805183e417fbf64527.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142996?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti"
@@ -1087,7 +668,6 @@
    "description": "Je náročnější zachránit svět před katastrofou, nebo vychovávat tři děti? V pokračování adaptace legendární hry Angry Birds zjistíte, že paradoxně spíš to druhé. Oblíbená hra, v níž naštvaní ptáci likvidují obydlí protivných zelených prasat, aby se jim pomstili za krádež vajec, se dočkala už tří filmových zpracování. V tom nejnovějším se hrdina Ruďák bude muset vypořádat hned se třemi velkými hrozbami najednou. Jednak se blíží prestižní fotbalové utkání proti týmu prasat, které ptáci nesmějí za žádnou cenu prohrát. Současně ho čím dál víc zmáhá výchova tří vlastních ratolestí – dvě starší jsou totiž v tom choulostivém věku, kdy se z hodných dětí stala šílená pubertální monstra, a to malé zatím nemá rozum, ale zato má spoustu životu nebezpečných nápadů. A do toho všeho se na Ruďákův domov řítí katastrofa gigantických rozměrů. Nemá to zkrátka lehké. Naštěstí pro tyhle ptáky platí, že když se správně naštvou, dokážou překonat i víc nepřekonatelných překážek zároveň. Angry Birds ve filmu 3 jsou ale především komedie plná situačních a slovních gagů, které dostávají patřičný lesk i díky skvělému obsazení v české verzi, jemuž vévodí Petr Rychlý, Jan Dolanský, Matěj Ruppert nebo Iva Pazderková.",
    "durationMin": 96,
    "genres": "Animovaný, Komedie, Pro děti",
-   "director": "John Rice",
    "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA"
   },
   {
@@ -1116,8 +696,8 @@
    "time": "17:00",
    "title": "Jumanji: Velký útěk",
    "version": "český dabing",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/1abb86e00a2f12c5342300b9e9ab3bc5102c30cc-poster-large.jfif",
+   "note": "Děti v kině",
+   "poster": "https://kinodrahomira.cz/assets/posters/7bc41f5a8d8137179983c84acbd23af5.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142997?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti"
@@ -1125,8 +705,6 @@
    "description": "Letos o Vánocích se Dwayne Johnson, Jack Black, Kevin Hart a Karen Gillan znovu setkávají ve filmu Jumanji: Velký útěk, v bláznivém závěrečném dílu celosvětově oblíbené akčně-dobrodružné trilogie. Naši hrdinové už jednou unikli z nebezpečné džungle Jumanji, tentokrát se však Jumanji vymaní z herní konzole a rozpoutá svůj chaos přímo v našem světě.",
    "durationMin": 130,
    "genres": "Akční, Komedie, Dobrodružný, Fantasy",
-   "director": "Jake Kasdan",
-   "cast": "Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Awkwafina, Alex Wolff, Madison Iseman, Nick Jonas, Danny DeVito",
    "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0"
   },
   {
@@ -1156,9 +734,11 @@
    "title": "Divoký kůň Devítka",
    "version": "české titulky",
    "note": "",
-   "poster": "https://marianstycha.github.io/karlovarska-kina/assets/posters/divoky-kun.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/b6dda30fa21f5a5b71666876ab54d9e2.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142998?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
+   "description": "Děj se odehrává v roce 1973, krátce před vojenským převratem v Chile. Sleduje dva agenty CIA, kteří jsou vysláni ze Santiaga na Velikonoční ostrov (Rapa Nui). Během mise uprostřed ikonických kamenných soch, oba čelí zkoušce vzájemné důvěry, musí se vyrovnat se svou temnou minulostí a společně připravit nová spiknutí.",
+   "durationMin": 118,
    "csfdUrl": "https://www.csfd.cz/film/1653175-divoky-kun-devitka/prehled/",
    "csfdRating": 86,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Divok%C3%BD+k%C5%AF%C5%88+Dev%C3%ADtka+trailer"
@@ -1187,17 +767,19 @@
    "cinema": "drahomira",
    "date": "2027-01-09",
    "time": "14:30",
-   "title": "HONZA WEBER – 9× MISTR SVĚTA – FREESTYLOVÁ SHOW V KINĚ DRAHOMÍRA",
+   "title": "Honza weber – 9× mistr světa – freestylová show v kině Drahomíra",
    "version": "",
    "note": "Děti v kině",
-   "poster": "https://attendio-library.attendio.online/5ae1e21564d8be67ef4fbf7deaab2c051a3971d0-poster-large.png",
+   "poster": "https://kinodrahomira.cz/assets/posters/aca8f2d86e7ee334f355d4c0f5549e62.webp",
    "ticketUrl": "https://shop.entradio.cz/event/139952?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "topky",
     "deti",
     "kulturni"
    ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=HONZA+WEBER+%E2%80%93+9%C3%97+MISTR+SV%C4%9ATA+%E2%80%93+FREESTYLOV%C3%81+SHOW+V+KIN%C4%9A+DRAHOM%C3%8DRA+trailer"
+   "description": "HONZA WEBER – FREESTYLOVÁ SHOW 9× MISTRA SVĚTA! ⚽🔥 9× MISTR SVĚTA. TISÍCE TRIKŮ. JEDNA SHOW, KTERÁ VÁM VYRAZÍ DECH! Připravte se na jedinečnou podívanou, jakou jste v Kině Drahomíra ještě nezažili! Do Karlových Varů přijíždí HONZA WEBER – devítinásobný mistr světa ve freestyle fotbalu a footbagu! 🏆 Čeká vás odpoledne plné neuvěřitelných triků, světových výkonů, zábavy a překvapení. Honza vám předvede, co všechno se dá dokázat s fotbalovým míčem, footbagem, ale také s předměty, u kterých by vás něco takového ani nenapadlo! A rozhodně nezůstane jen u sledování. Součástí show se můžete stát i VY! 🔥 NA CO SE MŮŽETE TĚŠIT? ⚽ FREESTYLE FOTBAL – dechberoucí triky, při kterých nebudete věřit vlastním očím. 🏆 FOOTBAG A MISTROVSKÉ SESTAVY – profesionální vítězné sestavy přímo z mistrovství světa. 🎳 NEUVĚŘITELNÉ TRIKY – co všechno dokáže Honza s mincí nebo dokonce bowlingovou koulí? 🙌 SOUTĚŽE PRO DIVÁKY – odvážní dobrovolníci dostanou příležitost zapojit se přímo do show! 🎤 BESEDA S MISTREM SVĚTA – jaká je cesta na světový vrchol? Jak se trénují ty nejtěžší triky? Přijďte se zeptat! ✍️ AUTOGRAMIÁDA – osobní setkání s Honzou Weberem na závěr celé akce. ❤️ SHOW PRO MALÉ I VELKÉ! Milujete fotbal? Obdivujete sportovní výkony? Nebo prostě hledáte skvělý zážitek pro celou rodinu? Pak si tohle odpoledne rozhodně nenechte ujít! Nemusíte být fotbalisté ani sportovci. Stačí přijít, bavit se a nechat se ohromit tím, co dokáže člověk, který se ve svém oboru dostal až na samotný světový vrchol. 📅 KDY A KDE? SOBOTA 9. LEDNA 2027 🕝 Začátek ve 14:30 📍 Kino Drahomíra, Karlovy Vary 🎟️ VSTUPENKY ONLINE: www.kinodrahomira.cz DEVĚT TITULŮ MISTRA SVĚTA. JEDEN HONZA WEBER. A JEDNO ODPOLEDNE, NA KTERÉ BUDETE DLOUHO VZPOMÍNAT! 🔥 Přijďte zažít světovou freestylovou show na vlastní oči. Těšíme se na vás v Kině Drahomíra!",
+   "durationMin": 75,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Honza+weber+%E2%80%93+9%C3%97+mistr+sv%C4%9Bta+%E2%80%93+freestylov%C3%A1+show+v+kin%C4%9B+Drahom%C3%ADra+trailer"
   },
   {
    "cinema": "cas",
@@ -1221,10 +803,10 @@
    "cinema": "drahomira",
    "date": "2027-01-13",
    "time": "19:00",
-   "title": "BECKHAM – PŘÍMÝ PŘENOS DERNIÉRY ZE STUDIA DVA",
+   "title": "Beckham – přímý přenos derniéry ze studia dva",
    "version": "",
    "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/341c7637d543afff9d52fbd290f3587d61984d9c-poster-large.png",
+   "poster": "https://kinodrahomira.cz/assets/posters/b8ea3425a5e4a22fa33888cb392ef53d.webp",
    "ticketUrl": "https://shop.entradio.cz/event/137118?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "kulturni"
@@ -1232,7 +814,7 @@
    "description": "BECKHAM – PŘÍMÝ PŘENOS DERNIÉRY ZE STUDIA DVANejvětší bulvární skandál století ožívá na divadelních prknech! A vy můžete být u jeho velkolepého finále. Byla to aféra, která otřásla celou Evropou. Fotbalová ikona David Beckham, údajná milenka a titulní stránky novin plné senzačních odhalení. Co byla pravda a co dokonale připravená mediální hra? Úspěšná divadelní inscenace BECKHAM v režii Petra Zelenky vás zavede do zákulisí britského bulváru, kde se s pravdou obchoduje a skandály mají cenu zlata. V hlavní roli exceluje Jaroslav Plesl jako Max Clifford, legendární a bezohledný mistr mediálních manipulací. Po jeho boku zazáří Bohumil Klepl, Kryštof Hádek a Elizaveta Maximová. Čeká vás strhující příběh plný černého humoru, brilantních dialogů, nečekaných zvratů a mimořádných hereckých výkonů. Po pěti úspěšných letech na scéně Studia DVA přichází poslední představení – a vy ho můžete zažít v přímém přenosu na velkém filmovém plátně hned ve dvou karlovarských kinech! 🎭 BECKHAM – PŘÍMÝ PŘENOS DERNIÉRY 📅 Středa 13. ledna 2027 od 19:00 📍 Kino Drahomíra – Karlovy Vary 📍 Kino ČAS – Karlovy Vary 🎟️ Vstupné: 400 Kč 🎫 Předprodej vstupenek začíná 4. listopadu 2026 v 11:00. Jedno představení. Dvě kina. Poslední opona. Skandál, na který Evropa nezapomněla. Nenechte si ujít jedinečnou divadelní událost! Dvě kina. Jedna filmová rodina.",
    "durationMin": 140,
    "genres": "Komedie",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=BECKHAM+%E2%80%93+P%C5%98%C3%8DM%C3%9D+P%C5%98ENOS+DERNI%C3%89RY+ZE+STUDIA+DVA+trailer"
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Beckham+%E2%80%93+p%C5%99%C3%ADm%C3%BD+p%C5%99enos+derni%C3%A9ry+ze+studia+dva+trailer"
   },
   {
    "cinema": "cas",
@@ -1251,19 +833,38 @@
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=EVROPA+2+COMEDY+TOUR+trailer"
   },
   {
+   "cinema": "cas",
+   "date": "2027-01-23",
+   "time": "20:00",
+   "title": "IMODIUM & VOJTAANO – ALL INCLUSIVE",
+   "version": "2D",
+   "note": "Kulturní akce",
+   "poster": "https://attendio-library.attendio.online/76640297dc07f1caaa1ece217008f40534a99c65-poster-large.png",
+   "ticketUrl": "https://www.smsticket.cz/vstupenky/73683-imodium-vojtaano-all-inclusive-kino-cas-karlovy-vary",
+   "categories": [
+    "kulturni"
+   ],
+   "description": "IMODIUM & VOJTAANO – ALL INCLUSIVE MODIUM & VOJTAANO – Turné „All Inclusive\" Sobota 23. ledna 2027 od 20:00 | Kino Čas, Karlovy Vary CK IMO uvádí zimní dovolenou, na kterou jen tak nezapomenete! Léto sice skončilo, ale my si tu letní pohodu vzít nenecháme. Proto jsme se rozhodli zabalit kytary, přibrat do party Vojtaana a vyrazit za vámi na turné ALL INCLUSIVE. Přivezeme uvolněný vibe, přesně jako když sedíte s partou u táboráku někde na pláži. Čeká vás večer, který bude stát za to – All Inclusive v našem podání znamená plnou nálož skvělé muziky, dobrého pití a hlavně spoustu srandy a zážitků. Vemte kamarády a přijďte se s námi ohřát! Kufry už máme sbalené a těšíme se na vás. Vstupenky:https://www.smsticket.cz/vstupenky/73683-imodium-vojtaano-all-inclusive-kino-cas-karlovy-vary",
+   "durationMin": 120,
+   "ageRating": "Přístupné bez omezení",
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=IMODIUM+%26+VOJTAANO+%E2%80%93+ALL+INCLUSIVE+trailer"
+  },
+  {
    "cinema": "drahomira",
    "date": "2027-01-24",
    "time": "10:00",
-   "title": "DIVADLO PRO DĚTI - ČERT TO NEMÁ NIKDY LEHKÉ!",
+   "title": "Divadlo pro děti - čert to nemá nikdy lehké!",
    "version": "",
    "note": "Děti v kině",
-   "poster": "https://attendio-library.attendio.online/dac676393a836341f974a04fab2e34af3aaba73d-poster-large.png",
+   "poster": "https://kinodrahomira.cz/assets/posters/b3717c7eb1bee236499e24db0635020f.webp",
    "ticketUrl": "https://shop.entradio.cz/event/140009?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti",
     "kulturni"
    ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=DIVADLO+PRO+D%C4%9ATI+-+%C4%8CERT+TO+NEM%C3%81+NIKDY+LEHK%C3%89%21+trailer"
+   "description": "😈 ČERT TO NEMÁ NIKDY LEHKÉ! 🔥Veselá divadelní pohádka, při které se pobaví děti i dospělí!Čert Bernáš musel s ostudou odnést Káču z pekla a nyní s ní žije ve mlýně. Jenže práce mu zrovna nevoní, a tak je u nich pořádně veselo.Jednoho dne do mlýna zavítá mladý čert Gajdula, který potřebuje získat hříšnou duši, aby složil pekelnou maturitu. Netuší však, že mlynář je ve skutečnosti čert a mlynářka je obávaná Káča, ze které má strach celé peklo!Jak tohle čertovské dobrodružství dopadne?Přijďte si užít pohádkové dopoledne plné smíchu, humoru a čertovských lumpáren!📅 Čtvrtek 21. 1. 2027 od 10:00📍 Kino Drahomíra – Karlovy Vary🎭 Živé divadelní představení🎟️ Vstupenky na www.kinodrahomira.czTěšíme se na všechny malé i velké čertíky! ❤️",
+   "durationMin": 50,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Divadlo+pro+d%C4%9Bti+-+%C4%8Dert+to+nem%C3%A1+nikdy+lehk%C3%A9%21+trailer"
   },
   {
    "cinema": "cas",
@@ -1284,15 +885,17 @@
    "cinema": "drahomira",
    "date": "2027-02-06",
    "time": "19:30",
-   "title": "HLASY ZLOČINU EXKLUZIVNĚ: GURU JÁRA",
+   "title": "Hlasy zločinu exkluzivně: Guru jára",
    "version": "",
    "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/a260876834e8f98793b81fd8bd6f41032d1c0c9f-poster-large.png",
+   "poster": "https://kinodrahomira.cz/assets/posters/a1c063a0a0adcd60a6ee38220399a77e.webp",
    "ticketUrl": "https://shop.entradio.cz/event/126504?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "kulturni"
    ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=HLASY+ZLO%C4%8CINU+EXKLUZIVN%C4%9A%3A+GURU+J%C3%81RA+trailer"
+   "description": "HLASY ZLOČINU EXKLUZIVNĚ: GURU JÁRARok v utajení uvnitř sekty. Svět, do kterého veřejnost běžně nevidí. A novinářka, která do něj vstoupila, aby zjistila, co se odehrává za zavřenými dveřmi.Kino Drahomíra přivítá Václava Janatu a Jakuba Kvasničku, moderátory populárního true crime videopodcastu HLASY ZLOČINU televize CNN Prima NEWS. Do Karlových Varů přivezou exkluzivní živý speciál věnovaný Guru Járovi. Jejich hostem bude novinářka Valérie Fišrová, která se na rok infiltrovala do jeho sekty a o své zkušenosti napsala knihu.Jak funguje byznys vystavěný kolem Guru Járy? Co znamenají takzvané „háčky“? Jak si získává důvěru lidí a jakou roli v tom hraje manipulace? A co se v jeho společenství odehrává dnes?Během večera se podíváme za veřejný obraz této kauzy – k mechanismům moci, slibům duchovní pomoci i otázce, jak obtížné může být rozpoznat, že se důvěra mění v závislost. Valérie Fišrová přiblíží svou novinářskou práci i zkušenost z prostředí, které poznala zevnitř. Václav Janata a Jakub Kvasnička se budou ptát na souvislosti, konkrétní zjištění i otázky, které kolem Guru Járy zůstávají otevřené.Výjimečná příležitost setkat se s tvůrci HLASŮ ZLOČINU a vyslechnout si osobní svědectví novinářky o roční infiltraci. Jeden večer, jedna kauza a pohled, který zvenčí nezískáte.listopadu 2026 od 19:30 | Kino Drahomíra, Karlovy Vary",
+   "durationMin": 120,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Hlasy+zlo%C4%8Dinu+exkluzivn%C4%9B%3A+Guru+j%C3%A1ra+trailer"
   },
   {
    "cinema": "cas",
@@ -1318,11 +921,13 @@
    "title": "Tereza Bonaventurová: TO NECHCEŠ Stand-up speciál Underground Comedy",
    "version": "",
    "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/17f292e0113d01022049589372723fb262d26c50-photo-large.jpg",
+   "poster": "https://kinodrahomira.cz/assets/posters/4d623f0f13e31e91d6454e26f3eb5685.webp",
    "ticketUrl": "https://shop.entradio.cz/event/147088?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "kulturni"
    ],
+   "description": "Tohle nechceš… zažít. Smát se tomu ale budeš chtít hodně.Tereza Bonaventurová přijíždí do Karlových Varů se svým stand-up speciálem TO NECHCEŠ. Čeká tě večer o životě, vztazích a sexu – o situacích, které bys sám nikdy zažít nechtěl, ale u Terezy se jim budeš smát od začátku do konce.Bez servítek, s nadhledem a přesně tak, jak to umí jen ona.📅 Čtvrtek 25. února 2027, 19:30📍 Kino Drahomíra, Vítězná 50, Karlovy Vary🎟️ Vstupné 350 Kč – vstupenky: www.kinodrahomira.czVstupenky jsou skvělý tip i na vánoční dárek – zážitek, na který se nezapomíná.Pořádá Underground Comedy ve spolupráci s Kinem Drahomíra.",
+   "durationMin": 90,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Tereza+Bonaventurov%C3%A1%3A+TO+NECHCE%C5%A0+Stand-up+speci%C3%A1l+Underground+Comedy+trailer"
   },
   {
@@ -1346,15 +951,17 @@
    "cinema": "drahomira",
    "date": "2027-03-05",
    "time": "19:30",
-   "title": "JIŘÍ KOLBABA – KEŇA, TANZÁNIE, ZANZIBAR",
+   "title": "Jiří kolbaba – keňa, tanzánie, zanzibar",
    "version": "",
    "note": "Kulturní akce",
-   "poster": "https://attendio-library.attendio.online/0418cb8661cbe6a8c0a0f312401b69d04a7593ef-poster-large.png",
+   "poster": "https://kinodrahomira.cz/assets/posters/d5d6e01ed1149b311e73a5eb19e56d94.webp",
    "ticketUrl": "https://shop.entradio.cz/event/140864?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "kulturni"
    ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=JI%C5%98%C3%8D+KOLBABA+%E2%80%93+KE%C5%87A%2C+TANZ%C3%81NIE%2C+ZANZIBAR+trailer"
+   "description": "JIŘÍ KOLBABA – KEŇA, TANZÁNIE, ZANZIBARA další poklady východní Afriky🌍 Vydejte se na nezapomenutelnou cestu do srdce divoké Afriky!Legendární cestovatel a fotograf Jiří Kolbaba přijíždí do Kina Drahomíra, aby vás prostřednictvím poutavého vyprávění a fascinujících fotografií zavedl do jedné z nejkrásnějších a nejdobrodružnějších oblastí naší planety.Společně navštívíme Keňu, Tanzánii i exotický Zanzibar. Poznáme život místních obyvatel, dechberoucí africkou přírodu a především fascinující svět divokých zvířat.Setkání s majestátními šelmami, neopakovatelná atmosféra africké divočiny a příběhy z cest, na které se nezapomíná.Přijďte zažít Afriku očima člověka, který procestoval svět!📅 5. března 2027📍 Kino Drahomíra, Karlovy Vary🎟️ Vstupenky na www.kinodrahomira.czAfrika je blíž, než si myslíte. Tentokrát přímo v Kině Drahomíra!",
+   "durationMin": 120,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Ji%C5%99%C3%AD+kolbaba+%E2%80%93+ke%C5%88a%2C+tanz%C3%A1nie%2C+zanzibar+trailer"
   },
   {
    "cinema": "cas",
@@ -1372,6 +979,23 @@
    "description": "Muzikálový koktejl – namícháme vám to nejlepší z českých a zahraničních muzikálů, hudebních filmů a seriálů. Během večera zazní hity z : Fantom opery, Mamma Mia, Sanitka, Cirkus Humberto, Rebelové, Hříšný tanec a dalších titulů. V PODÁNÍ ZPĚVÁKŮ Z ČESKÉ MUZIKÁLOVÉ SCÉNY! Unikátní koncertní show s prvky divadla a nového cirkusu. Jedinečná show, která vás dlouho nenechá sedět! Délka představení cca 90 minut + přestávka 15 minut. Muzikálový koktejl vás zavede do kouzelných šedesátých let, na řeckou pláž, do světa cirkusu i do svůdného kabaretu.🎭💃 Čeká vás pestrá směs známých melodií a skvělých výkonů a hlavně nezapomenutelný zážitek!",
    "durationMin": 90,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Muzik%C3%A1lov%C3%BD+koktejl+trailer"
+  },
+  {
+   "cinema": "cas",
+   "date": "2027-04-22",
+   "time": "19:30",
+   "title": "CHANTAL POULLAIN & TRIO ŠTĚPÁNA MARKOVIČE",
+   "version": "2D",
+   "note": "Kulturní akce",
+   "poster": "https://attendio-library.attendio.online/5fa7fb19e44adb34bb50dc23533f2fb791b8847a-poster-large.png",
+   "ticketUrl": "https://shop.entradio.cz/event/132391",
+   "categories": [
+    "kulturni"
+   ],
+   "description": "CHANTAL POULLAIN & TRIO ŠTĚPÁNA MARKOVIČEKouzelný večer francouzských šansonů v Kině ČAS Zažijte neopakovatelný večer plný francouzského šarmu, romantiky, podmanivé hudby a nezaměnitelného humoru. Do Karlových Varů přijíždí výjimečná Chantal Poullain v doprovodu skvělého Tria Štěpána Markoviče. Nechte se přenést do kouzelných pařížských uliček, útulných kaváren a světa, kde hudba vypráví příběhy o lásce, vášni, radosti i životě samotném. Chantal Poullain, charismatická herečka a zpěvačka s nezaměnitelným hlasem a okouzlujícím francouzským přízvukem, vás provede večerem plným emocí, osobních vzpomínek, laskavého humoru a nádherných šansonů. Její osobitý projev dokonale doplní Trio Štěpána Markoviče, jehož hudební mistrovství dodává známým i méně známým melodiím jedinečnou atmosféru, eleganci a hloubku. Tohle není jen koncert. Je to hudební cesta do srdce Francie, kde se snoubí elegance, humor, romantika a opravdové umění. Datum: 22.4.2027 Místo: Kino ČAS, Karlovy VaryVstupenky: www.kinocas.eu Francouzská elegance, výjimečná hudba a nezapomenutelná Chantal Poullain. Večer, který si zamilujete.",
+   "durationMin": 90,
+   "genres": "Šanson",
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=CHANTAL+POULLAIN+%26+TRIO+%C5%A0T%C4%9AP%C3%81NA+MARKOVI%C4%8CE+trailer"
   },
   {
    "cinema": "cas",
