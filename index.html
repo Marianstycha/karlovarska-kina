@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "55";
+  window.APP_BUILD = "56";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -4290,18 +4290,12 @@ if (document.documentElement.classList.contains("qr-install")){
    (aspect-fit na tmavém pozadí), klepnutí na ni otevře program kin.
    endsAt vánoční reklamy = 24. 12. 2026 23:59 (epoch 1798153140000),
    stand-upu = 26. 12. 2026 20:00 (epoch 1798311600000).
-   Build 54: soutěž LAJNA (Marianova hotová grafika, celá a bez ořezu)
-   je PŘIPNUTÁ PRVNÍ při každém vstupu (pinFirst) a sama se zavře po
-   5 s (autoCloseMs); tvrdý konec 23. 12. 2026 20:00 (epoch
-   1798052400000), pak se už nikdy neukáže. Rotace ostatních reklam
-   běží po ní jako dřív. */
+   Build 54: soutěž LAJNA byla připnutá první při každém vstupu
+   (pinFirst, autoCloseMs 5 s). Build 56 (23. 12. 2026): soutěž LAJNA
+   na Marianův výslovný pokyn po vyhlášení výherců ze seznamu ÚPLNĚ
+   ODEBRÁNA (záznam i grafika assets/promo-lajna-soutez.jpg). Rotace
+   ostatních reklam běží jako dřív. */
 var PROMOS = [
-  { id: "lajna-soutez-2026", badge: "", title: "Vánoční soutěž – LAJNA",
-    text: "", price: "", image: "assets/promo-lajna-soutez.jpg", fullImage: true,
-    pinFirst: true, autoCloseMs: 5000,
-    buttonLabel: "", actionType: "tickets",
-    actionValue: "https://shop.entradio.cz/event/142980?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-    startsAt: 0, endsAt: 1798052400000 },
   { id: "avengers-doom-video-2026", badge: "AVENGERS: DOOMSDAY", title: "Avengers: Doomsday",
     text: "Doctor Doom přichází do Kina Čas!", price: "", image: "",
     video: "assets/kino-cas-avengers-doom.mp4",
