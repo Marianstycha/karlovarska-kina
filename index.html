@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "64";
+  window.APP_BUILD = "65";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -1886,7 +1886,6 @@
     <button class="drawer-item" type="button" data-nav="kat-kids" data-category-view="kids" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8a5.4 5.4 0 0 1 5.4 5.4c0 3.3-2.8 5.9-5.4 5.9s-5.4-2.6-5.4-5.9A5.4 5.4 0 0 1 12 2.8Z"/><path d="m12 14.1-1.1 2.7h2.2L12 14.1ZM11.4 16.8c-.9 1.3-.9 2.2.4 4.2"/></svg><span>Děti v kině</span></button>
     <button class="drawer-item" type="button" data-nav="karticka" data-view="karticka" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v5h-4V3Z"/><path d="M12 8c-2.9 0-5 2.1-5 4.7H5.2A2.2 2.2 0 0 0 3 14.9V16h18v-1.1a2.2 2.2 0 0 0-2.2-2.2H17C17 10.1 14.9 8 12 8Z"/><path d="M4 20.5h16"/></svg><span>Kartička</span></button>
     <button class="drawer-item" type="button" data-nav="souteze" data-view="souteze" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg><span>Soutěže</span></button>
-    <button class="drawer-item" type="button" data-nav="kinocrush" data-view="kinocrush" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9l4-6Z"/><path d="M3 9h18M12 21 8.5 9 10.5 3M12 21l3.5-12L13.5 3"/></svg><span>KINO CRUSH</span></button>
     <button class="drawer-item" type="button" data-nav="vouchery" data-view="vouchery" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V8Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg><span>Vouchery</span></button>
     <button class="drawer-item" type="button" data-nav="vice" data-more aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg><span>Naše kina</span></button>
     <button class="drawer-item" type="button" data-nav="vlny" data-view="vlny" aria-selected="false"><img class="drawer-vlny-logo" src="assets/logo-vlny.jpg" alt="" width="30" height="30" /><span>VLNY</span></button>
@@ -3062,16 +3061,19 @@ document.querySelectorAll("[data-vlny-filter]").forEach(function(el){
 /* ================= Soutěže ================= */
 function renderCompetitions(){
   var box = document.getElementById("comp-list");
+  /* KINO CRUSH: herní soutěž patří do sekce Soutěže (ne do menu) —
+     karta ve stylu ostatních soutěží otevře obrazovku hry (view-kinocrush). */
+  var crushCard =
+    '<article class="comp-card"><h3>💎 KINO CRUSH</h3>'+
+    '<p class="comp-prize">Výhra: vouchery 200 Kč, velký popcorn i nealko nápoje zdarma</p>'+
+    '<p>Zahraj si filmovou match-3 hru KINO CRUSH — propojuj drahokamy, plň levely a sbírej body do žebříčku nejlepších hráčů.</p>'+
+    '<p><strong>Soutěž běží:</strong> 26. 12. 2026 – 31. 1. 2027</p>'+
+    '<p><button class="btn-dark" type="button" data-crush-open>Hrát KINO CRUSH</button></p>'+
+    '</article>';
   if (!COMPETITIONS.length){
-    box.innerHTML =
-      '<div class="comp-hero">'+
-      '<div class="trophy" aria-hidden="true"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></div>'+
-      '<h3>Další soutěž právě chystáme</h3>'+
-      '<p>Právě teď žádná soutěž neběží. Až novou vyhlásíme, najdete ji tady. Mezitím si vyberte z aktuálního programu — a k filmu si dejte Popcorn menu za 100 Kč.</p>'+
-      '<button class="btn-light" type="button" data-goto="program">Zobrazit program</button>'+
-      '</div>';
+    box.innerHTML = crushCard;
   } else {
-    box.innerHTML = COMPETITIONS.map(function(k){
+    box.innerHTML = crushCard + COMPETITIONS.map(function(k){
       return '<article class="comp-card"><h3>'+esc(k.title)+'</h3>'+
         (k.prize ? '<p class="comp-prize">Výhra: '+esc(k.prize)+'</p>' : '')+
         (k.description ? '<p>'+esc(k.description)+'</p>' : '')+
@@ -3083,6 +3085,9 @@ function renderCompetitions(){
   }
   box.querySelectorAll("[data-goto]").forEach(function(el){
     el.addEventListener("click", function(){ showView(el.getAttribute("data-goto")); });
+  });
+  box.querySelectorAll("[data-crush-open]").forEach(function(el){
+    el.addEventListener("click", function(){ showView("kinocrush"); });
   });
 }
 
@@ -3590,7 +3595,7 @@ function crushOpen(){
   }
 }
 var crushBackBtn = document.getElementById("crush-back");
-if (crushBackBtn) crushBackBtn.addEventListener("click", function(){ showView("program", "moje"); });
+if (crushBackBtn) crushBackBtn.addEventListener("click", function(){ showView("souteze"); });
 
 /* Výběr kina v hlavičce – řídí feed, program i kalendář */
 var CINEMA_ADDRESSES = {
