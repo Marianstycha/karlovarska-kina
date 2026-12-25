@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "66";
+  window.APP_BUILD = "67";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -860,6 +860,20 @@
     box-shadow:var(--shadow); padding:34px 24px; text-align:center}
   .crush-soon p{color:var(--muted); font-weight:600; margin:0}
   .crush-open-btn{margin-top:18px; font-size:1.05rem; padding:14px 30px; min-height:54px; cursor:pointer}
+  /* Vlastní živý odpočet aplikace do startu KINO CRUSH (26. 12. 2026 00:00
+     Europe/Prague) — běží v aplikaci nezávisle na hře, po startu sám zmizí. */
+  .crush-cd{margin:18px auto 6px; max-width:430px}
+  .crush-cd-label{font-weight:800; color:#fff; letter-spacing:.14em; font-size:.8rem;
+    text-transform:uppercase; margin:0 0 10px; text-align:center}
+  .crush-cd-nums{display:flex; gap:8px; justify-content:center}
+  .crush-cd-unit{flex:1; background:#17171e; border:1px solid var(--line-strong);
+    border-radius:14px; padding:10px 4px 8px; text-align:center}
+  .crush-cd-unit b{display:block; font-family:"Archivo","Manrope",sans-serif; font-size:1.7rem;
+    font-weight:800; color:#fff; line-height:1; font-variant-numeric:tabular-nums}
+  .crush-cd-unit small{display:block; margin-top:6px; font-size:.68rem; font-weight:800;
+    letter-spacing:.12em; color:#ff8b9a}
+  .crush-live{font-weight:800; color:#4ade80; font-size:1.05rem; margin:14px 0 0; text-align:center}
+  .comp-card .crush-cd{margin:16px 0 6px; max-width:none}
 
   /* ---------- Kina / patička ---------- */
   .cinemas{display:grid; grid-template-columns:1fr; gap:14px; margin:44px 0 8px}
@@ -1728,6 +1742,16 @@
     </div>
     <div class="crush-soon" id="crush-soon">
       <p>Hra KINO CRUSH se otevře na celou obrazovku v novém okně prohlížeče.</p>
+      <div class="crush-cd" data-crush-cd>
+        <p class="crush-cd-label">Startujeme za</p>
+        <div class="crush-cd-nums">
+          <span class="crush-cd-unit"><b data-cd="d">–</b><small>DEN</small></span>
+          <span class="crush-cd-unit"><b data-cd="h">–</b><small>HOD</small></span>
+          <span class="crush-cd-unit"><b data-cd="m">–</b><small>MIN</small></span>
+          <span class="crush-cd-unit"><b data-cd="s">–</b><small>SEK</small></span>
+        </div>
+      </div>
+      <p class="crush-live" data-crush-live hidden>🟢 Hra běží — soutěž je spuštěná!</p>
       <p><button class="btn-dark crush-open-btn" type="button" id="crush-open-btn">Otevřít hru</button></p>
     </div>
   </section>
@@ -3068,6 +3092,7 @@ function renderCompetitions(){
     '<p class="comp-prize">Výhra: vouchery 200 Kč, velký popcorn i nealko nápoje zdarma</p>'+
     '<p>Zahraj si filmovou match-3 hru KINO CRUSH — propojuj drahokamy, plň levely a sbírej body do žebříčku nejlepších hráčů.</p>'+
     '<p><strong>Soutěž běží:</strong> 26. 12. 2026 – 31. 1. 2027</p>'+
+    crushCountdownHTML()+
     '<p><button class="btn-dark" type="button" data-crush-open>Hrát KINO CRUSH</button></p>'+
     '</article>';
   if (!COMPETITIONS.length){
@@ -3586,6 +3611,64 @@ document.querySelectorAll("[data-more]").forEach(function(el){
 function crushOpen(){
   if (KINO_CRUSH_URL) window.open(KINO_CRUSH_URL, "_blank", "noopener");
 }
+
+/* Vlastní živý odpočet aplikace do startu KINO CRUSH. Cíl: sobota
+   26. 12. 2026 00:00 v čase Europe/Prague — cílový okamžik se přepočítá
+   na UTC okamžik přes Intl (pásmo Europe/Prague), takže odpočet běží
+   správně bez ohledu na čas nastavený v zařízení. Běží přímo v aplikaci
+   nezávisle na veřejné kopii hry. Odpočet NIC neblokuje — hru lze
+   otevřít i před startem, bránu startu drží hra sama. Po dosažení
+   startu odpočet sám zmizí a ukáže se „Hra běží". */
+var CRUSH_START_MS = (function(){
+  try {
+    var fmt = new Intl.DateTimeFormat("en-US", { timeZone:"Europe/Prague",
+      year:"numeric", month:"2-digit", day:"2-digit",
+      hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false });
+    var guess = Date.UTC(2026, 11, 26, 0, 0, 0);
+    var o = {};
+    fmt.formatToParts(new Date(guess)).forEach(function(part){ o[part.type] = part.value; });
+    var wall = Date.UTC(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute, +o.second);
+    return guess - (wall - guess);
+  } catch (e) {
+    return Date.UTC(2026, 11, 25, 23, 0, 0); /* prosinec v Praze = SEČ (UTC+1) */
+  }
+})();
+function crushCdParts(){
+  var rem = CRUSH_START_MS - Date.now();
+  if (rem <= 0) return null;
+  var sec = Math.floor(rem / 1000);
+  return { d: Math.floor(sec / 86400), h: Math.floor(sec % 86400 / 3600),
+           m: Math.floor(sec % 3600 / 60), s: sec % 60 };
+}
+function crushPad(n){ return (n < 10 ? "0" : "") + n; }
+function crushCountdownHTML(){
+  var p = crushCdParts();
+  if (!p) return '<p class="crush-live" data-crush-live>🟢 Hra běží — soutěž je spuštěná!</p>';
+  return '<div class="crush-cd" data-crush-cd>'+
+    '<p class="crush-cd-label">Startujeme za</p>'+
+    '<div class="crush-cd-nums">'+
+    '<span class="crush-cd-unit"><b data-cd="d">'+p.d+'</b><small>DEN</small></span>'+
+    '<span class="crush-cd-unit"><b data-cd="h">'+crushPad(p.h)+'</b><small>HOD</small></span>'+
+    '<span class="crush-cd-unit"><b data-cd="m">'+crushPad(p.m)+'</b><small>MIN</small></span>'+
+    '<span class="crush-cd-unit"><b data-cd="s">'+crushPad(p.s)+'</b><small>SEK</small></span>'+
+    '</div></div>'+
+    '<p class="crush-live" data-crush-live hidden>🟢 Hra běží — soutěž je spuštěná!</p>';
+}
+function crushCdTick(){
+  var p = crushCdParts();
+  document.querySelectorAll("[data-crush-cd]").forEach(function(block){
+    if (!p){ block.style.display = "none"; return; }
+    block.style.display = "";
+    var set = function(k, v){
+      var el = block.querySelector('[data-cd="'+k+'"]');
+      if (el) el.textContent = v;
+    };
+    set("d", p.d); set("h", crushPad(p.h)); set("m", crushPad(p.m)); set("s", crushPad(p.s));
+  });
+  document.querySelectorAll("[data-crush-live]").forEach(function(el){ el.hidden = !!p; });
+}
+setInterval(crushCdTick, 1000);
+crushCdTick();
 var crushBackBtn = document.getElementById("crush-back");
 if (crushBackBtn) crushBackBtn.addEventListener("click", function(){ showView("souteze"); });
 var crushOpenBtn = document.getElementById("crush-open-btn");
