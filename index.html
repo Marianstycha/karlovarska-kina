@@ -23,7 +23,7 @@
     } else if (location.search.indexOf("install=1") !== -1) {
       document.documentElement.classList.add("qr-install");
     } else if (window.localStorage.getItem("kina-kv-entered") === "1" ||
-        ["#program","#kalendar","#vlny","#vouchery","#souteze","#karticka","#pripravujeme","#kinoguru"].indexOf(location.hash) !== -1) {
+        ["#program","#kalendar","#vlny","#vouchery","#souteze","#karticka","#pripravujeme","#kinoguru","#kinocrush"].indexOf(location.hash) !== -1) {
       document.documentElement.classList.add("skip-intro");
     }
   } catch (e) { /* úložiště není dostupné – úvod se ukáže při každém otevření */ }
@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "63";
+  window.APP_BUILD = "64";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -848,6 +848,19 @@
     box-shadow:var(--shadow); padding:24px; margin-bottom:14px}
   .comp-card h3{margin:0 0 6px; font-family:"Archivo","Manrope",sans-serif; font-size:1.34rem; font-weight:800}
   .comp-prize{font-weight:800; color:#ff8b9a}
+
+  /* ---------- KINO CRUSH (hra) ---------- */
+  .crush-head{display:flex; align-items:center; gap:14px; margin:22px 0 12px}
+  .crush-back{display:inline-flex; align-items:center; gap:6px; background:#1d1d24;
+    border:1px solid var(--line-strong); color:#fff; font-weight:800; font-size:.95rem;
+    border-radius:12px; padding:10px 16px; min-height:46px; cursor:pointer; flex:none}
+  .crush-title{font-family:"Archivo","Manrope",sans-serif; font-size:1.6rem; font-weight:800;
+    letter-spacing:-.01em; margin:0}
+  .crush-frame{display:block; width:100%; height:calc(100dvh - 215px); min-height:420px;
+    border:1px solid var(--line); border-radius:18px; background:#0d0d12}
+  .crush-soon{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:34px 24px; text-align:center}
+  .crush-soon p{color:var(--muted); font-weight:600; margin:0}
 
   /* ---------- Kina / patička ---------- */
   .cinemas{display:grid; grid-template-columns:1fr; gap:14px; margin:44px 0 8px}
@@ -1708,6 +1721,19 @@
     <div id="comp-list"></div>
   </section>
 
+  <!-- ============ KINO CRUSH ============ -->
+  <section class="view" id="view-kinocrush" aria-label="KINO CRUSH" hidden>
+    <div class="crush-head">
+      <button class="crush-back" type="button" id="crush-back">‹ Zpět</button>
+      <h2 class="crush-title">KINO CRUSH</h2>
+    </div>
+    <div class="crush-soon" id="crush-soon">
+      <p>Hra se připravuje — už brzy si ji tu zahraješ.</p>
+    </div>
+    <iframe class="crush-frame" id="crush-frame" title="Hra KINO CRUSH" hidden
+      allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>
+  </section>
+
   <!-- ============ VĚRNOSTNÍ KARTIČKA ============ -->
   <section class="view" id="view-karticka" aria-label="Věrnostní kartička" hidden>
     <h2 class="section-title">Věrnostní kartička</h2>
@@ -1860,6 +1886,7 @@
     <button class="drawer-item" type="button" data-nav="kat-kids" data-category-view="kids" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8a5.4 5.4 0 0 1 5.4 5.4c0 3.3-2.8 5.9-5.4 5.9s-5.4-2.6-5.4-5.9A5.4 5.4 0 0 1 12 2.8Z"/><path d="m12 14.1-1.1 2.7h2.2L12 14.1ZM11.4 16.8c-.9 1.3-.9 2.2.4 4.2"/></svg><span>Děti v kině</span></button>
     <button class="drawer-item" type="button" data-nav="karticka" data-view="karticka" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v5h-4V3Z"/><path d="M12 8c-2.9 0-5 2.1-5 4.7H5.2A2.2 2.2 0 0 0 3 14.9V16h18v-1.1a2.2 2.2 0 0 0-2.2-2.2H17C17 10.1 14.9 8 12 8Z"/><path d="M4 20.5h16"/></svg><span>Kartička</span></button>
     <button class="drawer-item" type="button" data-nav="souteze" data-view="souteze" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg><span>Soutěže</span></button>
+    <button class="drawer-item" type="button" data-nav="kinocrush" data-view="kinocrush" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9l4-6Z"/><path d="M3 9h18M12 21 8.5 9 10.5 3M12 21l3.5-12L13.5 3"/></svg><span>KINO CRUSH</span></button>
     <button class="drawer-item" type="button" data-nav="vouchery" data-view="vouchery" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V8Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg><span>Vouchery</span></button>
     <button class="drawer-item" type="button" data-nav="vice" data-more aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg><span>Naše kina</span></button>
     <button class="drawer-item" type="button" data-nav="vlny" data-view="vlny" aria-selected="false"><img class="drawer-vlny-logo" src="assets/logo-vlny.jpg" alt="" width="30" height="30" /><span>VLNY</span></button>
@@ -2110,6 +2137,11 @@
    Nové soutěže se přidávají do pole COMPETITIONS (title, prize, description,
    howToEnter, endsAt "2026-12-31", entryUrl) a objeví se v sekci Soutěže. */
 var PROGRAMME_VERIFIED_AT = "24. 12. 2026 ve 21:08";
+/* KINO CRUSH: veřejný odkaz na hru (Space „kino-crush"). Dosadí se až poté,
+   co Marian v nastavení sdílení hry zapne veřejný odkaz. Dokud je konstanta
+   prázdná, obrazovka hry ukazuje jen „Hra se připravuje" a nic se nenačítá
+   zvenčí — příprava tedy nejde ven. */
+var KINO_CRUSH_URL = "https://muse.ai/s/kino-crush-xxm6xw7pzxpoxpf/i1fQcpo6r9Y0h2UG2FJBw7dsc0eGwZwy1ME8mp9THOY";
 var CINEMAS = {
   drahomira: { name: "Kino Drahomíra", short: "Drahomíra", address: "Vítězná 50, Karlovy Vary",
     phone: "+420 353 222 963", phoneHref: "tel:+420353222963",
@@ -3496,10 +3528,11 @@ function openDetail(id){
 /* ================= Navigace ================= */
 function showView(view, navKey, scrollId){
   state.view = view;
-  ["program","kalendar","vlny","vouchery","souteze","karticka","pripravujeme","kinoguru","kategorie"].forEach(function(v){
+  ["program","kalendar","vlny","vouchery","souteze","karticka","pripravujeme","kinoguru","kategorie","kinocrush"].forEach(function(v){
     document.getElementById("view-"+v).hidden = v !== view;
   });
   if (view === "kinoguru" && typeof guruRender === "function") guruRender();
+  if (view === "kinocrush" && typeof crushOpen === "function") crushOpen();
   if (view === "kategorie" && typeof renderCategory === "function") renderCategory();
   if (typeof guruBubbleUpdate === "function") guruBubbleUpdate();
   /* Přilepený datový pruh patří jen na obrazovku Program. */
@@ -3537,6 +3570,27 @@ document.querySelectorAll("[data-view]").forEach(function(el){
 document.querySelectorAll("[data-more]").forEach(function(el){
   el.addEventListener("click", function(){ openModal("more-dialog"); });
 });
+
+/* ================= KINO CRUSH ================= */
+/* Hra běží v iframe na celou obrazovku appky. Adresa se bere jen z jediné
+   konstanty KINO_CRUSH_URL (nahoře u dat programu); iframe se nastaví
+   jednou při prvním otevření. Dokud je adresa prázdná, zůstává vidět jen
+   neutrální „Hra se připravuje". */
+function crushOpen(){
+  var frame = document.getElementById("crush-frame");
+  var soon = document.getElementById("crush-soon");
+  if (!frame || !soon) return;
+  if (KINO_CRUSH_URL){
+    soon.hidden = true;
+    frame.hidden = false;
+    if (!frame.getAttribute("src")) frame.setAttribute("src", KINO_CRUSH_URL);
+  } else {
+    frame.hidden = true;
+    soon.hidden = false;
+  }
+}
+var crushBackBtn = document.getElementById("crush-back");
+if (crushBackBtn) crushBackBtn.addEventListener("click", function(){ showView("program", "moje"); });
 
 /* Výběr kina v hlavičce – řídí feed, program i kalendář */
 var CINEMA_ADDRESSES = {
@@ -5568,7 +5622,7 @@ renderVlny();
 renderCompetitions();
 renderPripravujeme();
 var startView = (location.hash || "").replace("#","");
-if (["kalendar","vlny","vouchery","souteze","karticka","pripravujeme","kinoguru","kategorie"].indexOf(startView) !== -1) showView(startView);
+if (["kalendar","vlny","vouchery","souteze","karticka","pripravujeme","kinoguru","kategorie","kinocrush"].indexOf(startView) !== -1) showView(startView);
 </script>
 </body>
 </html>
