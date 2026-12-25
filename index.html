@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "65";
+  window.APP_BUILD = "66";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -856,11 +856,10 @@
     border-radius:12px; padding:10px 16px; min-height:46px; cursor:pointer; flex:none}
   .crush-title{font-family:"Archivo","Manrope",sans-serif; font-size:1.6rem; font-weight:800;
     letter-spacing:-.01em; margin:0}
-  .crush-frame{display:block; width:100%; height:calc(100dvh - 215px); min-height:420px;
-    border:1px solid var(--line); border-radius:18px; background:#0d0d12}
   .crush-soon{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
     box-shadow:var(--shadow); padding:34px 24px; text-align:center}
   .crush-soon p{color:var(--muted); font-weight:600; margin:0}
+  .crush-open-btn{margin-top:18px; font-size:1.05rem; padding:14px 30px; min-height:54px; cursor:pointer}
 
   /* ---------- Kina / patička ---------- */
   .cinemas{display:grid; grid-template-columns:1fr; gap:14px; margin:44px 0 8px}
@@ -1728,10 +1727,9 @@
       <h2 class="crush-title">KINO CRUSH</h2>
     </div>
     <div class="crush-soon" id="crush-soon">
-      <p>Hra se připravuje — už brzy si ji tu zahraješ.</p>
+      <p>Hra KINO CRUSH se otevře na celou obrazovku v novém okně prohlížeče.</p>
+      <p><button class="btn-dark crush-open-btn" type="button" id="crush-open-btn">Otevřít hru</button></p>
     </div>
-    <iframe class="crush-frame" id="crush-frame" title="Hra KINO CRUSH" hidden
-      allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>
   </section>
 
   <!-- ============ VĚRNOSTNÍ KARTIČKA ============ -->
@@ -2136,10 +2134,11 @@
    Nové soutěže se přidávají do pole COMPETITIONS (title, prize, description,
    howToEnter, endsAt "2026-12-31", entryUrl) a objeví se v sekci Soutěže. */
 var PROGRAMME_VERIFIED_AT = "24. 12. 2026 ve 21:08";
-/* KINO CRUSH: veřejný odkaz na hru (Space „kino-crush"). Dosadí se až poté,
-   co Marian v nastavení sdílení hry zapne veřejný odkaz. Dokud je konstanta
-   prázdná, obrazovka hry ukazuje jen „Hra se připravuje" a nic se nenačítá
-   zvenčí — příprava tedy nejde ven. */
+/* KINO CRUSH: veřejný odkaz na hru (Space „kino-crush"), dosazený poté,
+   co Marian v nastavení sdílení hry zapnul veřejný odkaz. Hra se otevírá
+   přímo v novém okně prohlížeče (window.open) — vložení do iframe muse.ai
+   hlavičkou frame-ancestors zakazuje. Dokud by konstanta byla prázdná,
+   crushOpen() nic neotevře. */
 var KINO_CRUSH_URL = "https://muse.ai/s/kino-crush-xxm6xw7pzxpoxpf/i1fQcpo6r9Y0h2UG2FJBw7dsc0eGwZwy1ME8mp9THOY";
 var CINEMAS = {
   drahomira: { name: "Kino Drahomíra", short: "Drahomíra", address: "Vítězná 50, Karlovy Vary",
@@ -3062,7 +3061,8 @@ document.querySelectorAll("[data-vlny-filter]").forEach(function(el){
 function renderCompetitions(){
   var box = document.getElementById("comp-list");
   /* KINO CRUSH: herní soutěž patří do sekce Soutěže (ne do menu) —
-     karta ve stylu ostatních soutěží otevře obrazovku hry (view-kinocrush). */
+     karta ve stylu ostatních soutěží otevře hru přímo v novém okně
+     prohlížeče (crushOpen; iframe muse.ai zakazuje). */
   var crushCard =
     '<article class="comp-card"><h3>💎 KINO CRUSH</h3>'+
     '<p class="comp-prize">Výhra: vouchery 200 Kč, velký popcorn i nealko nápoje zdarma</p>'+
@@ -3087,7 +3087,7 @@ function renderCompetitions(){
     el.addEventListener("click", function(){ showView(el.getAttribute("data-goto")); });
   });
   box.querySelectorAll("[data-crush-open]").forEach(function(el){
-    el.addEventListener("click", function(){ showView("kinocrush"); });
+    el.addEventListener("click", function(){ crushOpen(); });
   });
 }
 
@@ -3537,7 +3537,6 @@ function showView(view, navKey, scrollId){
     document.getElementById("view-"+v).hidden = v !== view;
   });
   if (view === "kinoguru" && typeof guruRender === "function") guruRender();
-  if (view === "kinocrush" && typeof crushOpen === "function") crushOpen();
   if (view === "kategorie" && typeof renderCategory === "function") renderCategory();
   if (typeof guruBubbleUpdate === "function") guruBubbleUpdate();
   /* Přilepený datový pruh patří jen na obrazovku Program. */
@@ -3577,25 +3576,20 @@ document.querySelectorAll("[data-more]").forEach(function(el){
 });
 
 /* ================= KINO CRUSH ================= */
-/* Hra běží v iframe na celou obrazovku appky. Adresa se bere jen z jediné
-   konstanty KINO_CRUSH_URL (nahoře u dat programu); iframe se nastaví
-   jednou při prvním otevření. Dokud je adresa prázdná, zůstává vidět jen
-   neutrální „Hra se připravuje". */
+/* Hra se otevírá přímo jako hlavní stránka v novém okně prohlížeče
+   (window.open). Do iframe ji vložit nejde — muse.ai to hlavičkou
+   Content-Security-Policy (frame-ancestors) zakazuje a herní plocha
+   v aplikaci pak zůstane bílá (ověřeno 25. 12. 2026). Adresa se bere
+   jen z jediné konstanty KINO_CRUSH_URL (nahoře u dat programu).
+   Obrazovka view-kinocrush slouží už jen jako meziobrazovka s velkým
+   tlačítkem „Otevřít hru" (stejné chování) pro přímý odkaz #kinocrush. */
 function crushOpen(){
-  var frame = document.getElementById("crush-frame");
-  var soon = document.getElementById("crush-soon");
-  if (!frame || !soon) return;
-  if (KINO_CRUSH_URL){
-    soon.hidden = true;
-    frame.hidden = false;
-    if (!frame.getAttribute("src")) frame.setAttribute("src", KINO_CRUSH_URL);
-  } else {
-    frame.hidden = true;
-    soon.hidden = false;
-  }
+  if (KINO_CRUSH_URL) window.open(KINO_CRUSH_URL, "_blank", "noopener");
 }
 var crushBackBtn = document.getElementById("crush-back");
 if (crushBackBtn) crushBackBtn.addEventListener("click", function(){ showView("souteze"); });
+var crushOpenBtn = document.getElementById("crush-open-btn");
+if (crushOpenBtn) crushOpenBtn.addEventListener("click", crushOpen);
 
 /* Výběr kina v hlavičce – řídí feed, program i kalendář */
 var CINEMA_ADDRESSES = {
