@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "68";
+  window.APP_BUILD = "69";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -4341,6 +4341,11 @@ if (document.documentElement.classList.contains("qr-install")){
    ODEBRÁNA (záznam i grafika assets/promo-lajna-soutez.jpg). Rotace
    ostatních reklam běží jako dřív. */
 var PROMOS = [
+  { id: "lucky-waves-cafe", badge: "", title: "Lucky Waves café & snack",
+    text: "", price: "", image: "assets/promo-lucky-waves.jpg", fullImage: true,
+    pinFirst: true, autoCloseMs: 10000,
+    buttonLabel: "", actionType: "tickets", actionValue: "https://cafelw.cz",
+    startsAt: 0, endsAt: 0 },
   { id: "avengers-doom-video-2026", badge: "AVENGERS: DOOMSDAY", title: "Avengers: Doomsday",
     text: "Doctor Doom přichází do Kina Čas!", price: "", image: "",
     video: "assets/kino-cas-avengers-doom.mp4",
