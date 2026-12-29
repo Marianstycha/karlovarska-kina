@@ -1,22 +1,22 @@
 {
- "updatedAt": "2026-12-28",
- "generatedAt": "2026-12-28T11:10:06.738455+01:00",
+ "updatedAt": "2026-12-29",
+ "generatedAt": "2026-12-29T09:57:10.822762+01:00",
  "sources": [
   "https://www.kinocas.eu/",
   "https://shop.entradio.cz/",
   "https://www.kinodrahomira.cz/"
  ],
- "count": 88,
+ "count": 82,
  "screenings": [
   {
-   "cinema": "cas",
-   "date": "2026-12-28",
+   "cinema": "drahomira",
+   "date": "2026-12-29",
    "time": "14:30",
    "title": "Angry Birds ve filmu 3",
-   "version": "2D projekce · Český dabing",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/4f34c3993e248a2e8c6205041c52c9983909b5d2-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142922",
+   "version": "český dabing",
+   "note": "Děti v kině",
+   "poster": "https://kinodrahomira.cz/assets/posters/766d8621840a58595a3f3523dcbf1a2e.webp",
+   "ticketUrl": "https://shop.entradio.cz/event/142993?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "topky",
     "deti"
@@ -26,124 +26,8 @@
    "genres": "Animovaný, Komedie, Pro děti",
    "director": "John Rice",
    "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA",
-   "ageRating": "Přístupné bez omezení"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-28",
-   "time": "14:30",
-   "title": "Asterix a Obelix: Království Núbie",
-   "version": "český dabing",
-   "note": "Děti v kině",
-   "poster": "https://kinodrahomira.cz/assets/posters/bb27b0420194bde88785f30982b048ec.webp",
-   "ticketUrl": "https://shop.entradio.cz/event/142990?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [
-    "topky",
-    "deti"
-   ],
-   "description": "Vesnice, která už tolikrát odolala římské přesile, tentokrát čelí úplně jinému problému. Do kouzelného lektvaru se nešťastnou náhodou přimíchá elixír mládí a její obyvatelé se promění v děti. Zatímco Římané představují hrozbu, na kterou teď malí Galové rozhodně nejsou připraveni, Asterix a Obelix musí najít způsob, jak nečekanou pohromu zvrátit. Záchrana však leží daleko za hranicemi Galie – v tajemném království Núbie, kde se nachází potřebná protilátka. Začíná tak výprava za lékem, který má slavnou vesnici postavit zpátky na nohy…",
-   "durationMin": 100,
-   "genres": "Animovaný, Pro děti",
-   "csfdUrl": "https://www.csfd.cz/film/1689647-asterix-a-obelix-kralovstvi-nubie/prehled/",
-   "csfdRating": 73,
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Asterix+a+Obelix%3A+Kr%C3%A1lovstv%C3%AD+N%C3%BAbie+trailer"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-28",
-   "time": "16:30",
-   "title": "Jumanji: Velký útěk",
-   "version": "2D projekce · Český dabing",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/1abb86e00a2f12c5342300b9e9ab3bc5102c30cc-poster-large.jfif",
-   "ticketUrl": "https://shop.entradio.cz/event/142924",
-   "categories": [
-    "topky",
-    "deti"
-   ],
-   "description": "Letos o Vánocích se Dwayne Johnson, Jack Black, Kevin Hart a Karen Gillan znovu setkávají ve filmu Jumanji: Velký útěk, v bláznivém závěrečném dílu celosvětově oblíbené akčně-dobrodružné trilogie. Naši hrdinové už jednou unikli z nebezpečné džungle Jumanji, tentokrát se však Jumanji vymaní z herní konzole a rozpoutá svůj chaos přímo v našem světě.",
-   "durationMin": 130,
-   "genres": "Akční, Komedie, Dobrodružný, Fantasy",
-   "director": "Jake Kasdan",
-   "cast": "Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Awkwafina, Alex Wolff, Madison Iseman, Nick Jonas, Danny DeVito",
-   "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0",
-   "ageRating": "Přístupné bez omezení"
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-28",
-   "time": "17:00",
-   "title": "Láska nebeská",
-   "version": "české titulky",
-   "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/c875b6eef9828b544094d0768b0be77e.webp",
-   "ticketUrl": "https://shop.entradio.cz/event/142991?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [],
-   "description": "Po 20 letech od své premiéry se do kin vrací veleúspěšný filmový hit s hvězdným hereckým obsazením a úžasným soundtrackem v remasterované verzi. Láska nebeská s vtipem odhaluje citová vzplanutí v období vánočních svátků. Milenci a milenky, manželé a manželky, tátové a synové, rockové hvězdy a jejich manažeři, ti všichni prožívají nejednu Lásku nebeskou, ale hned deset jejích různých podob.",
-   "durationMin": 135,
-   "genres": "Romantický, Komedie",
-   "csfdUrl": "https://www.csfd.cz/film/43677-laska-nebeska/prehled/",
-   "csfdRating": 85,
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=L%C3%A1ska+nebesk%C3%A1+trailer"
-  },
-  {
-   "cinema": "cas",
-   "date": "2026-12-28",
-   "time": "19:00",
-   "title": "Avengers: Doomsday",
-   "version": "2D projekce · České titulky",
-   "note": "",
-   "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
-   "ticketUrl": "https://shop.entradio.cz/event/142925",
-   "categories": [
-    "topky"
-   ],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
-   "durationMin": 165,
-   "genres": "Akční, Dobrodružný, Sci-fi",
-   "director": "Anthony Russo, Joe Russo",
-   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
-   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
-   "csfdRating": 63
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-28",
-   "time": "19:30",
-   "title": "Poslední kapsář v New Yorku",
-   "version": "české titulky",
-   "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/a3557185a103c4a863cde7939b318c56.webp",
-   "ticketUrl": "https://shop.entradio.cz/event/142992?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [],
-   "description": "Harry Lehman se živí jako kapsář už od osmdesátých let. Jenže New York se změnil. Peněženky plné bankovek nahradily platební karty, lidé koukají do mobilů a staré triky přestávají fungovat. Když Harry při jedné z krádeží získá flashku, jejíž skutečnou hodnotu si ani neuvědomuje, ocitne se v nebezpečném závodu s časem napříč ulicemi města. Režisér Noah Segan vytváří nostalgický portrét muže žijícího ve světě, kterému pomalu přestává rozumět. Melancholická kriminálka s Johnem Turturrem v hlavní roli je zároveň poctou starému New Yorku i zamyšlením nad tím, co všechno v době digitalizace mizí.",
-   "durationMin": 88,
-   "genres": "Krimi, Thriller",
-   "director": "Noah Segan",
-   "cast": "John Turturro, Giancarlo Esposito, Will Price, Tatiana Maslany, Steve Buscemi, Karina Arroyave, Ethan Herschenfeld, Victoria Moroles",
-   "trailerUrl": "https://www.youtube.com/embed/YgLqc8KPnRw",
-   "csfdUrl": "https://www.csfd.cz/film/1795596-posledni-kapsar-v-new-yorku/prehled/",
-   "csfdRating": 74
-  },
-  {
-   "cinema": "drahomira",
-   "date": "2026-12-29",
-   "time": "14:30",
-   "title": "Angry Birds ve filmu 3",
-   "version": "český dabing",
-   "note": "Děti v kině",
-   "poster": "https://kinodrahomira.cz/assets/posters/194f70f585b45babd87c2c1e0d17a326.webp",
-   "ticketUrl": "https://shop.entradio.cz/event/142993?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
-   "categories": [
-    "deti"
-   ],
-   "description": "Je náročnější zachránit svět před katastrofou, nebo vychovávat tři děti? V pokračování adaptace legendární hry Angry Birds zjistíte, že paradoxně spíš to druhé. Oblíbená hra, v níž naštvaní ptáci likvidují obydlí protivných zelených prasat, aby se jim pomstili za krádež vajec, se dočkala už tří filmových zpracování. V tom nejnovějším se hrdina Ruďák bude muset vypořádat hned se třemi velkými hrozbami najednou. Jednak se blíží prestižní fotbalové utkání proti týmu prasat, které ptáci nesmějí za žádnou cenu prohrát. Současně ho čím dál víc zmáhá výchova tří vlastních ratolestí – dvě starší jsou totiž v tom choulostivém věku, kdy se z hodných dětí stala šílená pubertální monstra, a to malé zatím nemá rozum, ale zato má spoustu životu nebezpečných nápadů. A do toho všeho se na Ruďákův domov řítí katastrofa gigantických rozměrů. Nemá to zkrátka lehké. Naštěstí pro tyhle ptáky platí, že když se správně naštvou, dokážou překonat i víc nepřekonatelných překážek zároveň. Angry Birds ve filmu 3 jsou ale především komedie plná situačních a slovních gagů, které dostávají patřičný lesk i díky skvělému obsazení v české verzi, jemuž vévodí Petr Rychlý, Jan Dolanský, Matěj Ruppert nebo Iva Pazderková.",
-   "durationMin": 96,
-   "genres": "Animovaný, Komedie, Pro děti",
-   "director": "John Rice",
-   "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA"
+   "csfdUrl": "https://www.csfd.cz/film/1558546-angry-birds-ve-filmu-3/prehled/",
+   "csfdRating": 58
   },
   {
    "cinema": "cas",
@@ -184,7 +68,9 @@
    "genres": "Animovaný, Komedie, Pro děti",
    "director": "John Rice",
    "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA",
-   "ageRating": "Přístupné bez omezení"
+   "ageRating": "Přístupné bez omezení",
+   "csfdUrl": "https://www.csfd.cz/film/1558546-angry-birds-ve-filmu-3/prehled/",
+   "csfdRating": 58
   },
   {
    "cinema": "drahomira",
@@ -193,7 +79,7 @@
    "title": "Máma a Táta jsou Boží",
    "version": "originální verze",
    "note": "Projekce pro seniory",
-   "poster": "https://kinodrahomira.cz/assets/posters/9dd73d086cbbeb5de55ae06e9fccf0be.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/49c42095e111db8669ab57a3427c8bd3.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142994?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "senior"
@@ -235,7 +121,7 @@
    "title": "Duna: Část třetí",
    "version": "české titulky",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/3c18bf920a7dd96a037d5411c4120260.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/dbb0e55bc7dc251094fede15ed32bef8.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142995?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Duna: Část třetí se odehrává téměř dvě desetiletí poté, co se Paul Atreides ujal vlády nad Impériem. Nyní jako nelítostný císař čelí důsledkům své vlády – do jeho života se vracejí staří spojenci, objevují se nové hrozby a nebezpečí zrady číhá na každém kroku. Pronásledovaný vidinami blížícího se pádu Impéria a návratem své dávno ztracené lásky, se Paul ocitá uprostřed rozsáhlého spiknutí, jehož tajemství je neodmyslitelně spojeno s Chani. Zatímco sílí náznaky povstání a nepřátelé se neúprosně přibližují, musí Paul čelit skutečné ceně moci a rozhodnout o osudu těch, na kterých mu záleží nejvíce. Ve filmu se vrací Timothée Chalamet jako Paul Atreides, Zendaya jako Chani, Jason Momoa, Florence Pugh, Rebecca Ferguson, Isaach de Bankolé, Charlotte Rampling, Anya Taylor-Joy, Robert Pattinson a držitel Oscara Javier Bardem. Režie se opět ujímá Denis Villeneuve, který spolu s Brianem K. Vaughanem napsal scénář podle ikonických románů Franka Herberta. Producenty filmu jsou Oscaroví nominanti Mary Parent, Cale Boyter, Denis Villeneuve a Tanya Lapointe spolu s Joem Caracciolou. Na vzniku filmu se podílel také špičkový tvůrčí tým vedený oscarovým kameramanem Linusem Sandgrenem, oscarovým architektem výpravy Patricem Vermettem, oscarovým střihačem Joem Walkerem, oscarovou nominantkou za kostýmy Jacqueline West, oscarovou nominantkou za casting Francine Maisler a držitelem Oscara, skladatelem Hansem Zimmerem. Duna: Část třetí představuje závěrečnou kapitolu monumentální filmové ságy Denise Villeneuvea inspirované literárním světem Franka Herberta. Film vstoupí do českých kin 17. prosince 2026.",
@@ -257,6 +143,7 @@
    "poster": "https://attendio-library.attendio.online/1abb86e00a2f12c5342300b9e9ab3bc5102c30cc-poster-large.jfif",
    "ticketUrl": "https://shop.entradio.cz/event/142929",
    "categories": [
+    "topky",
     "deti"
    ],
    "description": "Letos o Vánocích se Dwayne Johnson, Jack Black, Kevin Hart a Karen Gillan znovu setkávají ve filmu Jumanji: Velký útěk, v bláznivém závěrečném dílu celosvětově oblíbené akčně-dobrodružné trilogie. Naši hrdinové už jednou unikli z nebezpečné džungle Jumanji, tentokrát se však Jumanji vymaní z herní konzole a rozpoutá svůj chaos přímo v našem světě.",
@@ -265,7 +152,9 @@
    "director": "Jake Kasdan",
    "cast": "Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Awkwafina, Alex Wolff, Madison Iseman, Nick Jonas, Danny DeVito",
    "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0",
-   "ageRating": "Přístupné bez omezení"
+   "ageRating": "Přístupné bez omezení",
+   "csfdUrl": "https://www.csfd.cz/film/1613646-jumanji-velky-utek/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -274,7 +163,7 @@
    "title": "Angry Birds ve filmu 3",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://kinodrahomira.cz/assets/posters/194f70f585b45babd87c2c1e0d17a326.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/766d8621840a58595a3f3523dcbf1a2e.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142996?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti"
@@ -283,7 +172,9 @@
    "durationMin": 96,
    "genres": "Animovaný, Komedie, Pro děti",
    "director": "John Rice",
-   "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA"
+   "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA",
+   "csfdUrl": "https://www.csfd.cz/film/1558546-angry-birds-ve-filmu-3/prehled/",
+   "csfdRating": 58
   },
   {
    "cinema": "cas",
@@ -303,7 +194,9 @@
    "director": "Jake Kasdan",
    "cast": "Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Awkwafina, Alex Wolff, Madison Iseman, Nick Jonas, Danny DeVito",
    "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0",
-   "ageRating": "Přístupné bez omezení"
+   "ageRating": "Přístupné bez omezení",
+   "csfdUrl": "https://www.csfd.cz/film/1613646-jumanji-velky-utek/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -312,7 +205,7 @@
    "title": "Jumanji: Velký útěk",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://kinodrahomira.cz/assets/posters/70a206a43e6ceec4aaef3af0e18c37c9.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/3e73577c223a79e99d8f31c000df9024.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142997?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti"
@@ -322,7 +215,9 @@
    "genres": "Akční, Komedie, Dobrodružný, Fantasy",
    "director": "Jake Kasdan",
    "cast": "Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Awkwafina, Alex Wolff, Madison Iseman, Nick Jonas, Danny DeVito",
-   "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0"
+   "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0",
+   "csfdUrl": "https://www.csfd.cz/film/1613646-jumanji-velky-utek/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "cas",
@@ -351,7 +246,7 @@
    "title": "Divoký kůň Devítka",
    "version": "české titulky",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/8e21be7d774bc748ffc57bcfa1dac517.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/2a9511306b38f41c83ec52821232ba5c.webp",
    "ticketUrl": "https://shop.entradio.cz/event/142998?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Děj se odehrává v roce 1973, krátce před vojenským převratem v Chile. Sleduje dva agenty CIA, kteří jsou vysláni ze Santiaga na Velikonoční ostrov (Rapa Nui). Během mise uprostřed ikonických kamenných soch, oba čelí zkoušce vzájemné důvěry, musí se vyrovnat se svou temnou minulostí a společně připravit nová spiknutí.",
@@ -379,7 +274,9 @@
    "director": "Jake Kasdan",
    "cast": "Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Awkwafina, Alex Wolff, Madison Iseman, Nick Jonas, Danny DeVito",
    "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0",
-   "ageRating": "Přístupné bez omezení"
+   "ageRating": "Přístupné bez omezení",
+   "csfdUrl": "https://www.csfd.cz/film/1613646-jumanji-velky-utek/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -388,7 +285,7 @@
    "title": "Angry Birds ve filmu 3",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://kinodrahomira.cz/assets/posters/c8e0a9bdb363166c3720a657afd8fac2.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/6d8c2f67ec4695c5204f5bc094e868ad.webp",
    "ticketUrl": "https://shop.entradio.cz/event/149999?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti"
@@ -397,7 +294,9 @@
    "durationMin": 96,
    "genres": "Animovaný, Komedie, Pro děti",
    "director": "John Rice",
-   "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA"
+   "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA",
+   "csfdUrl": "https://www.csfd.cz/film/1558546-angry-birds-ve-filmu-3/prehled/",
+   "csfdRating": 58
   },
   {
    "cinema": "cas",
@@ -416,7 +315,9 @@
    "genres": "Animovaný, Komedie, Pro děti",
    "director": "John Rice",
    "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA",
-   "ageRating": "Přístupné bez omezení"
+   "ageRating": "Přístupné bez omezení",
+   "csfdUrl": "https://www.csfd.cz/film/1558546-angry-birds-ve-filmu-3/prehled/",
+   "csfdRating": 58
   },
   {
    "cinema": "drahomira",
@@ -425,7 +326,7 @@
    "title": "Jumanji: Velký útěk",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://kinodrahomira.cz/assets/posters/2559610e3b47abc5b471a2d31695a1b9.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/546129bdedc593a4c88ad418803206e5.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150000?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti"
@@ -435,7 +336,9 @@
    "genres": "Akční, Komedie, Dobrodružný, Fantasy",
    "director": "Jake Kasdan",
    "cast": "Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Awkwafina, Alex Wolff, Madison Iseman, Nick Jonas, Danny DeVito",
-   "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0"
+   "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0",
+   "csfdUrl": "https://www.csfd.cz/film/1613646-jumanji-velky-utek/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "cas",
@@ -446,7 +349,9 @@
    "note": "",
    "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/150027",
-   "categories": [],
+   "categories": [
+    "topky"
+   ],
    "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
    "durationMin": 165,
    "genres": "Akční, Dobrodružný, Sci-fi",
@@ -464,7 +369,7 @@
    "title": "Vlkodlak",
    "version": "české titulky",
    "note": "Předpremiéra",
-   "poster": "https://kinodrahomira.cz/assets/posters/c690c3cacf4dd52d47a252ce3d2143d9.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/0595313e1dbdf1816be53b16b595d0d8.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150001?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Fascinují ho temné mýty, ze kterých tvoří děsivě nádherné filmy. Robert Eggers, režisér s nezaměnitelným stylem, přichází se svou verzí Vlkodlaka. Surovou, syrovou a nezapomenutelnou. Bezejmenná anglická vesnice čtrnáctého století. Všude bahno a beznaděj. A teď také potoky krve. Po okolí se potuluje děsivé monstrum, které hubí vše živé. Děje se tak vždy v době, kdy je měsíc v úplňku. Uprostřed vší té mizérie žije farmář (Aaron Taylor-Johnson) se ženou (Lily-Rose Depp) a třemi dětmi. Už velmi sugestivní úvod filmu odhalí, že právě on je viníkem vší hrůzy. On je ten prokletý, který v sobě čas od času potlačí své lidské já a vymění ho za bestiální živočišnost. Při životě ho drží jen příslib, že ho čekají už jen dva úplňky děsivé proměny a bude volný. Mezitím bude stačit držet se v rozhodnou chvíli dál od svých milovaných a také od lovecké družiny, která je zdejšímu monstru v patách. Aspoň si to myslí. Jenže ten, kdo ho poznamenal cejchem vlkodlaka, nemá ve zvyku hrát fér. Robert Eggers už ve svém celovečerním debutu Čarodějnice předvedl, že dokáže natočit nádherně bezútěšné atmosférické scény, které jsou samy o sobě schopné vyvolat v divákovi noční můry, aniž by obsahovaly něco viditelně strašidelného. Naposledy tím diváky fascinoval v úspěšném hororu Nosferatu, který se natáčel i v Čechách. Ve Vlkodlakovi tenhle tvůrčí postup přivedl k dokonalosti, když natočil „krásně hnusný“ film, jenž na vnímavého diváka lehne jako těžká deka. Sám režisér přiznává velké zásluhy na sugestivnosti filmu představiteli hlavní role Aaronu Taylor-Johnsonovi. „Psal jsem mu roli na tělo, nikdo jiný by to totiž nezahrál. To, co ve filmu provádí se svým tělem, to je neuvěřitelný sportovní výkon,“ říká Eggers. Škoda jen, že diváci asi nebudou mít příliš prostoru tento výkon obdivovat, na to se ho budou nejspíš příliš bát.",
@@ -491,7 +396,9 @@
    "genres": "Animovaný, Komedie, Pro děti",
    "director": "John Rice",
    "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA",
-   "ageRating": "Přístupné bez omezení"
+   "ageRating": "Přístupné bez omezení",
+   "csfdUrl": "https://www.csfd.cz/film/1558546-angry-birds-ve-filmu-3/prehled/",
+   "csfdRating": 58
   },
   {
    "cinema": "drahomira",
@@ -500,7 +407,7 @@
    "title": "Jumanji: Velký útěk",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://kinodrahomira.cz/assets/posters/2559610e3b47abc5b471a2d31695a1b9.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/546129bdedc593a4c88ad418803206e5.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150002?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti"
@@ -510,7 +417,9 @@
    "genres": "Akční, Komedie, Dobrodružný, Fantasy",
    "director": "Jake Kasdan",
    "cast": "Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Awkwafina, Alex Wolff, Madison Iseman, Nick Jonas, Danny DeVito",
-   "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0"
+   "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0",
+   "csfdUrl": "https://www.csfd.cz/film/1613646-jumanji-velky-utek/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "cas",
@@ -537,7 +446,7 @@
    "title": "Angry Birds ve filmu 3",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://kinodrahomira.cz/assets/posters/c8e0a9bdb363166c3720a657afd8fac2.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/6d8c2f67ec4695c5204f5bc094e868ad.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150003?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti"
@@ -546,7 +455,9 @@
    "durationMin": 96,
    "genres": "Animovaný, Komedie, Pro děti",
    "director": "John Rice",
-   "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA"
+   "trailerUrl": "https://www.youtube.com/embed/kuhzeaU_KMA",
+   "csfdUrl": "https://www.csfd.cz/film/1558546-angry-birds-ve-filmu-3/prehled/",
+   "csfdRating": 58
   },
   {
    "cinema": "cas",
@@ -575,7 +486,7 @@
    "title": "Černá koule",
    "version": "české titulky • nominace Oscar 2027",
    "note": "Předpremiéra",
-   "poster": "https://kinodrahomira.cz/assets/posters/a6ffca4597e650a14a920d395d089aa0.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/dbadbb8fb718f3877e553e2bc21eff8b.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150004?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Co znamená být gayem v různých historických érách? Film vypráví příběh Sebastiana (Álvaro Lafuente), Rafaela (Miguel Bernardeau) a Alberta (Carlos González), tří gayů, jejichž životy jsou napříč třemi epochami (1932, 1937 a 2017) propojeny neviditelnou nití sexuality, touhy i bolesti. Příběh je volně inspirován stejnojmenným nedokončeným dílem básníka Federica Garcíi Lorcy.",
@@ -601,7 +512,9 @@
    "director": "Jake Kasdan",
    "cast": "Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Awkwafina, Alex Wolff, Madison Iseman, Nick Jonas, Danny DeVito",
    "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0",
-   "ageRating": "Přístupné bez omezení"
+   "ageRating": "Přístupné bez omezení",
+   "csfdUrl": "https://www.csfd.cz/film/1613646-jumanji-velky-utek/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -610,7 +523,7 @@
    "title": "Cizinec",
    "version": "české titulky",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/43318b4837ebbfc81c9725097017888f.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/1c341a116deb8a88e28ac70c946c8fd5.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150005?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Na pohřbu své maminky neplakal, hned druhý den šel do kina. François Ozon uvádí Camusovu existenciální klasiku v mrazivě působivé adaptaci, ostře kontrastující se spalujícím alžírským sluncem. Nic mě nepoutá ke společnosti, jejíž základní pravidla neuznávám. Na pohřbu své maminky neplakal, hned druhý den šel do kina. Pár dní poté Meursault zabije člověka. V očích společnosti se však jeho největším proviněním stává něco docela jiného. François Ozon (8 žen, Dvojitý milenec) uvedl v hlavní soutěži benátského festivalu působivou adaptaci jednoho z nejvýraznějších románů 20. století. Camusova existenciální klasika v jeho podání získává podobu odvážného, znepokojivě mrazivého dramatu, v němž spalující alžírské slunce ostře kontrastuje s Meursaultovým vnitřním chladem.",
@@ -645,7 +558,7 @@
    "title": "Avengers: Doomsday",
    "version": "české titulky",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/ef9033ae4f5b6c1e5802f4ecaaa122dc.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/038b4d986e3e516da9bad1310f47ead4.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150006?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
@@ -675,7 +588,9 @@
    "director": "Jake Kasdan",
    "cast": "Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Awkwafina, Alex Wolff, Madison Iseman, Nick Jonas, Danny DeVito",
    "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0",
-   "ageRating": "Přístupné bez omezení"
+   "ageRating": "Přístupné bez omezení",
+   "csfdUrl": "https://www.csfd.cz/film/1613646-jumanji-velky-utek/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -684,7 +599,7 @@
    "title": "Poslední kapsář v New Yorku",
    "version": "české titulky",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/b7ddc2c253d7f11ef701e23200e133ec.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/7d994e69032dee7c799417bd9535ecef.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150007?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Harry Lehman se živí jako kapsář už od osmdesátých let. Jenže New York se změnil. Peněženky plné bankovek nahradily platební karty, lidé koukají do mobilů a staré triky přestávají fungovat. Když Harry při jedné z krádeží získá flashku, jejíž skutečnou hodnotu si ani neuvědomuje, ocitne se v nebezpečném závodu s časem napříč ulicemi města. Režisér Noah Segan vytváří nostalgický portrét muže žijícího ve světě, kterému pomalu přestává rozumět. Melancholická kriminálka s Johnem Turturrem v hlavní roli je zároveň poctou starému New Yorku i zamyšlením nad tím, co všechno v době digitalizace mizí.",
@@ -722,7 +637,7 @@
    "title": "Vyvolený",
    "version": "původní znění",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/837389ad3985524fae2d05943f66c269.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/329a8d3e278fcb67feb131620bcd1b2a.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150008?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Poetický a groteskní příběh o tom, jak se jeden darmošlap, darebák a hříšník stane papežem. Ono bez hříchu není svátosti! Gregorius, vyvržený. Jako dítěte se ho rodiče museli zříct, protože byl plodem hříšné lásky bratra a sestry. Jako jinoch žil nepochopen v rybářské osadě. Jezero mu mělo být oceánem, loďka trůnem, oštěp žezlem. A přece cítil, že je povolán k vyšším věcem. Touha stát se rytířem a změnit svět v lepší místo nasměruje mladíka k pouti, která ukazuje nevyzpytatelnost cest božích. V každém hříšníkovi může dřímat i kus svatého. Jedno, ať jste vyvrhelem, rytířem, králem, ježkem, nebo papežem, existuje nakonec jen jedna správná cesta pod nebeskou klenbou – cesta ryzího srdce. Gregorius, vyvolený. Poetická a absurdní historická komedie Tomasze Mielnika na motivy posledního románu Thomase Manna zavede ctěné diváctvo do dávno ztracených časů, kdy byla hvězdná obloha jako mapa nekonečných, rozsvícených a lákavých cest.",
@@ -757,7 +672,7 @@
    "title": "Vivaldi a já",
    "version": "české titulky",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/838b3ac49d720ef65e1b5509ce480e1e.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/69edbe8ff65dbf8e7be008e31663da4f.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150009?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Začátek 18. století. Benátky, Itálie. Osud virtuózní houslistky Cecilie se změní, když si její sirotčinec najme jako nového učitele hudby ambiciózního skladatele Antonia Vivaldiho. Poutavý příběh odehrávající se v živě zobrazeném prostředí Benátek vypráví o umění a hudbě, o příležitostech a útlaku. Drama Damiana Michieleta nás přenáší do Ospedale della Pietà na počátku 18. století, sirotčince, kde hudebně nadané dívky vystupují s novými skladbami jako součást lukrativního orchestru. Když do sirotčince nastoupí Antonio Vivaldi, rozpozná Ceciliin nepopiratelný talent a učiní z ní první houslistku. Její osud byl ale už dávno předurčený. Tecla Insolia ztvárňuje Cecilii s něhou, která překračuje čas — její úděl rezonuje napříč staletími. I když příběh neodpovídá zcela skutečnosti, Vivaldi skutečně učil v Ospedale celých 40 let a film je natočený na motivy románu, jehož esence tu rezonuje.",
@@ -792,7 +707,7 @@
    "title": "Fjord",
    "version": "české titulky",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/2d1217b10dd59265c121e91144d6fc68.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/a18f0071ef1d6013d172b2c52d0801a3.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150010?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Mladá rumunsko-norská rodina Gheorgiových (Renate Reinsve a Sebastian Stan) se usadí v odlehlé vesnici u norských fjordů, kde hledá nový začátek. Vřelé přijetí ze strany nových sousedů však naruší nečekané obvinění, jež rozvrátí její poklidný život. Rozbíhá se vyšetřování a soudní proces, který proti sobě staví tradiční rodinné hodnoty a přísná pravidla norského systému na ochranu dětí. Strhující morální drama Cristiana Mungia o střetu kultur, rodičovské lásce a právu rozhodovat o osudu vlastních dětí získalo Zlatou palmu na festivalu v Cannes.",
@@ -827,7 +742,7 @@
    "title": "Vlkodlak",
    "version": "české titulky",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/c690c3cacf4dd52d47a252ce3d2143d9.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/0595313e1dbdf1816be53b16b595d0d8.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150011?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Fascinují ho temné mýty, ze kterých tvoří děsivě nádherné filmy. Robert Eggers, režisér s nezaměnitelným stylem, přichází se svou verzí Vlkodlaka. Surovou, syrovou a nezapomenutelnou. Bezejmenná anglická vesnice čtrnáctého století. Všude bahno a beznaděj. A teď také potoky krve. Po okolí se potuluje děsivé monstrum, které hubí vše živé. Děje se tak vždy v době, kdy je měsíc v úplňku. Uprostřed vší té mizérie žije farmář (Aaron Taylor-Johnson) se ženou (Lily-Rose Depp) a třemi dětmi. Už velmi sugestivní úvod filmu odhalí, že právě on je viníkem vší hrůzy. On je ten prokletý, který v sobě čas od času potlačí své lidské já a vymění ho za bestiální živočišnost. Při životě ho drží jen příslib, že ho čekají už jen dva úplňky děsivé proměny a bude volný. Mezitím bude stačit držet se v rozhodnou chvíli dál od svých milovaných a také od lovecké družiny, která je zdejšímu monstru v patách. Aspoň si to myslí. Jenže ten, kdo ho poznamenal cejchem vlkodlaka, nemá ve zvyku hrát fér. Robert Eggers už ve svém celovečerním debutu Čarodějnice předvedl, že dokáže natočit nádherně bezútěšné atmosférické scény, které jsou samy o sobě schopné vyvolat v divákovi noční můry, aniž by obsahovaly něco viditelně strašidelného. Naposledy tím diváky fascinoval v úspěšném hororu Nosferatu, který se natáčel i v Čechách. Ve Vlkodlakovi tenhle tvůrčí postup přivedl k dokonalosti, když natočil „krásně hnusný“ film, jenž na vnímavého diváka lehne jako těžká deka. Sám režisér přiznává velké zásluhy na sugestivnosti filmu představiteli hlavní role Aaronu Taylor-Johnsonovi. „Psal jsem mu roli na tělo, nikdo jiný by to totiž nezahrál. To, co ve filmu provádí se svým tělem, to je neuvěřitelný sportovní výkon,“ říká Eggers. Škoda jen, že diváci asi nebudou mít příliš prostoru tento výkon obdivovat, na to se ho budou nejspíš příliš bát.",
@@ -862,7 +777,7 @@
    "title": "Lajna - konečně film!",
    "version": "český dabing",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/dc22b94c3348be048429bae3f77d8607.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/c62940925994b5a96b266506caf85785.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150012?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
@@ -897,7 +812,7 @@
    "title": "Lajna - konečně film!",
    "version": "český dabing",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/dc22b94c3348be048429bae3f77d8607.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/c62940925994b5a96b266506caf85785.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150013?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
@@ -932,7 +847,7 @@
    "title": "Vlkodlak",
    "version": "české titulky",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/c690c3cacf4dd52d47a252ce3d2143d9.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/0595313e1dbdf1816be53b16b595d0d8.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150015?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Fascinují ho temné mýty, ze kterých tvoří děsivě nádherné filmy. Robert Eggers, režisér s nezaměnitelným stylem, přichází se svou verzí Vlkodlaka. Surovou, syrovou a nezapomenutelnou. Bezejmenná anglická vesnice čtrnáctého století. Všude bahno a beznaděj. A teď také potoky krve. Po okolí se potuluje děsivé monstrum, které hubí vše živé. Děje se tak vždy v době, kdy je měsíc v úplňku. Uprostřed vší té mizérie žije farmář (Aaron Taylor-Johnson) se ženou (Lily-Rose Depp) a třemi dětmi. Už velmi sugestivní úvod filmu odhalí, že právě on je viníkem vší hrůzy. On je ten prokletý, který v sobě čas od času potlačí své lidské já a vymění ho za bestiální živočišnost. Při životě ho drží jen příslib, že ho čekají už jen dva úplňky děsivé proměny a bude volný. Mezitím bude stačit držet se v rozhodnou chvíli dál od svých milovaných a také od lovecké družiny, která je zdejšímu monstru v patách. Aspoň si to myslí. Jenže ten, kdo ho poznamenal cejchem vlkodlaka, nemá ve zvyku hrát fér. Robert Eggers už ve svém celovečerním debutu Čarodějnice předvedl, že dokáže natočit nádherně bezútěšné atmosférické scény, které jsou samy o sobě schopné vyvolat v divákovi noční můry, aniž by obsahovaly něco viditelně strašidelného. Naposledy tím diváky fascinoval v úspěšném hororu Nosferatu, který se natáčel i v Čechách. Ve Vlkodlakovi tenhle tvůrčí postup přivedl k dokonalosti, když natočil „krásně hnusný“ film, jenž na vnímavého diváka lehne jako těžká deka. Sám režisér přiznává velké zásluhy na sugestivnosti filmu představiteli hlavní role Aaronu Taylor-Johnsonovi. „Psal jsem mu roli na tělo, nikdo jiný by to totiž nezahrál. To, co ve filmu provádí se svým tělem, to je neuvěřitelný sportovní výkon,“ říká Eggers. Škoda jen, že diváci asi nebudou mít příliš prostoru tento výkon obdivovat, na to se ho budou nejspíš příliš bát.",
@@ -969,7 +884,7 @@
    "title": "Honza weber – 9× mistr světa – freestylová show v kině Drahomíra",
    "version": "",
    "note": "Děti v kině",
-   "poster": "https://kinodrahomira.cz/assets/posters/87d7b2a47dba2739d3dbdfa81410c478.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/17ef25d250c2a6f36753684fd7564a28.webp",
    "ticketUrl": "https://shop.entradio.cz/event/139952?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "topky",
@@ -999,7 +914,9 @@
    "director": "Jake Kasdan",
    "cast": "Dwayne Johnson, Jack Black, Kevin Hart, Karen Gillan, Awkwafina, Alex Wolff, Madison Iseman, Nick Jonas, Danny DeVito",
    "trailerUrl": "https://www.youtube.com/embed/ZLXHEZuotA0",
-   "ageRating": "Přístupné bez omezení"
+   "ageRating": "Přístupné bez omezení",
+   "csfdUrl": "https://www.csfd.cz/film/1613646-jumanji-velky-utek/prehled/",
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -1008,7 +925,7 @@
    "title": "Lajna - konečně film!",
    "version": "český dabing",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/dc22b94c3348be048429bae3f77d8607.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/c62940925994b5a96b266506caf85785.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150014?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
@@ -1063,7 +980,7 @@
    "title": "Hexe: Magický svět",
    "version": "český dabing",
    "note": "Děti v kině",
-   "poster": "https://kinodrahomira.cz/assets/posters/2919d744b6daabf34ffea1bf36e2a104.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/772d4ae485853995ba8f62419c6d1eca.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150016?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "topky",
@@ -1099,7 +1016,7 @@
    "title": "Jaroslav Seifert v rytmu bezčasí",
    "version": "původní znění",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/8717165ffb88e7022be16960c6f70d7a.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/1835d644567635ba005c0d0b8bbbaa6d.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150017?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Pět let vznikal dokumentární film režiséra Pavla Štingla s názvem Jaroslav Seifert v rytmu bezčasí o jediném Čechovi oceněném Nobelovou cenou za literaturu. Veřejností i kritikou často nazývaný „básník z nejmilovanějších“ nefascinoval „jen“ svými verši, ale i svými postoji, díky nimž se stal morální ikonou českého národa ve 20. století. Snímek je vůbec prvním celovečerním distribučním filmem o Seifertovi. Ukazuje nejen kapitoly Seifertovy tvorby, ale i příběh celého minulého století nahlíženého skrze literární svět, básníkovo bohémské prostředí či literární kavárny a vinárny v proměnách časů dobrých i zlých.",
@@ -1132,7 +1049,7 @@
    "title": "Papírový tygr",
    "version": "české titulky",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/b13a12bdb920a274dd6021e6ff714165.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/795cc613f5a6e6e1ef62acbd22dd396d.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150018?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Největší hollywoodské hvězdy dneška Adam Driver, Scarlett Johansson a Miles Teller se zaplétají do nebezpečné hry s mafií v nervydrásajícím kriminálním thrilleru z New Yorku 80. let o odvrácené straně amerického snu. New York osmdesátých let se mění před očima. Město nabízí příslib rychlého zbohatnutí, zároveň jím ale čím dál víc prorůstá šedá zóna podezřelých kšeftů a nebezpečných známostí. Dobromyslný inženýr Irwin (Miles Teller), jeho akurátní manželka Hester (Scarlett Johansson) a jejich dva synové žijí spořádaný život střední třídy, dokud se na prahu jejich domu neobjeví Irwinův charismatický bratr Gary (Adam Driver) s nabídkou lukrativního vedlejšáku. Že by konečně šance na americký sen, ve který už ani nedoufali? Gary dobře ví, jak se pohybovat v nevyzpytatelných pouličních vodách. Dokáže ale včas rozpoznat, s kým se zapletl tentokrát?",
@@ -1167,7 +1084,7 @@
    "title": "Bára Basiková",
    "version": "česká verze",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/73be28888fff66971393e745e99ec1eb.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/deebd540b64fac5e9e217ea8df8fe773.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150019?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Jedinečný časosběrný dokument Heleny Třeštíkové nabízí intimní portrét jedné z nejvýraznějších osobností české hudební scény – Báry Basikové. V průběhu padesáti let sledujeme nejen její profesní dráhu od rockových začátků přes výrazné muzikálové role až po úspěchy v hitparádách, ale především osobní cestu zpěvačky, ženy a matky, která balancuje mezi veřejným obrazem a soukromou křehkostí. Kamera zachycuje její vrcholy i pády a vstupuje do zákulisí i soukromých míst, která běžně zůstávají skryta. Za nezkrotným hlasem v záři reflektorů se skrývá Bára – žena, jež s neobyčejnou otevřeností odkrývá svět plný napětí, vášně i zranitelnosti. Září před tisíci diváky – a uvnitř svádí tiché osobní boje. Otevřeně mluví o depresích, samotě uprostřed slávy i touze po lásce a přijetí. Režisérka Helena Třeštíková tímto filmem znovu potvrzuje svou mimořádnou schopnost zachytit plynutí času a představuje nám strhující portrét ženy, která nikdy nepřestala být sama sebou.",
@@ -1201,7 +1118,7 @@
    "title": "Lajna - konečně film!",
    "version": "český dabing",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/dc22b94c3348be048429bae3f77d8607.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/c62940925994b5a96b266506caf85785.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150020?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
@@ -1236,7 +1153,7 @@
    "title": "Jaroslav Seifert v rytmu bezčasí",
    "version": "původní znění",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/8717165ffb88e7022be16960c6f70d7a.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/1835d644567635ba005c0d0b8bbbaa6d.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150021?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Pět let vznikal dokumentární film režiséra Pavla Štingla s názvem Jaroslav Seifert v rytmu bezčasí o jediném Čechovi oceněném Nobelovou cenou za literaturu. Veřejností i kritikou často nazývaný „básník z nejmilovanějších“ nefascinoval „jen“ svými verši, ale i svými postoji, díky nimž se stal morální ikonou českého národa ve 20. století. Snímek je vůbec prvním celovečerním distribučním filmem o Seifertovi. Ukazuje nejen kapitoly Seifertovy tvorby, ale i příběh celého minulého století nahlíženého skrze literární svět, básníkovo bohémské prostředí či literární kavárny a vinárny v proměnách časů dobrých i zlých.",
@@ -1269,7 +1186,7 @@
    "title": "FAMU 80 - Best Of",
    "version": "česká verze",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/8bf24b6464ad75b29560dae89a85ecf7.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/83a76422395335b855d609e9a53147d8.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150022?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Pásmo krátkých filmů nabízí reprezentativní průřez tvorbou, která vznikala na pražské filmové škole v průběhu její dosavadní osmdesátileté historie. Devět snímků výstižně zachycuje rozmanitost studentské tvorby: zastoupeny jsou filmy hrané, dokumentární i animované, méně známé i mezinárodně ceněné (včetně studentského Oscara), a to ve škále od pantomimické grotesky či historického dramatu přes časosběrný a mystifikační dokument až po animovanou fantazii. Výběr zahrnuje raná díla tvůrců jako jsou Jan Němec, Jan Svěrák, Woody Vašulka a Helena Třeštíková, kteří se významně zapsali do dějin kinematografie, i výrazné talenty nových generací. Seznam filmů:• Setkání (Vladimír Svitáček, 1953, 5:12)• Sousto (Jan Němec, 1960, 11:09)• Odjezd branců (Bohuslav „Woody“ Vašulka, 1964, 5:46)• Nezvaný host (Vlastimil Venclík, 1969, 22:00)• Živá voda (Helena Böhmová / Třeštíková, 1972, 15:07)• Ropáci (Jan Svěrák, 1988, 20:43)• Zavřeno pro rodinný smutek (Saša Gedeon, 1991, 9:11)• Pripyat piano (Eliška Cílková, 2019, 18:31)• Jsme si o smrt blíž (Bára Anna Stejskalová, 2020, 10:51)",
@@ -1302,7 +1219,7 @@
    "title": "Beckham – přímý přenos derniéry ze studia dva",
    "version": "",
    "note": "Kulturní akce",
-   "poster": "https://kinodrahomira.cz/assets/posters/f09b8b249e55b714f53d851cc9825e90.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/f77e8fc2f089e92c7f5b656d413f1120.webp",
    "ticketUrl": "https://shop.entradio.cz/event/137118?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "kulturni"
@@ -1337,7 +1254,7 @@
    "title": "Lajna - konečně film!",
    "version": "český dabing",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/dc22b94c3348be048429bae3f77d8607.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/c62940925994b5a96b266506caf85785.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150023?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
@@ -1354,7 +1271,7 @@
    "title": "Avengers: Doomsday",
    "version": "české titulky",
    "note": "",
-   "poster": "https://kinodrahomira.cz/assets/posters/ef9033ae4f5b6c1e5802f4ecaaa122dc.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/038b4d986e3e516da9bad1310f47ead4.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150024?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
    "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
@@ -1442,7 +1359,7 @@
    "title": "Divadlo pro děti - čert to nemá nikdy lehké!",
    "version": "",
    "note": "Děti v kině",
-   "poster": "https://kinodrahomira.cz/assets/posters/b48b0c89aaaebaf86389e27763dc00d2.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/cd96061b003d5fd59eafe35e7b70a586.webp",
    "ticketUrl": "https://shop.entradio.cz/event/140009?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "deti",
@@ -1475,7 +1392,7 @@
    "title": "Hlasy zločinu exkluzivně: Guru jára",
    "version": "",
    "note": "Kulturní akce",
-   "poster": "https://kinodrahomira.cz/assets/posters/bd6de54c4326bc6cdf7bee2ed9020cec.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/9c58345a18616e7d61f9dc8aa86facfa.webp",
    "ticketUrl": "https://shop.entradio.cz/event/126504?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "kulturni"
@@ -1508,7 +1425,7 @@
    "title": "Tereza Bonaventurová: TO NECHCEŠ Stand-up speciál Underground Comedy",
    "version": "",
    "note": "Kulturní akce",
-   "poster": "https://kinodrahomira.cz/assets/posters/d3078415093314cad33bb1092149a00b.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/5ee999bbd8ebab756cce665a2f0f81e4.webp",
    "ticketUrl": "https://shop.entradio.cz/event/147088?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "kulturni"
@@ -1541,7 +1458,7 @@
    "title": "Jiří kolbaba – keňa, tanzánie, zanzibar",
    "version": "",
    "note": "Kulturní akce",
-   "poster": "https://kinodrahomira.cz/assets/posters/97b300dadafe298a1d14c41acf7854a3.webp",
+   "poster": "https://kinodrahomira.cz/assets/posters/99cd28b63f8b47520250902d3af6d523.webp",
    "ticketUrl": "https://shop.entradio.cz/event/140864?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [
     "kulturni"
