@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-29",
- "generatedAt": "2026-12-29T23:14:02.067205+01:00",
+ "updatedAt": "2026-12-30",
+ "generatedAt": "2026-12-30T00:14:18.682660+01:00",
  "sources": [
   "https://www.kinocas.eu/",
   "https://shop.entradio.cz/",
   "https://www.kinodrahomira.cz/"
  ],
- "count": 81,
+ "count": 83,
  "screenings": [
   {
    "cinema": "cas",
@@ -128,6 +128,8 @@
    "description": "Děj se odehrává v roce 1973, krátce před vojenským převratem v Chile. Sleduje dva agenty CIA, kteří jsou vysláni ze Santiaga na Velikonoční ostrov (Rapa Nui). Během mise uprostřed ikonických kamenných soch, oba čelí zkoušce vzájemné důvěry, musí se vyrovnat se svou temnou minulostí a společně připravit nová spiknutí.",
    "durationMin": 118,
    "genres": "Komedie, Thriller, Drama",
+   "director": "Martin McDonagh",
+   "cast": "Sam Rockwell, John Malkovich, Parker Posey, Steve Buscemi, Tom Waits, Mariana Di Girolamo",
    "csfdUrl": "https://www.csfd.cz/film/1653175-divoky-kun-devitka/prehled/",
    "csfdRating": 86,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Divok%C3%BD+k%C5%AF%C5%88+Dev%C3%ADtka+trailer"
@@ -368,6 +370,8 @@
    "description": "Co znamená být gayem v různých historických érách? Film vypráví příběh Sebastiana (Álvaro Lafuente), Rafaela (Miguel Bernardeau) a Alberta (Carlos González), tří gayů, jejichž životy jsou napříč třemi epochami (1932, 1937 a 2017) propojeny neviditelnou nití sexuality, touhy i bolesti. Příběh je volně inspirován stejnojmenným nedokončeným dílem básníka Federica Garcíi Lorcy.",
    "durationMin": 155,
    "genres": "Drama",
+   "director": "Javier Ambrossi",
+   "cast": "Álvaro Lafuente, Miguel Bernardeau, Carlos González, Milo Quifes, Penélope Cruz, Glenn Close, Lorenzo Zurzolo, Julio Torres, Antonio de la Torre",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=%C4%8Cern%C3%A1+koule+trailer"
   },
   {
@@ -405,6 +409,8 @@
    "description": "Na pohřbu své maminky neplakal, hned druhý den šel do kina. François Ozon uvádí Camusovu existenciální klasiku v mrazivě působivé adaptaci, ostře kontrastující se spalujícím alžírským sluncem. Nic mě nepoutá ke společnosti, jejíž základní pravidla neuznávám. Na pohřbu své maminky neplakal, hned druhý den šel do kina. Pár dní poté Meursault zabije člověka. V očích společnosti se však jeho největším proviněním stává něco docela jiného. François Ozon (8 žen, Dvojitý milenec) uvedl v hlavní soutěži benátského festivalu působivou adaptaci jednoho z nejvýraznějších románů 20. století. Camusova existenciální klasika v jeho podání získává podobu odvážného, znepokojivě mrazivého dramatu, v němž spalující alžírské slunce ostře kontrastuje s Meursaultovým vnitřním chladem.",
    "durationMin": 120,
    "genres": "Krimi, Drama",
+   "director": "François Ozon",
+   "cast": "Benjamin Voisin, Rebecca Marder, Pierre Lottin, Denis Lavant",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Cizinec+trailer"
   },
   {
@@ -437,11 +443,11 @@
    "poster": "https://kinodrahomira.cz/assets/posters/fb38ad52e14f1e1b49dac96ccc9092a0.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150006?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
    "durationMin": 170,
    "genres": "Akční, Dobrodružný, Sci-fi",
    "director": "Anthony Russo, Joe Russo",
    "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
+   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
    "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
    "csfdRating": 63
@@ -521,6 +527,8 @@
    "description": "Poetický a groteskní příběh o tom, jak se jeden darmošlap, darebák a hříšník stane papežem. Ono bez hříchu není svátosti! Gregorius, vyvržený. Jako dítěte se ho rodiče museli zříct, protože byl plodem hříšné lásky bratra a sestry. Jako jinoch žil nepochopen v rybářské osadě. Jezero mu mělo být oceánem, loďka trůnem, oštěp žezlem. A přece cítil, že je povolán k vyšším věcem. Touha stát se rytířem a změnit svět v lepší místo nasměruje mladíka k pouti, která ukazuje nevyzpytatelnost cest božích. V každém hříšníkovi může dřímat i kus svatého. Jedno, ať jste vyvrhelem, rytířem, králem, ježkem, nebo papežem, existuje nakonec jen jedna správná cesta pod nebeskou klenbou – cesta ryzího srdce. Gregorius, vyvolený. Poetická a absurdní historická komedie Tomasze Mielnika na motivy posledního románu Thomase Manna zavede ctěné diváctvo do dávno ztracených časů, kdy byla hvězdná obloha jako mapa nekonečných, rozsvícených a lákavých cest.",
    "durationMin": 90,
    "genres": "Drama, Komedie, Historický",
+   "director": "Tomasz Mielnik",
+   "cast": "Jan František Uher, Miroslav Donutil, Petr Uhlík, Kristýna Boková, Petr Marek, Eliška Křenková, Marian Moštík, Michal Dalecký, Ondřej Volejník, Berenika Kohoutová, Martin Dejdar",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Vyvolen%C3%BD+trailer"
   },
   {
@@ -556,6 +564,8 @@
    "description": "Začátek 18. století. Benátky, Itálie. Osud virtuózní houslistky Cecilie se změní, když si její sirotčinec najme jako nového učitele hudby ambiciózního skladatele Antonia Vivaldiho. Poutavý příběh odehrávající se v živě zobrazeném prostředí Benátek vypráví o umění a hudbě, o příležitostech a útlaku. Drama Damiana Michieleta nás přenáší do Ospedale della Pietà na počátku 18. století, sirotčince, kde hudebně nadané dívky vystupují s novými skladbami jako součást lukrativního orchestru. Když do sirotčince nastoupí Antonio Vivaldi, rozpozná Ceciliin nepopiratelný talent a učiní z ní první houslistku. Její osud byl ale už dávno předurčený. Tecla Insolia ztvárňuje Cecilii s něhou, která překračuje čas — její úděl rezonuje napříč staletími. I když příběh neodpovídá zcela skutečnosti, Vivaldi skutečně učil v Ospedale celých 40 let a film je natočený na motivy románu, jehož esence tu rezonuje.",
    "durationMin": 110,
    "genres": "Drama, Historický, Hudební, Životopisný",
+   "director": "Damiano Michieletto",
+   "cast": "Tecla Insolia, Michele Riondino, Andrea Pennacchi, Fabrizia Sacchi",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Vivaldi+a+j%C3%A1+trailer"
   },
   {
@@ -591,6 +601,8 @@
    "description": "Mladá rumunsko-norská rodina Gheorgiových (Renate Reinsve a Sebastian Stan) se usadí v odlehlé vesnici u norských fjordů, kde hledá nový začátek. Vřelé přijetí ze strany nových sousedů však naruší nečekané obvinění, jež rozvrátí její poklidný život. Rozbíhá se vyšetřování a soudní proces, který proti sobě staví tradiční rodinné hodnoty a přísná pravidla norského systému na ochranu dětí. Strhující morální drama Cristiana Mungia o střetu kultur, rodičovské lásce a právu rozhodovat o osudu vlastních dětí získalo Zlatou palmu na festivalu v Cannes.",
    "durationMin": 146,
    "genres": "Drama",
+   "director": "Cristian Mungiu",
+   "cast": "Sebastian Stan, Renate Reinsve",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Fjord+trailer"
   },
   {
@@ -867,6 +879,7 @@
    "description": "V novém animáku od studia, které dalo světu Zootropolis a Ledové království přichází příběh o impulzivní a nekonvenční dospívající dívku Billie a její rozvážné matce Alici. Když Billie omylem probudí své tajné magické schopnosti, rázem se ocitne daleko od svého života na předměstí, v kouzelné říši jménem Hexe. Tam ji přivítají paní Quillová a Elias Quire. Jak se Billieina cesta plná neobyčejné podívané dál rozvíjí, odhaluje rodinná tajemství, která by mohla navždy změnit kouzelný svět čarodějek.",
    "durationMin": 110,
    "genres": "Animovaný, Komedie",
+   "director": "Fawn Veerasunthorn, Jason Hand",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Hexe%3A+Magick%C3%BD+sv%C4%9Bt+trailer"
   },
   {
@@ -900,6 +913,7 @@
    "description": "Pět let vznikal dokumentární film režiséra Pavla Štingla s názvem Jaroslav Seifert v rytmu bezčasí o jediném Čechovi oceněném Nobelovou cenou za literaturu. Veřejností i kritikou často nazývaný „básník z nejmilovanějších“ nefascinoval „jen“ svými verši, ale i svými postoji, díky nimž se stal morální ikonou českého národa ve 20. století. Snímek je vůbec prvním celovečerním distribučním filmem o Seifertovi. Ukazuje nejen kapitoly Seifertovy tvorby, ale i příběh celého minulého století nahlíženého skrze literární svět, básníkovo bohémské prostředí či literární kavárny a vinárny v proměnách časů dobrých i zlých.",
    "durationMin": 90,
    "genres": "Dokumentární, Životopisný",
+   "director": "Pavel Štingl",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Jaroslav+Seifert+v+rytmu+bez%C4%8Das%C3%AD+trailer"
   },
   {
@@ -933,6 +947,8 @@
    "description": "Největší hollywoodské hvězdy dneška Adam Driver, Scarlett Johansson a Miles Teller se zaplétají do nebezpečné hry s mafií v nervydrásajícím kriminálním thrilleru z New Yorku 80. let o odvrácené straně amerického snu. New York osmdesátých let se mění před očima. Město nabízí příslib rychlého zbohatnutí, zároveň jím ale čím dál víc prorůstá šedá zóna podezřelých kšeftů a nebezpečných známostí. Dobromyslný inženýr Irwin (Miles Teller), jeho akurátní manželka Hester (Scarlett Johansson) a jejich dva synové žijí spořádaný život střední třídy, dokud se na prahu jejich domu neobjeví Irwinův charismatický bratr Gary (Adam Driver) s nabídkou lukrativního vedlejšáku. Že by konečně šance na americký sen, ve který už ani nedoufali? Gary dobře ví, jak se pohybovat v nevyzpytatelných pouličních vodách. Dokáže ale včas rozpoznat, s kým se zapletl tentokrát?",
    "durationMin": 114,
    "genres": "Krimi, Drama, Thriller",
+   "director": "James Gray",
+   "cast": "Adam Driver, Scarlett Johansson, Miles Teller, Gavin Goudey, Cindy Katz",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Pap%C3%ADrov%C3%BD+tygr+trailer"
   },
   {
@@ -968,6 +984,7 @@
    "description": "Jedinečný časosběrný dokument Heleny Třeštíkové nabízí intimní portrét jedné z nejvýraznějších osobností české hudební scény – Báry Basikové. V průběhu padesáti let sledujeme nejen její profesní dráhu od rockových začátků přes výrazné muzikálové role až po úspěchy v hitparádách, ale především osobní cestu zpěvačky, ženy a matky, která balancuje mezi veřejným obrazem a soukromou křehkostí. Kamera zachycuje její vrcholy i pády a vstupuje do zákulisí i soukromých míst, která běžně zůstávají skryta. Za nezkrotným hlasem v záři reflektorů se skrývá Bára – žena, jež s neobyčejnou otevřeností odkrývá svět plný napětí, vášně i zranitelnosti. Září před tisíci diváky – a uvnitř svádí tiché osobní boje. Otevřeně mluví o depresích, samotě uprostřed slávy i touze po lásce a přijetí. Režisérka Helena Třeštíková tímto filmem znovu potvrzuje svou mimořádnou schopnost zachytit plynutí času a představuje nám strhující portrét ženy, která nikdy nepřestala být sama sebou.",
    "durationMin": 97,
    "genres": "Dokumentární, Životopisný",
+   "director": "Helena Třeštíková",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=B%C3%A1ra+Basikov%C3%A1+trailer"
   },
   {
@@ -1037,6 +1054,7 @@
    "description": "Pět let vznikal dokumentární film režiséra Pavla Štingla s názvem Jaroslav Seifert v rytmu bezčasí o jediném Čechovi oceněném Nobelovou cenou za literaturu. Veřejností i kritikou často nazývaný „básník z nejmilovanějších“ nefascinoval „jen“ svými verši, ale i svými postoji, díky nimž se stal morální ikonou českého národa ve 20. století. Snímek je vůbec prvním celovečerním distribučním filmem o Seifertovi. Ukazuje nejen kapitoly Seifertovy tvorby, ale i příběh celého minulého století nahlíženého skrze literární svět, básníkovo bohémské prostředí či literární kavárny a vinárny v proměnách časů dobrých i zlých.",
    "durationMin": 90,
    "genres": "Dokumentární, Životopisný",
+   "director": "Pavel Štingl",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Jaroslav+Seifert+v+rytmu+bez%C4%8Das%C3%AD+trailer"
   },
   {
@@ -1152,11 +1170,11 @@
    "poster": "https://kinodrahomira.cz/assets/posters/fb38ad52e14f1e1b49dac96ccc9092a0.webp",
    "ticketUrl": "https://shop.entradio.cz/event/150024?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
    "categories": [],
-   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
    "durationMin": 170,
    "genres": "Akční, Dobrodružný, Sci-fi",
    "director": "Anthony Russo, Joe Russo",
    "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
+   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
    "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
    "csfdRating": 63
@@ -1212,6 +1230,22 @@
    "description": "🎤 EVROPA 2 COMEDY TOURNejvětší nálož humoru míří do Karlových Varů!Tři komici, jeden moderátor a večer, při kterém vás smích rozhodně bolet bude! 🔥 Zapomeňte na obyčejný stand-up! Do Kina ČAS v Karlových Varech přijíždí EVROPA 2 COMEDY TOUR – zbrusu nová komediální show plná nekorektního humoru, nečekaných momentů, improvizace a energie, kterou znáte z vysílání Evropy 2! 🎙️ NASTY, ARNY A VOJTAANO! Legendární trojice z Brzdy Evropy 2 opouští rozhlasové studio a vyráží přímo za vámi! A aby toho nebylo málo, na pódiu je doplní oblíbený moderátor PETR ŘÍBAL! Čeká vás pořádně divoká jízda, během které nebude nouze o ostré hlášky, bláznivé historky, spontánní improvizace, stand-up vystoupení ani hudební překvapení! 😂 Co vás čeká? Stand-up, který si rozhodně nebere servítky! Humor a hlášky, které v rádiu jen tak neuslyšíte! Improvizace a nečekané situace! Originální songy a hudební překvapení! Čtyři výrazné osobnosti na jednom pódiu! 📅 Pátek 15. ledna 2027 🕢 Začátek v 19:30 📍 Kino ČAS – Karlovy Vary 🔥 ENERGIE. HUMOR. TLAK. EVROPA 2 NAŽIVO! Tohle nebude jen další komediální večer. Tohle bude pořádná show, při které se budete smát od první do poslední minuty! 🎟️ Nenechte si ujít jednu z nejzábavnějších show, které do Karlových Varů dorazí! EVROPA 2 COMEDY TOUR – rádio, které znáte, humor, který musíte zažít naživo! 👉 Zajistěte si svá místa včas na www.kinocas.eu!",
    "durationMin": 120,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=EVROPA+2+COMEDY+TOUR+trailer"
+  },
+  {
+   "cinema": "drahomira",
+   "date": "2027-01-20",
+   "time": "18:45",
+   "title": "LISTOVÁNÍ - Nástupci",
+   "version": "",
+   "note": "Kulturní akce",
+   "poster": "https://attendio-library.attendio.online/f7ccd61d6149c20f7ff87ce3722724cc6de017ed.png",
+   "ticketUrl": "https://shop.entradio.cz/event/150555?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
+   "categories": [
+    "kulturni"
+   ],
+   "description": "LiStOVáNí: Nástupci: Zápisky ze světa Gerontokracie (Leoš Kyša). Píše se rok 2060 a Česká republika se zmítá v generačním konfliktu, který v její historii dosud nemá obdoby. Celý svět se změnil příliš rychle a příliš zásadně, než aby se tomu česká společnost dokázala přizpůsobit. Ale i tak se každý snaží žít a bavit se. Mladí mají svůj Mofi tejgom, bláznivou dětskou hru, která proniká do jejich životů a tajemství. Když dojde k vraždě nadějného politika, zdá se, že hra překročila všechny meze. Jenže jen máloco bývá takové, jaké se to na první pohled zdá. Účinkují: Pavel Oubram a Zuzana Valešová. V roce 2026 vydalo nakladatelství Vendeta.",
+   "durationMin": 60,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=LISTOV%C3%81N%C3%8D+-+N%C3%A1stupci+trailer"
   },
   {
    "cinema": "cas",
@@ -1298,6 +1332,22 @@
    "description": "HLASY ZLOČINU EXKLUZIVNĚ: GURU JÁRA Rok v utajení uvnitř sekty. Svět, do kterého veřejnost běžně nevidí. A novinářka, která do něj vstoupila, aby zjistila, co se odehrává za zavřenými dveřmi. Kino Drahomíra přivítá Václava Janatu a Jakuba Kvasničku, moderátory populárního true crime videopodcastu HLASY ZLOČINU televize CNN Prima NEWS. Do Karlových Varů přivezou exkluzivní živý speciál věnovaný Guru Járovi. Jejich hostem bude novinářka Valérie Fišrová, která se na rok infiltrovala do jeho sekty a o své zkušenosti napsala knihu. Jak funguje byznys vystavěný kolem Guru Járy? Co znamenají takzvané „háčky“? Jak si získává důvěru lidí a jakou roli v tom hraje manipulace? A co se v jeho společenství odehrává dnes? Během večera se podíváme za veřejný obraz této kauzy – k mechanismům moci, slibům duchovní pomoci i otázce, jak obtížné může být rozpoznat, že se důvěra mění v závislost. Valérie Fišrová přiblíží svou novinářskou práci i zkušenost z prostředí, které poznala zevnitř. Václav Janata a Jakub Kvasnička se budou ptát na souvislosti, konkrétní zjištění i otázky, které kolem Guru Járy zůstávají otevřené. Výjimečná příležitost setkat se s tvůrci HLASŮ ZLOČINU a vyslechnout si osobní svědectví novinářky o roční infiltraci. Jeden večer, jedna kauza a pohled, který zvenčí nezískáte. listopadu 2026 od 19:30 | Kino Drahomíra, Karlovy Vary",
    "durationMin": 120,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Hlasy+zlo%C4%8Dinu+exkluzivn%C4%9B%3A+Guru+j%C3%A1ra+trailer"
+  },
+  {
+   "cinema": "drahomira",
+   "date": "2027-02-25",
+   "time": "18:30",
+   "title": "LISTOVÁNÍ - Historky pod peřinou",
+   "version": "",
+   "note": "Kulturní akce",
+   "poster": "https://attendio-library.attendio.online/4d6aa1410f2891b01a8099d9a4ea48d55aacf660.png",
+   "ticketUrl": "https://shop.entradio.cz/event/150558?theme=crimsonRed&showCartButton=true&backgroundColor=transparent&gatewayButtonTarget=_top",
+   "categories": [
+    "kulturni"
+   ],
+   "description": "LiStOVáNí: Historky pod peřinou (Lucie Macháčková). Všechno, co jste nikdy nechtěli vědět o seggsu… a ani by vás nenapadlo se zeptat! Populární stand-up komička a spisovatelka Lucie Macháčková, autorka Historek z Tinderu, říká nahlas to, co se většinou jen šeptá kamarádkám po třetím víně. Vydejte se s herečkami Petrou a Denisou na tantrickou masáž, zjistěte, jak to doopravdy je s malým kašpárkem a velkým divadlem a zahrajte si zábavnou interaktivní hru na lásku na jednu noc. Pobaví vás typologie předstíraček orgasmu, návod na milování podle Babici, největší chyby při sextingu či erotické nápady, které vypadají skvěle ve filmu, ale ve skutečnosti končí trapasem. Báječně pozitivní komediální kniha o erotických karambolech, která potěší a pobaví všechny, kteří znají seggs alespoň z doslechu. Účinkují: Denisa Pfauserová a Petra Bučková. V roce 2026 vydalo nakladatelství Ikar.",
+   "durationMin": 60,
+   "trailerSearchUrl": "https://www.youtube.com/results?search_query=LISTOV%C3%81N%C3%8D+-+Historky+pod+pe%C5%99inou+trailer"
   },
   {
    "cinema": "cas",
