@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "74";
+  window.APP_BUILD = "75";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -364,10 +364,14 @@
   .btn-detail:hover{background:rgba(255,255,255,.22)}
   /* v33: velké filmové karty — kruhové tlačítko traileru přes plakát
      (jen u filmů se skutečným trailerUrl) a modré Sdílet v řadě akcí. */
-  .hero-play{position:absolute; left:18px; top:44%; transform:translateY(-50%); z-index:3;
+  /* v75: tlačítko traileru je vpravo — vlevo překrývalo začátky titulku
+     a řádku se žánry, když tělo karty vyjelo výš. Vpravo text vlevo
+     začínající řádky nezasáhne. */
+  .hero-play{position:absolute; right:18px; top:40%; transform:translateY(-50%); z-index:3;
     width:58px; height:58px; border-radius:50%; display:grid; place-items:center;
     background:rgba(8,8,12,.55); border:1.5px solid rgba(255,255,255,.75); color:#fff;
     backdrop-filter:blur(4px); text-decoration:none}
+  .hero-card.typo-card .hero-play{top:118px; transform:none}
   .hero-play:hover{background:rgba(8,8,12,.85)}
   .hero-play svg{margin-left:3px}
   .btn-share-card{flex:none; display:inline-flex; align-items:center; justify-content:center; gap:8px;
@@ -2460,7 +2464,42 @@ var POSTERS = {
   "Ženy v lihu - dámská jízda": "zeny-v-lihu",
   "Lajna - konečně film! /Předpremíéra/": "lajna",
   "CHANTAL POULLAIN & TRIO ŠTĚPÁNA MARKOVIČE": "chantal",
-  "IMODIUM & VOJTAANO – ALL INCLUSIVE": "imodium"
+  "IMODIUM & VOJTAANO – ALL INCLUSIVE": "imodium",
+  "BECKHAM – PŘÍMÝ PŘENOS DERNIÉRY ZE STUDIA DVA": "beckham-primy-prenos-derniery-ze-studia-dva",
+  "Beckham – přímý přenos derniéry ze studia dva": "beckham-primy-prenos-derniery-ze-studia-dva",
+  "Bára Basiková": "bara-basikova",
+  "Cizinec": "cizinec",
+  "DIVOKÉ KOČKY – TRAVESTI SHOW | KARLOVY VARY": "divoke-kocky-travesti-show-karlovy-vary",
+  "Divadlo pro děti - čert to nemá nikdy lehké!": "divadlo-pro-deti-cert-to-nema-nikdy-lehke",
+  "Děti krve a kostí": "deti-krve-a-kosti",
+  "EVROPA 2 COMEDY TOUR": "evropa-2-comedy-tour",
+  "FAMU 80 - Best Of": "famu-80-best-of",
+  "Fjord": "fjord",
+  "HANKA... je naprosto nezbytné - (LIDOVÝDŮM KARLOVY VARY)": "hanka-je-naprosto-nezbytne-lidovydum-karlovy-vary",
+  "Hlasy zločinu exkluzivně: Guru jára": "hlasy-zlocinu-exkluzivne-guru-jara",
+  "Honza weber – 9× mistr světa – freestylová show v kině Drahomíra": "honza-weber-9-mistr-sveta-freestylova-show-v-kine-drahomira",
+  "Jaroslav Seifert v rytmu bezčasí": "jaroslav-seifert-v-rytmu-bezcasi",
+  "Jiří kolbaba – keňa, tanzánie, zanzibar": "jiri-kolbaba-kena-tanzanie-zanzibar",
+  "Jumanji: Velký útěk /Ukrajinská verze/": "jumanji-velky-utek",
+  "LISTOVÁNÍ - Historky pod peřinou": "listovani-historky-pod-perinou",
+  "LISTOVÁNÍ - Nástupci": "listovani-nastupci",
+  "Muzikálový koktejl": "muzikalovy-koktejl",
+  "Nezkrotné princezny": "nezkrotne-princezny",
+  "Papírový tygr": "papirovy-tygr",
+  "SVOJOST – autorské čtení Kateřiny Pokorné": "svojost-autorske-cteni-kateriny-pokorne",
+  "TADY VARY - Artificial": "tady-vary-artificial",
+  "TADY VARY - Debut": "tady-vary-debut",
+  "TADY VARY - Iron Boy": "tady-vary-iron-boy",
+  "TADY VARY - Josephine": "tady-vary-josephine",
+  "TADY VARY - Máme jeden druhého": "tady-vary-mame-jeden-druheho",
+  "TADY VARY - Přes přepážky": "tady-vary-pres-prepazky",
+  "Tereza Bonaventurová: TO NECHCEŠ Stand-up speciál Underground Comedy": "tereza-bonaventurova-to-nechces-stand-up-special-underground-comedy",
+  "VLADIMÍR HRON – NAROZENINOVÁ ONE MAN SHOW": "vladimir-hron-narozeninova-one-man-show",
+  "Vlkodlak": "vlkodlak",
+  "Vlkodlak /Předpremiéra/": "vlkodlak",
+  "Vyvolený": "vyvoleny",
+  "Černá koule": "cerna-koule",
+  "ŠŤASTNÝ NOVÝ ROK 3": "stastny-novy-rok-3"
 };
 var TOP_TITLES = ["Avengers: Doomsday","Duna: Část třetí","Spider-Man: /Zbrusu/ Zbrusu nový den",
   "Hexe: Magický svět","Asterix a Obelix: Království Núbie","Šílená noc 2","Láska nebeská","Angry Birds ve filmu 3","Lajna - konečně film! Předpremiéra","Jumanji: Velký útěk"];
