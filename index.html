@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "75";
+  window.APP_BUILD = "76";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -328,6 +328,16 @@
     font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums}
   .hero-time .d{display:block; font-size:.72rem; font-weight:700; color:var(--muted); text-transform:capitalize}
   .hero-body{margin-top:auto; padding:20px; width:100%}
+  /* v76: u vysokého těla karty (dlouhý titulek) karta roste a odznaky pak
+     vyjely až pod horní pilulky kina/času a překrývaly je. Větší horní
+     padding těla u plakátových karet drží odznaky vždy pod pilulkami;
+     u běžných karet se vizuálně nic nemění (tělo je ukotvené dole). */
+  .hero-card:not(.typo-card) .hero-body{padding-top:64px}
+  /* v76: když má karta tlačítko traileru, text vpravo uhýbá jeho sloupci,
+     aby kruh nikdy nezakrýval konec titulku ani řádku se žánry. */
+  .hero-card:has(.hero-play) h3,
+  .hero-card:has(.hero-play) .hero-meta-line,
+  .hero-card:has(.hero-play) .hero-meta{padding-right:78px}
   .hero-badges{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px}
   .hero-badges:empty{display:none}
   .hero-badges span{background:rgba(255,255,255,.16); backdrop-filter:blur(6px);
