@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "73";
+  window.APP_BUILD = "74";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -294,9 +294,18 @@
       radial-gradient(620px 340px at 80% 0%, rgba(232,17,45,.4), transparent 62%),
       linear-gradient(150deg,#26262f,#101016 70%);
     display:flex; align-items:flex-start; padding:64px 22px 0; overflow:hidden;
-    -webkit-mask-image:linear-gradient(180deg,#000 0 50%,transparent 80%);
-    mask-image:linear-gradient(180deg,#000 0 50%,transparent 80%);
   }
+  /* v74: karta bez plakátu má vlastní pevné rozložení — typografický pás je
+     normální blok nahoře (ne absolutní pozadí přes celou kartu) a tělo karty
+     teče až pod ním. Velký titulek tak fyzicky nemůže zasáhnout do odznaků,
+     titulku, data ani tlačítek, ať je název jakkoli dlouhý. */
+  .hero-card.typo-card{flex-direction:column}
+  .hero-card.typo-card .art.typo{position:relative; inset:auto; z-index:0; flex:0 0 auto;
+    height:196px; padding:60px 22px 10px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0 88%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0 88%,transparent 100%)}
+  .hero-card.typo-card .art.typo .big{font-size:clamp(1.4rem,4.2vw,1.95rem)}
+  .hero-card.typo-card .hero-body{margin-top:0}
   /* v73: typografická náhrada plakátu je jen dekorace v horní zóně karty —
      tlumená, max. 3 řádky s tečkami a dole se rozplývá (maska výše), takže
      už nikdy nepřekrývá odznaky, skutečný titulek ani tlačítka. Dřív velký
@@ -2550,7 +2559,7 @@ function renderProgrammeVerified(){
 function screeningCard(s){
   var c = CINEMAS[s.cinema];
   var d = parseDate(s.date);
-  return '<article class="hero-card film-card" data-card data-detail="'+s.id+'" tabindex="0" role="button" '+
+  return '<article class="hero-card film-card'+(POSTERS[s.title] ? '' : ' typo-card')+'" data-card data-detail="'+s.id+'" tabindex="0" role="button" '+
     'aria-label="Detail: '+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+' v '+esc(s.time)+'">'+
     artHtml(s, false)+
     trailerPlayHtml(s)+
@@ -2647,7 +2656,7 @@ function immersiveCard(group, idx){
     return '<button type="button" class="hero-time-chip" data-time-chip="'+x.id+'" aria-pressed="'+(x.id === s.id)+'" '+
       'aria-label="Čas projekce '+esc(x.time)+'">'+esc(x.time)+'</button>';
   }).join("");
-  return '<article class="hero-card" data-card data-detail="'+s.id+'" aria-label="'+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+'">'+
+  return '<article class="hero-card'+(POSTERS[s.title] ? '' : ' typo-card')+'" data-card data-detail="'+s.id+'" aria-label="'+esc(s.title)+', '+esc(c.name)+', '+esc(fmtDay(s.date))+'">'+
     artHtml(s, idx < 2)+
     trailerPlayHtml(s)+
     '<div class="hero-top"><span class="hero-cinema"><span class="cdot '+(s.cinema==="drahomira"?"d":"c")+'"></span>'+esc(c.name)+'</span></div>'+
