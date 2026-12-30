@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "76";
+  window.APP_BUILD = "77";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -841,6 +841,11 @@
   .cal-day.selected .dots i.d{background:#fff}
   .cal-day .count{font-size:.72rem; font-weight:700; color:var(--muted)}
   .cal-day.selected .count{color:rgba(255,255,255,.85)}
+  /* Build 77 (30. 12. 2026): v kalendáři jsou vidět plakáty VŠECH projekcí dne –
+     žádné skrývání (Marianovo trvalé pravidlo „vždy a u všeho všechno viditelné"). */
+  .cal-day .thumbs{display:flex; flex-wrap:wrap; gap:2px; justify-content:center; max-width:100%}
+  .cal-day .thumbs img{width:15px; height:22px; object-fit:cover; border-radius:3px; display:block; background:var(--surface2)}
+  .bigcal .cal-day .thumbs img{width:18px; height:27px}
   /* v26: VELKÝ kalendář na začátku Programu — stejný vizuál jako
      záložka Kalendář, jen větší buňky a nadpis. v28: karta se rozbaluje
      pod datovým pruhem, proto menší horní okraj. */
@@ -2963,12 +2968,14 @@ function renderBigCalendar(){
     var hasD = items.some(function(s){ return s.cinema === "drahomira"; });
     var hasC = items.some(function(s){ return s.cinema === "cas"; });
     var dots = (hasD ? '<i class="d"></i>' : "") + (hasC ? '<i class="c"></i>' : "");
+    var thumbs = items.map(function(s){ var slug = POSTERS[s.title]; return slug ? '<img src="assets/posters/'+slug+'.jpg" alt="" loading="lazy" decoding="async"/>' : ""; }).join("");
     var cls = "cal-day" + (d.getMonth() !== m ? " other" : "") +
       (dIso === today ? " is-today" : "") + (dIso === state.feedDate ? " selected" : "");
     var label = fmtDay(dIso) + (items.length ? ", " + items.length + " projekcí a akcí" : ", bez programu");
     html += '<button type="button" class="'+cls+'" data-bigdate="'+dIso+'" aria-label="'+esc(label)+'"'+
       (dIso === state.feedDate ? ' aria-current="date"' : "")+'>'+
       '<span class="num">'+d.getDate()+'</span>'+
+      (thumbs ? '<span class="thumbs">'+thumbs+'</span>' : "")+
       '<span class="dots">'+dots+(items.length ? '<span class="count">'+items.length+'</span>' : "")+'</span></button>';
   }
   grid.innerHTML = html;
@@ -3046,12 +3053,14 @@ function renderCalendar(){
     var hasD = items.some(function(s){ return s.cinema === "drahomira"; });
     var hasC = items.some(function(s){ return s.cinema === "cas"; });
     var dots = (hasD ? '<i class="d"></i>' : "") + (hasC ? '<i class="c"></i>' : "");
+    var thumbs = items.map(function(s){ var slug = POSTERS[s.title]; return slug ? '<img src="assets/posters/'+slug+'.jpg" alt="" loading="lazy" decoding="async"/>' : ""; }).join("");
     var cls = "cal-day" + (d.getMonth() !== m ? " other" : "") +
       (dIso === today ? " is-today" : "") + (dIso === state.selected ? " selected" : "");
     var label = fmtDay(dIso) + (items.length ? ", " + items.length + " projekcí a akcí" : ", bez programu");
     html += '<button type="button" class="'+cls+'" data-date="'+dIso+'" aria-label="'+esc(label)+'"'+
       (dIso === state.selected ? ' aria-current="date"' : "")+'>'+
       '<span class="num">'+d.getDate()+'</span>'+
+      (thumbs ? '<span class="thumbs">'+thumbs+'</span>' : "")+
       '<span class="dots">'+dots+(items.length ? '<span class="count">'+items.length+'</span>' : "")+'</span></button>';
   }
   var grid = document.getElementById("cal-grid");
