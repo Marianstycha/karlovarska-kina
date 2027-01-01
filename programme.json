@@ -1,29 +1,13 @@
 {
- "updatedAt": "2026-12-31",
- "generatedAt": "2026-12-31T23:47:50.125941+01:00",
+ "updatedAt": "2027-01-01",
+ "generatedAt": "2027-01-01T21:15:18.349053+01:00",
  "sources": [
   "https://www.kinocas.eu/",
   "https://shop.entradio.cz/",
   "https://www.kinodrahomira.cz/"
  ],
- "count": 78,
+ "count": 77,
  "screenings": [
-  {
-   "cinema": "drahomira",
-   "date": "2027-01-01",
-   "time": "14:30",
-   "title": "Novoroční procházka s Kinem Drahomíra",
-   "version": "",
-   "note": "Kulturní akce",
-   "poster": "https://kinodrahomira.cz/assets/img/prochazka-2027.jpg",
-   "ticketUrl": "",
-   "categories": [
-    "kulturni"
-   ],
-   "description": "Novoroční procházka s Kinem Drahomíra.\n\nSraz ve 14:30 u McDonald's u Baumaxu. Pěší trasa cca 3,2 km: Náplavka Ohře – Becherovka – Kino Čas – přes řeku Teplou – cíl Kino Drahomíra.\n\nV cíli se zahřejeme čajem nebo svařákem a popřejeme si společně do nového roku.\n\nVstup volný, bez vstupenek – stačí přijít.",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Novoro%C4%8Dn%C3%AD+proch%C3%A1zka+s+Kinem+Drahom%C3%ADra+trailer",
-   "webOnly": true
-  },
   {
    "cinema": "cas",
    "date": "2027-01-02",
@@ -122,10 +106,15 @@
    "categories": [
     "topky"
    ],
+   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
+   "durationMin": 165,
+   "genres": "Akční, Dobrodružný, Sci-fi",
+   "director": "Anthony Russo, Joe Russo",
+   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
+   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
    "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
-   "csfdRating": 63,
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Avengers%3A+Doomsday+trailer"
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -140,6 +129,8 @@
    "description": "Fascinují ho temné mýty, ze kterých tvoří děsivě nádherné filmy. Robert Eggers, režisér s nezaměnitelným stylem, přichází se svou verzí Vlkodlaka. Surovou, syrovou a nezapomenutelnou. Bezejmenná anglická vesnice čtrnáctého století. Všude bahno a beznaděj. A teď také potoky krve. Po okolí se potuluje děsivé monstrum, které hubí vše živé. Děje se tak vždy v době, kdy je měsíc v úplňku. Uprostřed vší té mizérie žije farmář (Aaron Taylor-Johnson) se ženou (Lily-Rose Depp) a třemi dětmi. Už velmi sugestivní úvod filmu odhalí, že právě on je viníkem vší hrůzy. On je ten prokletý, který v sobě čas od času potlačí své lidské já a vymění ho za bestiální živočišnost. Při životě ho drží jen příslib, že ho čekají už jen dva úplňky děsivé proměny a bude volný. Mezitím bude stačit držet se v rozhodnou chvíli dál od svých milovaných a také od lovecké družiny, která je zdejšímu monstru v patách. Aspoň si to myslí. Jenže ten, kdo ho poznamenal cejchem vlkodlaka, nemá ve zvyku hrát fér. Robert Eggers už ve svém celovečerním debutu Čarodějnice předvedl, že dokáže natočit nádherně bezútěšné atmosférické scény, které jsou samy o sobě schopné vyvolat v divákovi noční můry, aniž by obsahovaly něco viditelně strašidelného. Naposledy tím diváky fascinoval v úspěšném hororu Nosferatu, který se natáčel i v Čechách. Ve Vlkodlakovi tenhle tvůrčí postup přivedl k dokonalosti, když natočil „krásně hnusný“ film, jenž na vnímavého diváka lehne jako těžká deka. Sám režisér přiznává velké zásluhy na sugestivnosti filmu představiteli hlavní role Aaronu Taylor-Johnsonovi. „Psal jsem mu roli na tělo, nikdo jiný by to totiž nezahrál. To, co ve filmu provádí se svým tělem, to je neuvěřitelný sportovní výkon,“ říká Eggers. Škoda jen, že diváci asi nebudou mít příliš prostoru tento výkon obdivovat, na to se ho budou nejspíš příliš bát.",
    "durationMin": 120,
    "genres": "Horor",
+   "director": "Robert Eggers",
+   "cast": "Aaron Taylor-Johnson, Willem Dafoe, Lily-Rose Depp, Ralph Ineson",
    "trailerUrl": "https://www.youtube.com/embed/Fu_co1rYgVU"
   },
   {
@@ -194,8 +185,13 @@
    "poster": "https://attendio-library.attendio.online/fe7320a886d8d10b813a5bb1708b431783127033-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/150030",
    "categories": [],
-   "ageRating": "Přístupné od 18 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Vlkodlak+%2FP%C5%99edpremi%C3%A9ra%2F+trailer"
+   "description": "Fascinují ho temné mýty, ze kterých tvoří děsivě nádherné filmy. Robert Eggers, režisér s nezaměnitelným stylem, přichází se svou verzí Vlkodlaka. Surovou, syrovou a nezapomenutelnou. Bezejmenná anglická vesnice čtrnáctého století. Všude bahno a beznaděj. A teď také potoky krve. Po okolí se potuluje děsivé monstrum, které hubí vše živé. Děje se tak vždy v době, kdy je měsíc v úplňku. Uprostřed vší té mizérie žije farmář (Aaron Taylor-Johnson) se ženou (Lily-Rose Depp) a třemi dětmi. Už velmi sugestivní úvod filmu odhalí, že právě on je viníkem vší hrůzy. On je ten prokletý, který v sobě čas od času potlačí své lidské já a vymění ho za bestiální živočišnost. Při životě ho drží jen příslib, že ho čekají už jen dva úplňky děsivé proměny a bude volný. Mezitím bude stačit držet se v rozhodnou chvíli dál od svých milovaných a také od lovecké družiny, která je zdejšímu monstru v patách. Aspoň si to myslí. Jenže ten, kdo ho poznamenal cejchem vlkodlaka, nemá ve zvyku hrát fér. Robert Eggers už ve svém celovečerním debutu Čarodějnice předvedl, že dokáže natočit nádherně bezútěšné atmosférické scény, které jsou samy o sobě schopné vyvolat v divákovi noční můry, aniž by obsahovaly něco viditelně strašidelného. Naposledy tím diváky fascinoval v úspěšném hororu Nosferatu, který se natáčel i v Čechách. Ve Vlkodlakovi tenhle tvůrčí postup přivedl k dokonalosti, když natočil „krásně hnusný“ film, jenž na vnímavého diváka lehne jako těžká deka. Sám režisér přiznává velké zásluhy na sugestivnosti filmu představiteli hlavní role Aaronu Taylor-Johnsonovi. „Psal jsem mu roli na tělo, nikdo jiný by to totiž nezahrál. To, co ve filmu provádí se svým tělem, to je neuvěřitelný sportovní výkon,“ říká Eggers. Škoda jen, že diváci asi nebudou mít příliš prostoru tento výkon obdivovat, na to se ho budou nejspíš příliš bát.",
+   "durationMin": 120,
+   "genres": "Horor",
+   "director": "Robert Eggers",
+   "cast": "Aaron Taylor-Johnson, Willem Dafoe, Lily-Rose Depp, Ralph Ineson",
+   "trailerUrl": "https://www.youtube.com/embed/Fu_co1rYgVU",
+   "ageRating": "Přístupné od 18 let"
   },
   {
    "cinema": "drahomira",
@@ -227,10 +223,15 @@
    "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/150029",
    "categories": [],
+   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
+   "durationMin": 165,
+   "genres": "Akční, Dobrodružný, Sci-fi",
+   "director": "Anthony Russo, Joe Russo",
+   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
+   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
    "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
-   "csfdRating": 63,
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Avengers%3A+Doomsday+trailer"
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -294,10 +295,15 @@
    "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/150033",
    "categories": [],
+   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
+   "durationMin": 165,
+   "genres": "Akční, Dobrodružný, Sci-fi",
+   "director": "Anthony Russo, Joe Russo",
+   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
+   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
    "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
-   "csfdRating": 63,
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Avengers%3A+Doomsday+trailer"
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -312,6 +318,8 @@
    "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
    "durationMin": 170,
    "genres": "Akční, Dobrodružný, Sci-fi",
+   "director": "Anthony Russo, Joe Russo",
+   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
    "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
    "csfdRating": 63
@@ -367,9 +375,14 @@
    "categories": [
     "topky"
    ],
+   "description": "Duna: Část třetí se odehrává téměř dvě desetiletí poté, co se Paul Atreides ujal vlády nad Impériem. Nyní jako nelítostný císař čelí důsledkům své vlády – do jeho života se vracejí staří spojenci, objevují se nové hrozby a nebezpečí zrady číhá na každém kroku. Pronásledovaný vidinami blížícího se pádu Impéria a návratem své dávno ztracené lásky, se Paul ocitá uprostřed rozsáhlého spiknutí, jehož tajemství je neodmyslitelně spojeno s Chani. Zatímco sílí náznaky povstání a nepřátelé se neúprosně přibližují, musí Paul čelit skutečné ceně moci a rozhodnout o osudu těch, na kterých mu záleží nejvíce. Ve filmu se vrací Timothée Chalamet jako Paul Atreides, Zendaya jako Chani, Jason Momoa, Florence Pugh, Rebecca Ferguson, Isaach de Bankolé, Charlotte Rampling, Anya Taylor-Joy, Robert Pattinson a držitel Oscara Javier Bardem. Režie se opět ujímá Denis Villeneuve, který spolu s Brianem K. Vaughanem napsal scénář podle ikonických románů Franka Herberta. Producenty filmu jsou Oscaroví nominanti Mary Parent, Cale Boyter, Denis Villeneuve a Tanya Lapointe spolu s Joem Caracciolou. Na vzniku filmu se podílel také špičkový tvůrčí tým vedený oscarovým kameramanem Linusem Sandgrenem, oscarovým architektem výpravy Patricem Vermettem, oscarovým střihačem Joem Walkerem, oscarovou nominantkou za kostýmy Jacqueline West, oscarovou nominantkou za casting Francine Maisler a držitelem Oscara, skladatelem Hansem Zimmerem. Duna: Část třetí představuje závěrečnou kapitolu monumentální filmové ságy Denise Villeneuvea inspirované literárním světem Franka Herberta. Film vstoupí do českých kin 17. prosince 2026.",
+   "durationMin": 140,
+   "genres": "Sci-fi, Akční, Dobrodružný, Drama",
+   "director": "Denis Villeneuve",
+   "cast": "Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh, Rebecca Ferguson, Anya Taylor-Joy, Robert Pattinson, Isaach De Bankolé, Charlotte Rampling, Javier Bardem, Josh Brolin",
+   "trailerUrl": "https://www.youtube.com/embed/TpH-Vditvwc",
    "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/",
-   "csfdRating": 81,
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Duna%3A+%C4%8C%C3%A1st+t%C5%99et%C3%AD+trailer"
+   "csfdRating": 81
   },
   {
    "cinema": "drahomira",
@@ -396,10 +409,15 @@
    "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/150035",
    "categories": [],
+   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
+   "durationMin": 165,
+   "genres": "Akční, Dobrodružný, Sci-fi",
+   "director": "Anthony Russo, Joe Russo",
+   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
+   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
    "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
-   "csfdRating": 63,
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Avengers%3A+Doomsday+trailer"
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -428,8 +446,13 @@
    "categories": [
     "kulturni"
    ],
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=TADY+VARY+-+Artificial+trailer"
+   "description": "Když počítačoví vědci Ilya Sutskever a Geoffrey Hinton přijdou s průlomovým objevem v oblasti umělé inteligence, nejvlivnější hráči Silicon Valley zbystří. Sutskever se setkává se Samem Altmanem, podnikatelem a investorem, který se stává jednou z klíčových postav celého příběhu. Společně se skupinou nadšených vizionářů se pouštějí do budování společnosti, která má umělou inteligenci přivést do každodenního života. S finanční podporou Elona Muska a pomocí talentované inženýrky Miry Murati se jim podaří rozjet něco, co brzy začne přerůstat všem přes hlavu… OpenAI se stává technologickým gigantem. Původní ideály ale začínají ustupovat osobním zájmům. Co se stane, když spolu začnou soupeřit ti, kteří jsou přesvědčeni, že právě oni vědí nejlépe, co je pro všechny dobré? Režisér Luca Guadagnino rozehrává s notnou dávkou ironie příběh o technologických vizionářích, kteří chtěli lidstvu ukázat cestu do budoucnosti, ale sami se v ní začali ztrácet.",
+   "durationMin": 140,
+   "genres": "Komedie, Drama",
+   "director": "Luca Guadagnino",
+   "cast": "Andrew Garfield, Cooper Hoffman, Mark Rylance, Monica Barbaro, Ike Barinholtz, Jason Schwartzman, Chris O'Dowd, Zosia Mamet, Billie Lourd, Jurij Borisov",
+   "trailerUrl": "https://www.youtube.com/embed/J0nygBAAdzE",
+   "ageRating": "Nevhodné pro nezletilé osoby do 12 let"
   },
   {
    "cinema": "drahomira",
@@ -458,8 +481,13 @@
    "categories": [
     "topky"
    ],
-   "ageRating": "Nevhodné pro nezletilé osoby do 15 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+trailer"
+   "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
+   "durationMin": 109,
+   "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
+   "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs",
+   "ageRating": "Nevhodné pro nezletilé osoby do 15 let"
   },
   {
    "cinema": "drahomira",
@@ -474,6 +502,8 @@
    "description": "Fascinují ho temné mýty, ze kterých tvoří děsivě nádherné filmy. Robert Eggers, režisér s nezaměnitelným stylem, přichází se svou verzí Vlkodlaka. Surovou, syrovou a nezapomenutelnou. Bezejmenná anglická vesnice čtrnáctého století. Všude bahno a beznaděj. A teď také potoky krve. Po okolí se potuluje děsivé monstrum, které hubí vše živé. Děje se tak vždy v době, kdy je měsíc v úplňku. Uprostřed vší té mizérie žije farmář (Aaron Taylor-Johnson) se ženou (Lily-Rose Depp) a třemi dětmi. Už velmi sugestivní úvod filmu odhalí, že právě on je viníkem vší hrůzy. On je ten prokletý, který v sobě čas od času potlačí své lidské já a vymění ho za bestiální živočišnost. Při životě ho drží jen příslib, že ho čekají už jen dva úplňky děsivé proměny a bude volný. Mezitím bude stačit držet se v rozhodnou chvíli dál od svých milovaných a také od lovecké družiny, která je zdejšímu monstru v patách. Aspoň si to myslí. Jenže ten, kdo ho poznamenal cejchem vlkodlaka, nemá ve zvyku hrát fér. Robert Eggers už ve svém celovečerním debutu Čarodějnice předvedl, že dokáže natočit nádherně bezútěšné atmosférické scény, které jsou samy o sobě schopné vyvolat v divákovi noční můry, aniž by obsahovaly něco viditelně strašidelného. Naposledy tím diváky fascinoval v úspěšném hororu Nosferatu, který se natáčel i v Čechách. Ve Vlkodlakovi tenhle tvůrčí postup přivedl k dokonalosti, když natočil „krásně hnusný“ film, jenž na vnímavého diváka lehne jako těžká deka. Sám režisér přiznává velké zásluhy na sugestivnosti filmu představiteli hlavní role Aaronu Taylor-Johnsonovi. „Psal jsem mu roli na tělo, nikdo jiný by to totiž nezahrál. To, co ve filmu provádí se svým tělem, to je neuvěřitelný sportovní výkon,“ říká Eggers. Škoda jen, že diváci asi nebudou mít příliš prostoru tento výkon obdivovat, na to se ho budou nejspíš příliš bát.",
    "durationMin": 120,
    "genres": "Horor",
+   "director": "Robert Eggers",
+   "cast": "Aaron Taylor-Johnson, Willem Dafoe, Lily-Rose Depp, Ralph Ineson",
    "trailerUrl": "https://www.youtube.com/embed/Fu_co1rYgVU"
   },
   {
@@ -486,8 +516,13 @@
    "poster": "https://attendio-library.attendio.online/fe7320a886d8d10b813a5bb1708b431783127033-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/150037",
    "categories": [],
-   "ageRating": "Přístupné od 18 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Vlkodlak+trailer"
+   "description": "Fascinují ho temné mýty, ze kterých tvoří děsivě nádherné filmy. Robert Eggers, režisér s nezaměnitelným stylem, přichází se svou verzí Vlkodlaka. Surovou, syrovou a nezapomenutelnou. Bezejmenná anglická vesnice čtrnáctého století. Všude bahno a beznaděj. A teď také potoky krve. Po okolí se potuluje děsivé monstrum, které hubí vše živé. Děje se tak vždy v době, kdy je měsíc v úplňku. Uprostřed vší té mizérie žije farmář (Aaron Taylor-Johnson) se ženou (Lily-Rose Depp) a třemi dětmi. Už velmi sugestivní úvod filmu odhalí, že právě on je viníkem vší hrůzy. On je ten prokletý, který v sobě čas od času potlačí své lidské já a vymění ho za bestiální živočišnost. Při životě ho drží jen příslib, že ho čekají už jen dva úplňky děsivé proměny a bude volný. Mezitím bude stačit držet se v rozhodnou chvíli dál od svých milovaných a také od lovecké družiny, která je zdejšímu monstru v patách. Aspoň si to myslí. Jenže ten, kdo ho poznamenal cejchem vlkodlaka, nemá ve zvyku hrát fér. Robert Eggers už ve svém celovečerním debutu Čarodějnice předvedl, že dokáže natočit nádherně bezútěšné atmosférické scény, které jsou samy o sobě schopné vyvolat v divákovi noční můry, aniž by obsahovaly něco viditelně strašidelného. Naposledy tím diváky fascinoval v úspěšném hororu Nosferatu, který se natáčel i v Čechách. Ve Vlkodlakovi tenhle tvůrčí postup přivedl k dokonalosti, když natočil „krásně hnusný“ film, jenž na vnímavého diváka lehne jako těžká deka. Sám režisér přiznává velké zásluhy na sugestivnosti filmu představiteli hlavní role Aaronu Taylor-Johnsonovi. „Psal jsem mu roli na tělo, nikdo jiný by to totiž nezahrál. To, co ve filmu provádí se svým tělem, to je neuvěřitelný sportovní výkon,“ říká Eggers. Škoda jen, že diváci asi nebudou mít příliš prostoru tento výkon obdivovat, na to se ho budou nejspíš příliš bát.",
+   "durationMin": 120,
+   "genres": "Horor",
+   "director": "Robert Eggers",
+   "cast": "Aaron Taylor-Johnson, Willem Dafoe, Lily-Rose Depp, Ralph Ineson",
+   "trailerUrl": "https://www.youtube.com/embed/Fu_co1rYgVU",
+   "ageRating": "Přístupné od 18 let"
   },
   {
    "cinema": "drahomira",
@@ -502,6 +537,8 @@
    "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
    "durationMin": 108,
    "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
    "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs"
   },
   {
@@ -514,8 +551,13 @@
    "poster": "https://attendio-library.attendio.online/fe7320a886d8d10b813a5bb1708b431783127033-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/150038",
    "categories": [],
-   "ageRating": "Přístupné od 18 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Vlkodlak+trailer"
+   "description": "Fascinují ho temné mýty, ze kterých tvoří děsivě nádherné filmy. Robert Eggers, režisér s nezaměnitelným stylem, přichází se svou verzí Vlkodlaka. Surovou, syrovou a nezapomenutelnou. Bezejmenná anglická vesnice čtrnáctého století. Všude bahno a beznaděj. A teď také potoky krve. Po okolí se potuluje děsivé monstrum, které hubí vše živé. Děje se tak vždy v době, kdy je měsíc v úplňku. Uprostřed vší té mizérie žije farmář (Aaron Taylor-Johnson) se ženou (Lily-Rose Depp) a třemi dětmi. Už velmi sugestivní úvod filmu odhalí, že právě on je viníkem vší hrůzy. On je ten prokletý, který v sobě čas od času potlačí své lidské já a vymění ho za bestiální živočišnost. Při životě ho drží jen příslib, že ho čekají už jen dva úplňky děsivé proměny a bude volný. Mezitím bude stačit držet se v rozhodnou chvíli dál od svých milovaných a také od lovecké družiny, která je zdejšímu monstru v patách. Aspoň si to myslí. Jenže ten, kdo ho poznamenal cejchem vlkodlaka, nemá ve zvyku hrát fér. Robert Eggers už ve svém celovečerním debutu Čarodějnice předvedl, že dokáže natočit nádherně bezútěšné atmosférické scény, které jsou samy o sobě schopné vyvolat v divákovi noční můry, aniž by obsahovaly něco viditelně strašidelného. Naposledy tím diváky fascinoval v úspěšném hororu Nosferatu, který se natáčel i v Čechách. Ve Vlkodlakovi tenhle tvůrčí postup přivedl k dokonalosti, když natočil „krásně hnusný“ film, jenž na vnímavého diváka lehne jako těžká deka. Sám režisér přiznává velké zásluhy na sugestivnosti filmu představiteli hlavní role Aaronu Taylor-Johnsonovi. „Psal jsem mu roli na tělo, nikdo jiný by to totiž nezahrál. To, co ve filmu provádí se svým tělem, to je neuvěřitelný sportovní výkon,“ říká Eggers. Škoda jen, že diváci asi nebudou mít příliš prostoru tento výkon obdivovat, na to se ho budou nejspíš příliš bát.",
+   "durationMin": 120,
+   "genres": "Horor",
+   "director": "Robert Eggers",
+   "cast": "Aaron Taylor-Johnson, Willem Dafoe, Lily-Rose Depp, Ralph Ineson",
+   "trailerUrl": "https://www.youtube.com/embed/Fu_co1rYgVU",
+   "ageRating": "Přístupné od 18 let"
   },
   {
    "cinema": "drahomira",
@@ -530,6 +572,8 @@
    "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
    "durationMin": 108,
    "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
    "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs"
   },
   {
@@ -542,8 +586,13 @@
    "poster": "https://attendio-library.attendio.online/2f64ffc60d1f1fed9d00894861d02ff2ab2ad6fd-poster-large.png",
    "ticketUrl": "https://shop.entradio.cz/event/150039",
    "categories": [],
-   "ageRating": "Nevhodné pro nezletilé osoby do 15 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+trailer"
+   "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
+   "durationMin": 109,
+   "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
+   "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs",
+   "ageRating": "Nevhodné pro nezletilé osoby do 15 let"
   },
   {
    "cinema": "drahomira",
@@ -558,6 +607,8 @@
    "description": "Fascinují ho temné mýty, ze kterých tvoří děsivě nádherné filmy. Robert Eggers, režisér s nezaměnitelným stylem, přichází se svou verzí Vlkodlaka. Surovou, syrovou a nezapomenutelnou. Bezejmenná anglická vesnice čtrnáctého století. Všude bahno a beznaděj. A teď také potoky krve. Po okolí se potuluje děsivé monstrum, které hubí vše živé. Děje se tak vždy v době, kdy je měsíc v úplňku. Uprostřed vší té mizérie žije farmář (Aaron Taylor-Johnson) se ženou (Lily-Rose Depp) a třemi dětmi. Už velmi sugestivní úvod filmu odhalí, že právě on je viníkem vší hrůzy. On je ten prokletý, který v sobě čas od času potlačí své lidské já a vymění ho za bestiální živočišnost. Při životě ho drží jen příslib, že ho čekají už jen dva úplňky děsivé proměny a bude volný. Mezitím bude stačit držet se v rozhodnou chvíli dál od svých milovaných a také od lovecké družiny, která je zdejšímu monstru v patách. Aspoň si to myslí. Jenže ten, kdo ho poznamenal cejchem vlkodlaka, nemá ve zvyku hrát fér. Robert Eggers už ve svém celovečerním debutu Čarodějnice předvedl, že dokáže natočit nádherně bezútěšné atmosférické scény, které jsou samy o sobě schopné vyvolat v divákovi noční můry, aniž by obsahovaly něco viditelně strašidelného. Naposledy tím diváky fascinoval v úspěšném hororu Nosferatu, který se natáčel i v Čechách. Ve Vlkodlakovi tenhle tvůrčí postup přivedl k dokonalosti, když natočil „krásně hnusný“ film, jenž na vnímavého diváka lehne jako těžká deka. Sám režisér přiznává velké zásluhy na sugestivnosti filmu představiteli hlavní role Aaronu Taylor-Johnsonovi. „Psal jsem mu roli na tělo, nikdo jiný by to totiž nezahrál. To, co ve filmu provádí se svým tělem, to je neuvěřitelný sportovní výkon,“ říká Eggers. Škoda jen, že diváci asi nebudou mít příliš prostoru tento výkon obdivovat, na to se ho budou nejspíš příliš bát.",
    "durationMin": 120,
    "genres": "Horor",
+   "director": "Robert Eggers",
+   "cast": "Aaron Taylor-Johnson, Willem Dafoe, Lily-Rose Depp, Ralph Ineson",
    "trailerUrl": "https://www.youtube.com/embed/Fu_co1rYgVU"
   },
   {
@@ -572,8 +623,13 @@
    "categories": [
     "kulturni"
    ],
-   "ageRating": "Přístupné bez omezení",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Nezkrotn%C3%A9+princezny+trailer"
+   "description": "Když se dvě nebojácné vikingské dívky Ingrid a Hedvig rozhodnou dopravit mladého černého pasažéra zpět do jeho domova v Číně, vydají se na nebezpečnou cestu. Během putování ledovými norskými fjordy, přes Istanbul a po Hedvábné stezce se musí naučit navazovat nečekaná spojenectví a ovládnout starobylé čínské bojové techniky. Ingridin otec, král vikingského klanu, znepokojený o svou dceru, se vydává po jejich stopách – netuše, že jeho zákeřný bratr mezitím spřádá plány na jeho pád. Ingrid a Hedvig si brzy uvědomí, že nebojují jen za záchranu svého přítele, ale také za budoucnost svého lidu.",
+   "durationMin": 90,
+   "genres": "Animovaný, Rodinné, Pro děti",
+   "director": "Harald Zwart",
+   "cast": "Ella Purnell, Rita Ora, Alan Carr, Steve Speirs",
+   "trailerUrl": "https://www.youtube.com/embed/Fhtw-sBIKVc",
+   "ageRating": "Přístupné bez omezení"
   },
   {
    "cinema": "drahomira",
@@ -629,6 +685,8 @@
    "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
    "durationMin": 108,
    "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
    "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs"
   },
   {
@@ -641,8 +699,13 @@
    "poster": "https://attendio-library.attendio.online/2f64ffc60d1f1fed9d00894861d02ff2ab2ad6fd-poster-large.png",
    "ticketUrl": "https://shop.entradio.cz/event/150040",
    "categories": [],
-   "ageRating": "Nevhodné pro nezletilé osoby do 15 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+trailer"
+   "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
+   "durationMin": 109,
+   "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
+   "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs",
+   "ageRating": "Nevhodné pro nezletilé osoby do 15 let"
   },
   {
    "cinema": "cas",
@@ -656,8 +719,13 @@
    "categories": [
     "kulturni"
    ],
-   "ageRating": "Přístupné bez omezení",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Nezkrotn%C3%A9+princezny+trailer"
+   "description": "Když se dvě nebojácné vikingské dívky Ingrid a Hedvig rozhodnou dopravit mladého černého pasažéra zpět do jeho domova v Číně, vydají se na nebezpečnou cestu. Během putování ledovými norskými fjordy, přes Istanbul a po Hedvábné stezce se musí naučit navazovat nečekaná spojenectví a ovládnout starobylé čínské bojové techniky. Ingridin otec, král vikingského klanu, znepokojený o svou dceru, se vydává po jejich stopách – netuše, že jeho zákeřný bratr mezitím spřádá plány na jeho pád. Ingrid a Hedvig si brzy uvědomí, že nebojují jen za záchranu svého přítele, ale také za budoucnost svého lidu.",
+   "durationMin": 90,
+   "genres": "Animovaný, Rodinné, Pro děti",
+   "director": "Harald Zwart",
+   "cast": "Ella Purnell, Rita Ora, Alan Carr, Steve Speirs",
+   "trailerUrl": "https://www.youtube.com/embed/Fhtw-sBIKVc",
+   "ageRating": "Přístupné bez omezení"
   },
   {
    "cinema": "drahomira",
@@ -687,8 +755,13 @@
    "poster": "https://attendio-library.attendio.online/2f64ffc60d1f1fed9d00894861d02ff2ab2ad6fd-poster-large.png",
    "ticketUrl": "https://shop.entradio.cz/event/150042",
    "categories": [],
-   "ageRating": "Nevhodné pro nezletilé osoby do 15 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+trailer"
+   "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
+   "durationMin": 109,
+   "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
+   "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs",
+   "ageRating": "Nevhodné pro nezletilé osoby do 15 let"
   },
   {
    "cinema": "drahomira",
@@ -715,8 +788,13 @@
    "poster": "https://attendio-library.attendio.online/2f64ffc60d1f1fed9d00894861d02ff2ab2ad6fd-poster-large.png",
    "ticketUrl": "https://shop.entradio.cz/event/150041",
    "categories": [],
-   "ageRating": "Nevhodné pro nezletilé osoby do 15 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+trailer"
+   "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
+   "durationMin": 109,
+   "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
+   "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs",
+   "ageRating": "Nevhodné pro nezletilé osoby do 15 let"
   },
   {
    "cinema": "drahomira",
@@ -743,10 +821,15 @@
    "poster": "https://attendio-library.attendio.online/803b87599fe73f4253fbbe3484522b34a5ae5bed-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/150046",
    "categories": [],
+   "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
+   "durationMin": 165,
+   "genres": "Akční, Dobrodružný, Sci-fi",
+   "director": "Anthony Russo, Joe Russo",
+   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
+   "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
    "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
-   "csfdRating": 63,
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Avengers%3A+Doomsday+trailer"
+   "csfdRating": 63
   },
   {
    "cinema": "drahomira",
@@ -773,9 +856,14 @@
    "poster": "https://attendio-library.attendio.online/05e84cfb298cc23b7701bf4721ad24cfa4b43701-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/150047",
    "categories": [],
+   "description": "Duna: Část třetí se odehrává téměř dvě desetiletí poté, co se Paul Atreides ujal vlády nad Impériem. Nyní jako nelítostný císař čelí důsledkům své vlády – do jeho života se vracejí staří spojenci, objevují se nové hrozby a nebezpečí zrady číhá na každém kroku. Pronásledovaný vidinami blížícího se pádu Impéria a návratem své dávno ztracené lásky, se Paul ocitá uprostřed rozsáhlého spiknutí, jehož tajemství je neodmyslitelně spojeno s Chani. Zatímco sílí náznaky povstání a nepřátelé se neúprosně přibližují, musí Paul čelit skutečné ceně moci a rozhodnout o osudu těch, na kterých mu záleží nejvíce. Ve filmu se vrací Timothée Chalamet jako Paul Atreides, Zendaya jako Chani, Jason Momoa, Florence Pugh, Rebecca Ferguson, Isaach de Bankolé, Charlotte Rampling, Anya Taylor-Joy, Robert Pattinson a držitel Oscara Javier Bardem. Režie se opět ujímá Denis Villeneuve, který spolu s Brianem K. Vaughanem napsal scénář podle ikonických románů Franka Herberta. Producenty filmu jsou Oscaroví nominanti Mary Parent, Cale Boyter, Denis Villeneuve a Tanya Lapointe spolu s Joem Caracciolou. Na vzniku filmu se podílel také špičkový tvůrčí tým vedený oscarovým kameramanem Linusem Sandgrenem, oscarovým architektem výpravy Patricem Vermettem, oscarovým střihačem Joem Walkerem, oscarovou nominantkou za kostýmy Jacqueline West, oscarovou nominantkou za casting Francine Maisler a držitelem Oscara, skladatelem Hansem Zimmerem. Duna: Část třetí představuje závěrečnou kapitolu monumentální filmové ságy Denise Villeneuvea inspirované literárním světem Franka Herberta. Film vstoupí do českých kin 17. prosince 2026.",
+   "durationMin": 140,
+   "genres": "Sci-fi, Akční, Dobrodružný, Drama",
+   "director": "Denis Villeneuve",
+   "cast": "Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh, Rebecca Ferguson, Anya Taylor-Joy, Robert Pattinson, Isaach De Bankolé, Charlotte Rampling, Javier Bardem, Josh Brolin",
+   "trailerUrl": "https://www.youtube.com/embed/TpH-Vditvwc",
    "csfdUrl": "https://www.csfd.cz/film/1495986-duna-cast-treti/prehled/",
-   "csfdRating": 81,
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Duna%3A+%C4%8C%C3%A1st+t%C5%99et%C3%AD+trailer"
+   "csfdRating": 81
   },
   {
    "cinema": "drahomira",
@@ -790,6 +878,8 @@
    "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
    "durationMin": 108,
    "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
    "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs"
   },
   {
@@ -802,8 +892,13 @@
    "poster": "https://attendio-library.attendio.online/2f64ffc60d1f1fed9d00894861d02ff2ab2ad6fd-poster-large.png",
    "ticketUrl": "https://shop.entradio.cz/event/150048",
    "categories": [],
-   "ageRating": "Nevhodné pro nezletilé osoby do 15 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+trailer"
+   "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
+   "durationMin": 109,
+   "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
+   "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs",
+   "ageRating": "Nevhodné pro nezletilé osoby do 15 let"
   },
   {
    "cinema": "drahomira",
@@ -830,8 +925,13 @@
    "poster": "https://attendio-library.attendio.online/2f64ffc60d1f1fed9d00894861d02ff2ab2ad6fd-poster-large.png",
    "ticketUrl": "https://shop.entradio.cz/event/150049",
    "categories": [],
-   "ageRating": "Nevhodné pro nezletilé osoby do 15 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+trailer"
+   "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
+   "durationMin": 109,
+   "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
+   "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs",
+   "ageRating": "Nevhodné pro nezletilé osoby do 15 let"
   },
   {
    "cinema": "drahomira",
@@ -861,6 +961,9 @@
     "topky",
     "kulturni"
    ],
+   "description": "BECKHAM – PŘÍMÝ PŘENOS DERNIÉRY ZE STUDIA DVANejvětší bulvární skandál století ožívá na divadelních prknech! A vy můžete být u jeho velkolepého finále. Byla to aféra, která otřásla celou Evropou. Fotbalová ikona David Beckham, údajná milenka a titulní stránky novin plné senzačních odhalení. Co byla pravda a co dokonale připravená mediální hra? Úspěšná divadelní inscenace BECKHAM v režii Petra Zelenky vás zavede do zákulisí britského bulváru, kde se s pravdou obchoduje a skandály mají cenu zlata. V hlavní roli exceluje Jaroslav Plesl jako Max Clifford, legendární a bezohledný mistr mediálních manipulací. Po jeho boku zazáří Bohumil Klepl, Kryštof Hádek a Elizaveta Maximová. Čeká vás strhující příběh plný černého humoru, brilantních dialogů, nečekaných zvratů a mimořádných hereckých výkonů. Po pěti úspěšných letech na scéně Studia DVA přichází poslední představení – a vy ho můžete zažít v přímém přenosu na velkém filmovém plátně hned ve dvou karlovarských kinech! 🎭 BECKHAM – PŘÍMÝ PŘENOS DERNIÉRY 📅 Středa 13. ledna 2027 od 19:00 📍 Kino Drahomíra – Karlovy Vary 📍 Kino ČAS – Karlovy Vary 🎟️ Vstupné: 400 Kč 🎫 Předprodej vstupenek začíná 4. listopadu 2026 v 11:00. Jedno představení. Dvě kina. Poslední opona. Skandál, na který Evropa nezapomněla. Nenechte si ujít jedinečnou divadelní událost! Dvě kina. Jedna filmová rodina.",
+   "durationMin": 140,
+   "genres": "Komedie",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=BECKHAM+%E2%80%93+P%C5%98%C3%8DM%C3%9D+P%C5%98ENOS+DERNI%C3%89RY+ZE+STUDIA+DVA+trailer"
   },
   {
@@ -890,8 +993,13 @@
    "poster": "https://attendio-library.attendio.online/8f38e1ae1ab396e8fa87a5a159ba48c49485ede2-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/150051",
    "categories": [],
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=D%C4%9Bti+krve+a+kost%C3%AD+trailer"
+   "description": "Dobrodružné fantasy Děti krve a kostí je adaptací stejnojmenného knižního fenoménu. Je to příběh o moci kouzel, síle přátelství a nebezpečí plynoucím ze strachu z neznámého. Pod horkým africkým sluncem se kdysi rozléhalo království Orisha, ve kterém vedle sebe v křehké rovnováze žili lidé obyčejní a jedinci obdaření magickou mocí. Rovnováha trvala do chvíle, než se zdejším vládcům podařilo magii zničit tím, že odstranili její nositele. I mladičká Zélie takhle před časem přišla o matku a od té doby se protlouká, jak se dá, pronásledovaná stínem proroctví, že právě ona bude tím, kdo magii do země Orisha vrátí. Shodou náhod se setká s následnicí trůnu, princeznou Amari, která se kvůli krutosti svého otce rozhodla uprchnout z domu, a rozhodne se jí pomoci. Tím na sebe poštve smečku pronásledovatelů, kterou vede princeznin bratr, princ Inan. Pokud má mít Zélie aspoň malou šanci, bude muset co nejdřív probudit magické schopnosti, které v sobě skrývá. Netuší, že společně s nimi se může zrodit síla, která v Orishe nenechá kámen na kameni. Režisérka Gina Prince-Bythewood patří k tvůrcům, kteří při adaptaci ctí knižní předlohu, takže spolupráce na scénáři s její autorkou Tomi Adeyemi probíhala bez komplikací. „Tohle je má čtvrtá adaptace a mám ve zvyku autory plně respektovat. Knížka je pro mě něco jako Bible. V ní jsou ukryté důvody, proč ji lidé mají rádi a já jim je nechci brát necitlivými zásahy,“ vysvětluje režisérka svůj přístup.",
+   "durationMin": 146,
+   "genres": "Fantasy, Dobrodružný",
+   "director": "Gina Prince-Bythewood",
+   "cast": "Idris Elba, Chiwetel Ejiofor, Amandla Stenberg, Cynthia Erivo, Viola Davis, Damson Idris, Lashana Lynch, Thuso Mbedu, Tosin Cole, Zackary Momoh, Richard Mofe-Damijo, Regina King",
+   "trailerUrl": "https://www.youtube.com/embed/YhHeQA3C5j0",
+   "ageRating": "Nevhodné pro nezletilé osoby do 12 let"
   },
   {
    "cinema": "drahomira",
@@ -906,6 +1014,8 @@
    "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
    "durationMin": 108,
    "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
    "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs"
   },
   {
@@ -921,6 +1031,8 @@
    "description": "AVENGERS: DOOMSDAYNejvětší hrdinové. Největší hrozba. A bitva, která může změnit celý Marvel vesmír. Avengers se vracejí – a tentokrát půjde o všechno. Marvel Studios přináší velkolepou filmovou událost Avengers: Doomsday, ve které se střetnou světy, hrdinové i legendy napříč celým Marvel Cinematic Universe. Avengers, Fantastická čtyřka i X-Meni budou muset spojit síly proti nepříteli, jakému dosud nečelili. Na scénu totiž přichází Doctor Doom. A s ním i jeden z největších návratů v historii Marvelu – do MCU se vrací Robert Downey Jr., tentokrát však v úplně nové roli. Režie se znovu ujímají Anthony a Joe Russovi, tvůrci Avengers: Infinity War a Avengers: Endgame. Doomsday přichází. A Marvel už nikdy nebude stejný. ⚡ AVENGERS: DOOMSDAY🎬 v kinech od 16. prosince 2026 Zažijte jednu z nejočekávanějších filmových událostí roku na velkém plátně.",
    "durationMin": 170,
    "genres": "Akční, Dobrodružný, Sci-fi",
+   "director": "Anthony Russo, Joe Russo",
+   "cast": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd, Anthony Mackie, Florence Pugh, Vanessa Kirby, Channing Tatum, Ian McKellen, Tom Hiddleston, Patrick Stewart",
    "trailerUrl": "https://www.youtube.com/embed/gVndBKAeoYM",
    "csfdUrl": "https://www.csfd.cz/film/1219917-avengers-zrod-doctora-dooma/prehled/",
    "csfdRating": 63
@@ -935,8 +1047,13 @@
    "poster": "https://attendio-library.attendio.online/2f64ffc60d1f1fed9d00894861d02ff2ab2ad6fd-poster-large.png",
    "ticketUrl": "https://shop.entradio.cz/event/150050",
    "categories": [],
-   "ageRating": "Nevhodné pro nezletilé osoby do 15 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=Lajna+-+kone%C4%8Dn%C4%9B+film%21+trailer"
+   "description": "Luboš Hrouzek celý život věří v jednoduchá pravidla: bolest se musí přetrénovat, desetiletý obránce má mít půl kila sacharidů denně a ženská má bejt potichu, když se prohraje zápas. A kdyby o tom někdo pochyboval, tak platí hlavní pravidlo: Kdo má zlatou z olympiády, má vždycky pravdu. Jenže svět okolo Hrouzka se mění stejně jako hokej. A mění se pravidla společnosti i hokeje. A Luboš najednou ničemu nerozumí. Má pocit, že ho všichni zradili. Včetně jeho rodiny. Naštěstí je tady vždycky víra, která Luboše navede na správnou cestu. Protože když se led dobře urolbuje, je nakonec všude stejnej. Nebo jak říká Robin Guha: The ice is everybody same.",
+   "durationMin": 109,
+   "genres": "Komedie",
+   "director": "Vladimír Skórka",
+   "cast": "Jiří Langmajer, Hana Vagnerová, Václav Neužil, Michal Suchánek, Michal Isteník, Tomáš Matušinec, Vojtěch Nouzák ml., Henryk Šimek, Karolína Baranová, Tomáš Dastlík, Petr Vančura, Robert  \t\t\t\tMikluš, Ema Businská, Martina Jindrová, Andrea Uhlík Berecková, Jasmína Houf, Karolína Krézlová, Barbora Mlejnková, Jana Kolesárová, Kateřina Janečková, Josef Honzík, Filip Jáša, Josef Láska, Tomáš Matušinec",
+   "trailerUrl": "https://www.youtube.com/embed/xSlefMRlDPs",
+   "ageRating": "Nevhodné pro nezletilé osoby do 15 let"
   },
   {
    "cinema": "cas",
@@ -948,8 +1065,13 @@
    "poster": "https://attendio-library.attendio.online/7192d6d0b7857d900042a93f01d7d8c65664b99b-poster-large.jpg",
    "ticketUrl": "https://shop.entradio.cz/event/150052",
    "categories": [],
-   "ageRating": "Přístupné bez omezení",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=%C5%A0%C5%A4ASTN%C3%9D+NOV%C3%9D+ROK+3+trailer"
+   "description": "Veronika, Hana, Barbi a Marcela se po letech vracejí na místo, kde před dvaceti lety společně oslavily nezapomenutelný Silvestr. Tentokrát je do luxusního hotelu v Bangkoku přivádí rozlučka se svobodou jejich kamarádky Katky. Z rozlučky se svobodou se však stává divoká noc plná absurdních situací, nečekaných odhalení a bláznivých dobrodružství. V hlavních rolích se vracejí Táňa Pauhofová, Zuzana Norisová, Gabriela Marcinková a Antónia Lišková.",
+   "durationMin": 93,
+   "genres": "Komedie, Romantický",
+   "director": "Jakub Kroner",
+   "cast": "Táňa Pauhofová, Zuzana Norisová, Gabriela Marcinková, Antónia Lišková",
+   "trailerUrl": "https://www.youtube.com/embed/sK8YFC7u-Ms",
+   "ageRating": "Přístupné bez omezení"
   },
   {
    "cinema": "cas",
@@ -963,6 +1085,8 @@
    "categories": [
     "kulturni"
    ],
+   "description": "🎤 EVROPA 2 COMEDY TOURNejvětší nálož humoru míří do Karlových Varů!Tři komici, jeden moderátor a večer, při kterém vás smích rozhodně bolet bude! 🔥 Zapomeňte na obyčejný stand-up! Do Kina ČAS v Karlových Varech přijíždí EVROPA 2 COMEDY TOUR – zbrusu nová komediální show plná nekorektního humoru, nečekaných momentů, improvizace a energie, kterou znáte z vysílání Evropy 2! 🎙️ NASTY, ARNY A VOJTAANO! Legendární trojice z Brzdy Evropy 2 opouští rozhlasové studio a vyráží přímo za vámi! A aby toho nebylo málo, na pódiu je doplní oblíbený moderátor PETR ŘÍBAL! Čeká vás pořádně divoká jízda, během které nebude nouze o ostré hlášky, bláznivé historky, spontánní improvizace, stand-up vystoupení ani hudební překvapení! 😂 Co vás čeká? Stand-up, který si rozhodně nebere servítky! Humor a hlášky, které v rádiu jen tak neuslyšíte! Improvizace a nečekané situace! Originální songy a hudební překvapení! Čtyři výrazné osobnosti na jednom pódiu! 📅 Pátek 15. ledna 2027 🕢 Začátek v 19:30 📍 Kino ČAS – Karlovy Vary 🔥 ENERGIE. HUMOR. TLAK. EVROPA 2 NAŽIVO! Tohle nebude jen další komediální večer. Tohle bude pořádná show, při které se budete smát od první do poslední minuty! 🎟️ Nenechte si ujít jednu z nejzábavnějších show, které do Karlových Varů dorazí! EVROPA 2 COMEDY TOUR – rádio, které znáte, humor, který musíte zažít naživo! 👉 Zajistěte si svá místa včas na www.kinocas.eu!",
+   "durationMin": 120,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=EVROPA+2+COMEDY+TOUR+trailer"
   },
   {
@@ -993,6 +1117,8 @@
    "categories": [
     "kulturni"
    ],
+   "description": "IMODIUM & VOJTAANO – ALL INCLUSIVE MODIUM & VOJTAANO – Turné „All Inclusive\" Sobota 23. ledna 2027 od 20:00 | Kino Čas, Karlovy Vary CK IMO uvádí zimní dovolenou, na kterou jen tak nezapomenete! Léto sice skončilo, ale my si tu letní pohodu vzít nenecháme. Proto jsme se rozhodli zabalit kytary, přibrat do party Vojtaana a vyrazit za vámi na turné ALL INCLUSIVE. Přivezeme uvolněný vibe, přesně jako když sedíte s partou u táboráku někde na pláži. Čeká vás večer, který bude stát za to – All Inclusive v našem podání znamená plnou nálož skvělé muziky, dobrého pití a hlavně spoustu srandy a zážitků. Vemte kamarády a přijďte se s námi ohřát! Kufry už máme sbalené a těšíme se na vás. Vstupenky:https://www.smsticket.cz/vstupenky/73683-imodium-vojtaano-all-inclusive-kino-cas-karlovy-vary",
+   "durationMin": 120,
    "ageRating": "Přístupné bez omezení",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=IMODIUM+%26+VOJTAANO+%E2%80%93+ALL+INCLUSIVE+trailer"
   },
@@ -1026,8 +1152,13 @@
    "categories": [
     "kulturni"
    ],
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=TADY+VARY+-+Josephine+trailer"
+   "description": "Poté, co se osmiletá Josephine (Mason Reeves) náhodou stane svědkem zločinu v parku Golden Gate, hledá způsob, jak znovu získat pocit bezpečí, zatímco dospělí ji nedokážou utěšit. Mistrovské psychologické drama režisérky Beth de Araújo ovládlo festival Sundance 2026, kde získalo Hlavní cenu poroty i Cenu diváků. Příběh nahlížený očima osmileté Josephine, která se stane svědkyní brutálního napadení v parku, zkoumá dopady traumatu s mimořádnou empatií a režijní jistotou. V hlavních rolích excelují Gemma Chan a Channing Tatum. Tato předpremiéra je součástí projektu Tady Vary 2026/27 - filmové sezóny s předplatným na 10 festivalových večerů mezi zářím 2026 a červnem 2027. Jednou měsíčně vstoupíte do kina po červeném koberci a užijete si předpremiéru skvělého filmu. Spolu s vámi budou film sledovat diváci v kinech po celé ČR. Speciální atmosféru podpoří úvod přenášený do všech kin. Hlavním partnerem je Skupina ČEZ. Partnerem je Canadian Medical.",
+   "durationMin": 120,
+   "genres": "Drama, Thriller",
+   "director": "Beth de Araújo",
+   "cast": "Mason Reeves, Channing Tatum, Gemma Chan, Philip Ettinger, Syra McCarthy",
+   "trailerUrl": "https://www.youtube.com/embed/mvVSxCV62SU",
+   "ageRating": "Nevhodné pro nezletilé osoby do 12 let"
   },
   {
    "cinema": "cas",
@@ -1041,7 +1172,8 @@
    "categories": [
     "kulturni"
    ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=SVOJOST+%E2%80%93+autorsk%C3%A9+%C4%8Dten%C3%AD+Kate%C5%99iny+Pokorn%C3%A9+trailer"
+   "description": "SVOJOST – autorské čtení Kateřiny Pokorné Poezie, která jde až na dřeň. Bez příkras, bez póz – jen slova, která v sobě nosíme všichni, ale málokdo je dokáže vyslovit nahlas. Kateřina Pokorná aka Svojost si získala srdce diváků v Česko Slovensko má talent, kde si od Leoše Mareše odnesla zlatý buzzer, a jako host vyprodaného turné Marka Ztraceného dokázala, že poezie patří i na velká pódia. Do Kina Čas přiváží večer, na který se nezapomíná. Autorské čtení z nové knihy Znamení, která navazuje na její bestseller Millennials, básně z prvního hudebního EP včetně singlu Millennials – a především svůj nezaměnitelný přednes, ve kterém propojuje vlastní příběh s tématy, která zná celá jedna generace: tlak být úspěšná, svobodná, výkonná i citlivá zároveň, hledání sebe sama a odvahu začít znovu. Svojost mluví o věcech, o kterých se obvykle mlčí. Právě proto její slova na sociálních sítích oslovují statisíce lidí – a naživo, v intimní atmosféře kina, zasáhnou ještě silněji. Přijďte si pro večer plný emocí, ticha mezi verši i momentů, kdy se poznáte v každém druhém řádku. Sobota 6. února 2027 | 19:30 | Kino Čas Karlovy Vary Vstupné: 350 Kč",
+   "trailerUrl": "https://www.youtube.com/embed/ftc-hQzFUYc"
   },
   {
    "cinema": "drahomira",
@@ -1087,6 +1219,9 @@
    "categories": [
     "kulturni"
    ],
+   "description": "VLADIMÍR HRON – NAROZENINOVÁ ONE MAN SHOW Nekorunovaný král českých hudebních imitátorů míří do Kina ČAS v Karlových Varech se svou narozeninovou ONE MAN SHOW! Vladimír Hron během jediného večera provede diváky šesti dekádami hudby, humoru a vzpomínek. Za svou kariéru se potkal se stovkami písní a známých tváří české i světové hudební scény – a právě z nich sestavil devadesátiminutovou hudební kroniku svého života. Čekají vás známé hity, nezaměnitelné imitace, humor i střípky z Vladimírovy vlastní hudební a textové tvorby. A hlavně – žádný playback. Vše zpívá živě a v originálních tóninách. Jeden muž. Desítky hlasů. Šest dekád hudby. A večer, během kterého se bude nejen vzpomínat, ale především zpívat a bavit. 25.2.2027 | 19:30Kino ČAS | Karlovy Vary Vstupné: 300 Kč Přijďte si užít narozeninovou ONE MAN SHOW Vladimíra Hrona naživo!",
+   "durationMin": 90,
+   "genres": "Různé, Parodie, Politický, Tanec, Show, Společenská událost, Párty, Diskotéka",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=VLADIM%C3%8DR+HRON+%E2%80%93+NAROZENINOV%C3%81+ONE+MAN+SHOW+trailer"
   },
   {
@@ -1117,6 +1252,9 @@
    "categories": [
     "kulturni"
    ],
+   "description": "HANKA… je naprosto nezbytné | Vzpomínkový koncert písní Hany Zagorové ❤️ Písně, které známe celý život. Melodie, které stačí slyšet jednou a hned si je začneme zpívat. A hlas Hany Zagorové, který zůstává nezapomenutelný. Ve čtvrtek 25. února 2027 od 20:00 vás zveme do Lidového domu Karlovy Vary na výjimečný vzpomínkový koncert HANKA… je naprosto nezbytné. 🎤 Eva Kleinová🎶 Boom!Band Jiřího Dvořáka Právě Boom!Band doprovázel Hanu Zagorovou od roku 2010 na jejích koncertech. Tentokrát společně s Evou Kleinovou připomene její nejkrásnější a nejoblíbenější písně v aranžích, ve kterých je Hanka sama ráda zpívala. Těšit se můžete na hity jako Studánko stříbrná, Maluj zase obrázky a mnoho dalších písní, které patří k české hudební historii. ❤️ Jeden večer. Jedna výjimečná zpěvačka. A písně, na které se nezapomíná. 📅 25. 2. 2027🕗 20:00📍 Lidový dům Karlovy Vary 🎟️ Vstupenky v předprodeji na SMSticket. https://www.smsticket.cz/vstupenky/74564-hanka-je-naprosto-nezbytne-lidovy-dum-karlovy-vary Koncert vznikl se souhlasem Nadace Hany Zagorové a je Nadací autorizován. Těšíme se na krásný večer plný vzpomínek a písní Hany Zagorové. ❤️ #HanaZagorová #HankaJeNaprostoNezbytné #KarlovyVary #LidovýDům #EvaKleinová #BoomBand #KoncertKarlovyVary #KulturaVary",
+   "durationMin": 80,
+   "genres": "Rodinné, Různé, Tanec, 80. léta, 90. léta, Disko, Pop",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=HANKA...+je+naprosto+nezbytn%C3%A9+-+%28LIDOV%C3%9DD%C5%AEM+KARLOVY+VARY%29+trailer"
   },
   {
@@ -1131,7 +1269,11 @@
    "categories": [
     "kulturni"
    ],
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=TADY+VARY+-+Iron+Boy+trailer"
+   "description": "Vizuálně podmanivý, ručně malovaný animovaný film francouzského režiséra Louise Clichyho přináší citlivý příběh o dospívání, odvaze a hledání vlastního místa ve světě. Na francouzském venkově osmdesátých let vyrůstá jedenáctiletý Christophe, který touží po uznání svého přísného otce. Když se u něj začnou projevovat zdravotní potíže a musí začít nosit železný korzet, jeho dosavadní život se obrátí naruby. Režisér Clichy za film získal Zvláštní cenu poroty v sekci Un Certain Regard v Cannes a hned tři ocenění na festivalu animovaného filmu v Annecy. Tato předpremiéra je součástí projektu Tady Vary 2026/27 - filmové sezóny s předplatným na 10 festivalových večerů mezi zářím 2026 a červnem 2027. Jednou měsíčně vstoupíte do kina po červeném koberci a užijete si předpremiéru skvělého filmu. Spolu s vámi budou film sledovat diváci v kinech po celé ČR. Speciální atmosféru podpoří úvod přenášený do všech kin.",
+   "durationMin": 89,
+   "genres": "Animovaný, Rodinné, Drama",
+   "director": "Louis Clichy",
+   "trailerUrl": "https://www.youtube.com/embed/o8C3_DgvKPw"
   },
   {
    "cinema": "drahomira",
@@ -1163,6 +1305,8 @@
     "topky",
     "kulturni"
    ],
+   "description": "Muzikálový koktejl – namícháme vám to nejlepší z českých a zahraničních muzikálů, hudebních filmů a seriálů. Během večera zazní hity z : Fantom opery, Mamma Mia, Sanitka, Cirkus Humberto, Rebelové, Hříšný tanec a dalších titulů. V PODÁNÍ ZPĚVÁKŮ Z ČESKÉ MUZIKÁLOVÉ SCÉNY! Unikátní koncertní show s prvky divadla a nového cirkusu. Jedinečná show, která vás dlouho nenechá sedět! Délka představení cca 90 minut + přestávka 15 minut. Muzikálový koktejl vás zavede do kouzelných šedesátých let, na řeckou pláž, do světa cirkusu i do svůdného kabaretu.🎭💃 Čeká vás pestrá směs známých melodií a skvělých výkonů a hlavně nezapomenutelný zážitek!",
+   "durationMin": 90,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=Muzik%C3%A1lov%C3%BD+koktejl+trailer"
   },
   {
@@ -1177,6 +1321,9 @@
    "categories": [
     "kulturni"
    ],
+   "description": "Viki nastupuje na pražský úřad práce plná energie a ideálů. Brzy se ale začne ztrácet v záplavě pořadových čísel a lidských příběhů, které se za nimi skrývají. Zatímco si její ostřílené kolegyně dokážou díky vzájemné podpoře a černému humoru udržet potřebný odstup, Viki se čím dál více zaplétá do osudů svých klientů a klientek. Dvojnásobná držitelka Českého lva, dokumentaristka Adéla Komrzý vrhá svou protagonistku do zčásti zinscenovaných situací založených na skutečných případech, aby skrz ně ukázala mrazivou i absurdní realitu světa za přepážkou.",
+   "genres": "Komedie, Drama",
+   "director": "Adéla Komrzý",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=TADY+VARY+-+P%C5%99es+p%C5%99ep%C3%A1%C5%BEky+trailer"
   },
   {
@@ -1191,6 +1338,9 @@
    "categories": [
     "kulturni"
    ],
+   "description": "CHANTAL POULLAIN & TRIO ŠTĚPÁNA MARKOVIČEKouzelný večer francouzských šansonů v Kině ČAS Zažijte neopakovatelný večer plný francouzského šarmu, romantiky, podmanivé hudby a nezaměnitelného humoru. Do Karlových Varů přijíždí výjimečná Chantal Poullain v doprovodu skvělého Tria Štěpána Markoviče. Nechte se přenést do kouzelných pařížských uliček, útulných kaváren a světa, kde hudba vypráví příběhy o lásce, vášni, radosti i životě samotném. Chantal Poullain, charismatická herečka a zpěvačka s nezaměnitelným hlasem a okouzlujícím francouzským přízvukem, vás provede večerem plným emocí, osobních vzpomínek, laskavého humoru a nádherných šansonů. Její osobitý projev dokonale doplní Trio Štěpána Markoviče, jehož hudební mistrovství dodává známým i méně známým melodiím jedinečnou atmosféru, eleganci a hloubku. Tohle není jen koncert. Je to hudební cesta do srdce Francie, kde se snoubí elegance, humor, romantika a opravdové umění. Datum: 22.4.2027 Místo: Kino ČAS, Karlovy VaryVstupenky: www.kinocas.eu Francouzská elegance, výjimečná hudba a nezapomenutelná Chantal Poullain. Večer, který si zamilujete.",
+   "durationMin": 90,
+   "genres": "Šanson",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=CHANTAL+POULLAIN+%26+TRIO+%C5%A0T%C4%9AP%C3%81NA+MARKOVI%C4%8CE+trailer"
   },
   {
@@ -1206,6 +1356,9 @@
     "topky",
     "kulturni"
    ],
+   "description": "💜 DIVOKÉ KOČKY – TRAVESTI SHOW | KARLOVY VARY 💜Divoké kočky míří do Karlových Varů! 🔥Oblíbená ostravská travesti skupina přiveze do Kina ČAS svůj celovečerní program plný humoru, hudby, nadsázky a nádherných kostýmů. ✨ legrační scénky a situační humor🎤 známé hity a pěvecké hvězdy trochu jinak💃 extravagantní kostýmy a proměny😂 a hlavně pořádná dávka smíchu! Čeká vás 150 minut skvělé zábavy včetně přestávky. A na úplný závěr? Divoké kočky odhalí svou pravou tvář. 😍 📅 NEDĚLE 25. 4. 2027⏰ 18:00📍 KINO ČAS | Karlovy Vary",
+   "durationMin": 150,
+   "genres": "Různé, Iluzie, Pro dospělé, Erotický, Folklór, Tanec, Relax",
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=DIVOK%C3%89+KO%C4%8CKY+%E2%80%93+TRAVESTI+SHOW+%7C+KARLOVY+VARY+trailer"
   },
   {
@@ -1220,6 +1373,8 @@
    "categories": [
     "kulturni"
    ],
+   "description": "Jako pohodlný, leč pohříchu nevzrušivý by se dal charakterizovat život dobře situované ženy v domácnosti Mony Friedman (Julianne Moore). Ovšem pouze do okamžiku, kdy divadelní bozi vyslyší její vroucné přání získat roličku v místním komunitním hudebním divadle vedeném svérázným režisérem Jerrym (Paul Giamatti). Ve svém třetím režijním počinu mísí letošní karlovarský host Jesse Eisenberg s obdivuhodnou suverenitou satirickou komedii s umně odstíněným psychologickým dramatem. Svérázná, podmanivá podívaná nabízí láskyplnou, ale i trochu uštěpačnou poctu herecké profesi. Comfortable yet unexciting would be a fair way to characterize the life of well-to-do housewife Mona Friedman (Julianne Moore). That is, however, only until the gods of theater answer her fervent wish to land a small role in a local community musical theater led by eccentric director Jerry (Paul Giamatti). In his third directorial effort, this year's Karlovy Vary guest Jesse Eisenberg blends satirical comedy with a deftly nuanced psychological drama with admirable confidence. This quirky, captivating spectacle offers an affectionate yet gently ironic tribute to the acting profession.",
+   "durationMin": 105,
    "trailerSearchUrl": "https://www.youtube.com/results?search_query=TADY+VARY+-+Debut+trailer"
   },
   {
@@ -1234,8 +1389,13 @@
    "categories": [
     "kulturni"
    ],
-   "ageRating": "Nevhodné pro nezletilé osoby do 12 let",
-   "trailerSearchUrl": "https://www.youtube.com/results?search_query=TADY+VARY+-+M%C3%A1me+jeden+druh%C3%A9ho+trailer"
+   "description": "Legenda britské kinematografie Mike Leigh se vrací s citlivým portrétem rodiny, mezilidských vztahů a každodenní solidarity. V centru příběhu stojí Amy, londýnská sociální pracovnice věnující se dětem v pěstounské péči, její přítelkyně Rosie, která pracuje se seniory, a Amyini stárnoucí rodiče Birdie a Geoff. Leigh s charakteristickou empatií, jemným humorem a pozorovatelským talentem připomíná, že i v nelehkých životních situacích lze nacházet radost, lidskost a naději. Snímek získal Zlatou mušli pro nejlepší film na MFF v San Sebastiánu 2026.",
+   "durationMin": 107,
+   "genres": "Komedie, Drama",
+   "director": "Mike Leigh",
+   "cast": "Kate O'Flynn, Marion Bailey, Paul Jesson, Alice Bailey Johnson, Tilly Vosburgh, Alan Williams, Amanda Lawrence, Sandy Foster",
+   "trailerUrl": "https://www.youtube.com/embed/2Ly1DIXmyuM",
+   "ageRating": "Nevhodné pro nezletilé osoby do 12 let"
   }
  ]
 }
