@@ -37,7 +37,7 @@
   // bez cache (version.json + HEAD na index.html), jestli server nemá
   // novější kopii, a když ano, sama se jednou znovu načte z čerstvé kopie.
   // Pojistka v sessionStorage brání smyčce opakovaného načítání.
-  window.APP_BUILD = "81";
+  window.APP_BUILD = "82";
   (function () {
     var RELOAD_KEY = "kina-reloaded-for";
     var ETAG_KEY = "kina-etag";
@@ -546,6 +546,28 @@
   .loyalty-status-banner.pending{background:rgba(242,176,30,.14); border:1px solid rgba(242,176,30,.55); color:#ffd97a}
   .loyalty-status-banner.blocked{background:rgba(232,17,45,.14); border:1px solid rgba(255,43,71,.45); color:#ffb3bc}
   .loyalty-holder{margin:10px 0 0; color:#d6d8df; font-weight:700}
+  .loyalty-barcode{margin-top:14px; border-top:1px dashed rgba(23,23,28,.35); padding-top:12px}
+  .loyalty-barcode .barcode-box{line-height:0}
+  .loyalty-barcode svg{width:100%; height:auto; display:block}
+  /* FILM PASS – zamčená sekce Kartička před přihlášením (jen pro registrované) */
+  .filmpass-locked{position:relative; overflow:hidden; border-radius:28px; color:#fff; padding:30px 24px; text-align:center;
+    background:linear-gradient(150deg,#26232e 0%,#14141c 55%,#1d1a12 100%); border:1px solid rgba(227,185,62,.35);
+    box-shadow:0 16px 36px rgba(0,0,0,.35)}
+  .filmpass-locked .fp-lock-ic{width:64px; height:64px; margin:0 auto 14px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    color:#e3b93e; background:rgba(227,185,62,.08); border:1.5px solid rgba(227,185,62,.45)}
+  .fp-lock-title{font-family:"Archivo","Manrope",sans-serif; font-size:1.35rem; font-weight:800; margin:0 0 8px}
+  .fp-lock-text{color:#c9c9d2; font-weight:600; line-height:1.55; margin:0 auto 18px; max-width:430px}
+  .fp-lock-text strong{color:#f3d489}
+  .fp-login-form{text-align:left; max-width:430px; margin:0 auto}
+  .fp-login-form label{display:block; font-weight:700; margin:12px 0 6px; color:#e8e8ee}
+  .fp-login-form input{width:100%; box-sizing:border-box; padding:14px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.06); color:#fff; font-size:1rem}
+  .fp-login-form .btn-dark{width:100%; margin-top:18px}
+  .fp-lock-alt{margin:16px 0 0; color:#c9c9d2; font-weight:600}
+  .fp-lock-alt a{color:#f3d489; font-weight:800}
+  .fp-show-link-btn{margin-top:14px}
+  .fp-back-login-btn{margin-bottom:12px}
+  #view-karticka.fp-locked-on .fp-gated{display:none!important}
   .card-connected-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px}
   .btn-disconnect{border:0; background:transparent; color:var(--muted); font-weight:700;
     text-decoration:underline; text-underline-offset:3px; padding:10px 6px; min-height:44px}
@@ -1502,7 +1524,7 @@
       <div class="tabs-inner" role="tablist">
         <button class="tab" type="button" role="tab" data-view="program" aria-selected="true">Program</button>
         <button class="tab" type="button" role="tab" data-view="kalendar" aria-selected="false">Kalendář</button>
-        <button class="tab" type="button" role="tab" data-view="karticka" aria-selected="false">Kartička</button>
+        <button class="tab" type="button" role="tab" data-view="karticka" aria-selected="false">FILM PASS</button>
         <button class="tab" type="button" role="tab" data-view="vlny" aria-selected="false">Agentura VLNY</button>
         <button class="tab" type="button" role="tab" data-view="vouchery" aria-selected="false">Vouchery</button>
         <button class="tab" type="button" role="tab" data-view="souteze" aria-selected="false">Soutěže</button>
@@ -1795,15 +1817,34 @@
   </section>
 
   <!-- ============ VĚRNOSTNÍ KARTIČKA ============ -->
-  <section class="view" id="view-karticka" aria-label="Věrnostní kartička" hidden>
-    <h2 class="section-title">Věrnostní kartička</h2>
-    <p class="section-sub">Jedna pro obě kina · 9 razítek = vstup zdarma</p>
+  <section class="view" id="view-karticka" aria-label="FILM PASS" hidden>
+    <h2 class="section-title">FILM PASS</h2>
+    <p class="section-sub">Jedna karta pro obě kina · 9 razítek = vstup zdarma</p>
 
-    <article class="loyalty-card" aria-label="Věrnostní kartička pro obě kina">
+    <!-- FILM PASS je jen pro registrované: bez přihlášení účtem KINO ACCOUNT
+         (nebo bez dříve propojené kartičky z pokladny) se ukáže jen tato
+         přihlašovací obrazovka – žádná karta, razítka ani kódy. -->
+    <div class="filmpass-locked" id="filmpass-locked" hidden>
+      <div class="fp-lock-ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h3 class="fp-lock-title">FILM PASS je jen pro přihlášené</h3>
+      <p class="fp-lock-text">Kartička s razítky, QR kódem a čárovým kódem se v aplikaci ukáže až po přihlášení vaším účtem <strong>KINO ACCOUNT</strong> – stejným, jako máte na webech kin. Registrace je zdarma.</p>
+      <form class="fp-login-form" id="fp-login-form" novalidate>
+        <label for="fp-login-email">E-mail</label>
+        <input id="fp-login-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="jmeno@email.cz" />
+        <label for="fp-login-password">Heslo</label>
+        <input id="fp-login-password" type="password" autocomplete="current-password" placeholder="Heslo k účtu KINO ACCOUNT" />
+        <p class="card-error" id="fp-login-error" role="alert" hidden></p>
+        <button class="btn-dark" type="submit" id="fp-login-btn">Přihlásit se a zobrazit FILM PASS</button>
+      </form>
+      <p class="fp-lock-alt">Nemáte účet? <a href="https://www.kinodrahomira.cz/registrace" target="_blank" rel="noopener">Zaregistrujte se zdarma</a> – účet platí pro obě kina.</p>
+      <button class="btn-ghost fp-show-link-btn" type="button" id="fp-show-link">Mám propojovací kód z pokladny</button>
+    </div>
+
+    <article class="loyalty-card fp-gated" aria-label="FILM PASS pro obě kina">
       <div class="loyalty-head">
         <div>
-          <h3 class="loyalty-title">Kartička věrného diváka</h3>
-          <p class="loyalty-sub">Sbírejte razítka v obou kinech — dohromady na jedné kartičce.</p>
+          <h3 class="loyalty-title">FILM PASS</h3>
+          <p class="loyalty-sub">Sbírejte razítka v obou kinech — dohromady na jedné kartě.</p>
         </div>
         <div class="voucher-logos">
           <img class="logo-d" src="assets/logo-drahomira.png" alt="Kino Drahomíra — FilmCafé, Galerie" />
@@ -1833,6 +1874,10 @@
         <div class="loyalty-qr" id="loyalty-qr" hidden>
           <div class="qr-box" id="loyalty-qr-box" role="img" aria-label="QR kód s číslem tvé kartičky — ukaž ho na pokladně"></div>
           <p class="loyalty-qr-caption">Ukažte QR kód na pokladně</p>
+          <div class="loyalty-barcode" id="loyalty-barcode" hidden>
+            <div class="barcode-box" id="loyalty-barcode-box" role="img" aria-label="Čárový kód s číslem tvé kartičky"></div>
+            <p class="loyalty-qr-caption">nebo čárový kód (Code 128)</p>
+          </div>
         </div>
         <p class="free-entry-banner" id="free-entry-banner" hidden>Máš vstup na projekci zdarma!</p>
         <p class="offline-note" id="loyalty-offline" hidden>Bez připojení — poslední známý stav.</p>
@@ -1842,16 +1887,16 @@
       </div>
     </article>
 
-    <div class="card-rules">
-      <h3>Jak kartička funguje</h3>
+    <div class="card-rules fp-gated">
+      <h3>Jak FILM PASS funguje</h3>
       <ul>
         <li><span class="rule-dot" aria-hidden="true"></span><span><strong>1 razítko za každou zakoupenou vstupenku.</strong> Za každou vstupenku, kterou si koupíte, dostanete na pokladně jedno razítko.</span></li>
         <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Za 9 razítek vstup zdarma.</strong> Po nasbírání 9 razítek máte vstup na projekci zdarma — v Kině Drahomíra i v Kině Čas.</span></li>
         <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Razítka přidává jen obsluha kina.</strong> Razítko vám dá výhradně obsluha na pokladně — sami si je přidat nemůžete.</span></li>
-        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>Kartičku si založíte přímo v appce.</strong> Stačí jméno a e-mail — kartičku vám pak aktivuje pokladní při prvním naskenování QR kódu v kterémkoli z obou kin.</span></li>
+        <li><span class="rule-dot" aria-hidden="true"></span><span><strong>FILM PASS je jen pro registrované.</strong> Registrace účtu KINO ACCOUNT je zdarma na webech obou kin — po přihlášení v aplikaci se vám tu kartička ukáže a aktivujete si ji jedním klepnutím.</span></li>
       </ul>
     </div>
-    <div class="card-panel" id="card-register-block">
+    <div class="card-panel fp-gated" id="card-register-block" hidden>
       <h3>Založit si kartičku</h3>
       <p class="card-panel-text">Zaregistruj se jen jménem a e-mailem — bez hesla. Kartička se ti hned ukáže s QR kódem a pokladní ti ji aktivuje při prvním naskenování na pokladně kteréhokoli z obou kin.</p>
       <form class="card-register-form" id="card-register-form" novalidate>
@@ -1864,7 +1909,8 @@
       </form>
     </div>
 
-    <div class="card-panel" id="card-link-block">
+    <div class="card-panel fp-gated" id="card-link-block">
+      <button class="btn-ghost fp-back-login-btn" type="button" id="fp-back-login" hidden>← Zpět na přihlášení FILM PASSU</button>
       <h3>Mám kód z pokladny</h3>
       <p class="card-panel-text">Kartičku ti vydá pokladna v Kině Drahomíra nebo v Kině Čas a dá ti k ní propojovací kód — po propojení se ti tu razítka ukážou živě.</p>
       <form class="card-link-form" id="card-link-form">
@@ -1875,7 +1921,7 @@
       </form>
     </div>
 
-    <div class="card-panel" id="card-connected-block" hidden>
+    <div class="card-panel fp-gated" id="card-connected-block" hidden>
       <h3>Moje kartička je propojená</h3>
       <p class="card-panel-text">Stav výše se načítá živě z pokladny. Po přidání razítka na pokladně si ho tu můžeš kdykoli znovu načíst.</p>
       <p class="card-error" id="card-refresh-error" role="alert" hidden></p>
@@ -1885,7 +1931,28 @@
       </div>
     </div>
 
-    <div class="voucher-actions">
+    <div class="card-panel fp-gated" id="filmpass-account-block" hidden>
+      <h3>Můj účet KINO ACCOUNT</h3>
+      <p class="card-panel-text" id="fp-account-info"></p>
+      <p class="card-error" id="fp-account-error" role="alert" hidden></p>
+      <div class="card-connected-actions">
+        <button class="btn-dark" type="button" id="fp-refresh-btn">Obnovit stav kartičky</button>
+        <button class="btn-disconnect" type="button" id="fp-logout-btn">Odhlásit se</button>
+      </div>
+      <p class="card-panel-text">Údaje účtu spravujete na webu v sekci <a href="https://www.kinodrahomira.cz/muj-ucet" target="_blank" rel="noopener">Můj účet</a> – platí pro obě kina.</p>
+    </div>
+
+    <div class="card-panel fp-gated" id="filmpass-activate-block" hidden>
+      <h3>Aktivujte si FILM PASS</h3>
+      <p class="card-panel-text">Jste přihlášeni účtem KINO ACCOUNT, ale kartičku zatím nemáte. Aktivace je zdarma a zabere jedno klepnutí – kartička pak platí v obou kinech a razítka se na ni sčítají dohromady.</p>
+      <p class="card-error" id="fp-activate-error" role="alert" hidden></p>
+      <button class="btn-dark" type="button" id="fp-activate-btn">Aktivovat FILM PASS zdarma</button>
+      <div class="card-connected-actions">
+        <button class="btn-disconnect" type="button" id="fp-logout-btn2">Odhlásit se</button>
+      </div>
+    </div>
+
+    <div class="voucher-actions fp-gated">
       <button class="btn-dark" type="button" data-goto-view="program">Vybrat film a vstupenky</button>
       <button class="btn-ghost" type="button" data-goto-view="kalendar">Otevřít kalendář</button>
     </div>
@@ -1944,7 +2011,7 @@
     <button class="drawer-item" type="button" data-nav="kat-topky" data-category-view="topky" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></svg><span>Naše topky</span></button>
     <button class="drawer-item" type="button" data-nav="kat-senior" data-category-view="senior" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6A4.6 4.6 0 0 1 8.1 5c1.6 0 3 .8 3.9 2a4.9 4.9 0 0 1 3.9-2 4.6 4.6 0 0 1 4.6 4.6c0 3.7-3.5 6.9-8.5 10.9Z"/></svg><span>Bio senior</span></button>
     <button class="drawer-item" type="button" data-nav="kat-kids" data-category-view="kids" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8a5.4 5.4 0 0 1 5.4 5.4c0 3.3-2.8 5.9-5.4 5.9s-5.4-2.6-5.4-5.9A5.4 5.4 0 0 1 12 2.8Z"/><path d="m12 14.1-1.1 2.7h2.2L12 14.1ZM11.4 16.8c-.9 1.3-.9 2.2.4 4.2"/></svg><span>Děti v kině</span></button>
-    <button class="drawer-item" type="button" data-nav="karticka" data-view="karticka" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v5h-4V3Z"/><path d="M12 8c-2.9 0-5 2.1-5 4.7H5.2A2.2 2.2 0 0 0 3 14.9V16h18v-1.1a2.2 2.2 0 0 0-2.2-2.2H17C17 10.1 14.9 8 12 8Z"/><path d="M4 20.5h16"/></svg><span>Kartička</span></button>
+    <button class="drawer-item" type="button" data-nav="karticka" data-view="karticka" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v5h-4V3Z"/><path d="M12 8c-2.9 0-5 2.1-5 4.7H5.2A2.2 2.2 0 0 0 3 14.9V16h18v-1.1a2.2 2.2 0 0 0-2.2-2.2H17C17 10.1 14.9 8 12 8Z"/><path d="M4 20.5h16"/></svg><span>FILM PASS</span></button>
     <button class="drawer-item" type="button" data-nav="souteze" data-view="souteze" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg><span>Soutěže</span></button>
     <button class="drawer-item" type="button" data-nav="vouchery" data-view="vouchery" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V8Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg><span>Vouchery</span></button>
     <button class="drawer-item" type="button" data-nav="vice" data-more aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg><span>Naše kina</span></button>
@@ -1997,7 +2064,7 @@
         </button>
         <button class="more-item" type="button" data-goto-view="karticka">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v5h-4V3Z"/><path d="M12 8c-2.9 0-5 2.1-5 4.7H5.2A2.2 2.2 0 0 0 3 14.9V16h18v-1.1a2.2 2.2 0 0 0-2.2-2.2H17C17 10.1 14.9 8 12 8Z"/><path d="M4 20.5h16"/></svg>
-          <span class="grow">Věrnostní kartička<small>Jedna pro obě kina · 9 razítek = vstup zdarma</small></span>
+          <span class="grow">FILM PASS<small>Jedna karta pro obě kina · 9 razítek = vstup zdarma</small></span>
         </button>
         <button class="more-item" type="button" data-goto-view="vouchery">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 1 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 1 0 0-4V8Z"/><path d="M13 6v2M13 11v2M13 16v2"/></svg>
@@ -4940,6 +5007,7 @@ function renderLoyaltyQr(code){
   } catch (e) {
     wrap.hidden = true; box.innerHTML = "";
   }
+  if (typeof renderLoyaltyBarcode === "function") renderLoyaltyBarcode(text);
 }
 function renderLoyaltyCard(status, offline){
   var grid = document.getElementById("stamp-grid");
@@ -4954,8 +5022,8 @@ function renderLoyaltyCard(status, offline){
     grid.innerHTML = emptyHtml;
     live.hidden = true;
     renderLoyaltyQr("");
-    note.textContent = "Kartičku zatím nemáš založenou — políčka jsou prázdná. Založ si ji níže registrací, nebo si ji propoj kódem z pokladny, a razítka se ti tu ukážou živě.";
-    regBlock.hidden = false;
+    note.textContent = "FILM PASS zatím nemáš aktivovaný — políčka jsou prázdná. Aktivuješ si ho po přihlášení účtem KINO ACCOUNT, nebo ti kartičku vydá pokladna a propojíš si ji kódem. Razítka se ti tu pak ukážou živě.";
+    regBlock.hidden = true;
     linkBlock.hidden = false;
     connBlock.hidden = true;
     return;
@@ -5022,6 +5090,7 @@ function loyaltyShowError(id, msg){
   else { el.textContent = ""; el.hidden = true; }
 }
 function refreshLoyaltyCard(){
+  if (typeof fpAccountActive === "function" && fpAccountActive()){ fpRefresh(); return; }
   var token = loyaltyGetToken();
   if (!token){ renderLoyaltyCard(null, false); return; }
   var cached = loyaltyGetStatus();
@@ -5115,7 +5184,226 @@ function refreshLoyaltyCard(){
   }
 })();
 
+/* ================= FILM PASS – přihlášení KINO ACCOUNT + čárový kód =================
+   Sekce Kartička je uzamčená: bez přihlášení účtem KINO ACCOUNT (nebo bez
+   dříve propojené kartičky z pokladny) se ukáže jen přihlašovací obrazovka
+   #filmpass-locked – žádná karta, razítka ani kódy (CSS třída fp-locked-on).
+   Přihlášení běží přes JSON API webů kin (api/filmpass.php, centrální účet);
+   aplikace dostane aplikační token na 90 dní, heslo se v zařízení NEUKLÁDÁ.
+   Volná registrace kartičky jen jménem a e-mailem je vypnutá (SPEC FILM PASS). */
+var FP_API_URLS = ["https://www.kinodrahomira.cz/api/filmpass.php", "https://www.kinocas.eu/api/filmpass.php"];
+var fpLinkMode = false;
 
+function fpStore(key, val){
+  try {
+    if (val === null || val === undefined) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, typeof val === "string" ? val : JSON.stringify(val));
+  } catch (e) {}
+}
+function fpRead(key){
+  try { return window.localStorage.getItem(key); } catch (e) { return null; }
+}
+function fpReadJson(key){
+  var raw = fpRead(key);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch (e) { return null; }
+}
+function fpAccountToken(){ return fpRead("kinoAccountToken"); }
+function fpAccountActive(){ return !!fpAccountToken(); }
+function fpAccountUser(){ return fpReadJson("kinoAccountUser"); }
+function fpClearAccount(){
+  fpStore("kinoAccountToken", null); fpStore("kinoAccountUser", null); fpStore("kinoAccountCard", null);
+}
+function fpApi(action, payload){
+  payload = payload || {};
+  payload.action = action;
+  function attempt(i){
+    return fetch(FP_API_URLS[i], {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.json().catch(function(){ throw new Error("bad_json"); });
+    }).catch(function(e){
+      if (i + 1 < FP_API_URLS.length) return attempt(i + 1);
+      throw e;
+    });
+  }
+  return attempt(0);
+}
+function fpSetContentPanels(map){
+  Object.keys(map).forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.hidden = !map[id];
+  });
+}
+function fpRenderAccountCard(card){
+  fpStore("kinoAccountCard", card);
+  renderLoyaltyCard(card, false);
+  var user = fpAccountUser();
+  var info = document.getElementById("fp-account-info");
+  if (info && user) info.textContent = "Přihlášeni jako " + (user.name || "") + " (" + (user.email || "") + "). FILM PASS výše je vaše kartička pro obě kina.";
+  loyaltyShowError("fp-account-error", "");
+  fpSetContentPanels({
+    "card-connected-block": false, "card-link-block": false, "card-register-block": false,
+    "filmpass-activate-block": false, "filmpass-account-block": true
+  });
+}
+function fpShowActivate(){
+  renderLoyaltyCard(null, false);
+  loyaltyShowError("fp-activate-error", "");
+  fpSetContentPanels({
+    "card-connected-block": false, "card-link-block": false, "card-register-block": false,
+    "filmpass-account-block": false, "filmpass-activate-block": true
+  });
+}
+function fpRefresh(){
+  var token = fpAccountToken();
+  if (!token){ fpGate(); return; }
+  fpApi("status", { token: token }).then(function(j){
+    if (!j || !j.ok){
+      if (j && j.error === "bad_token"){ fpClearAccount(); fpGate(); return; }
+      loyaltyShowError("fp-account-error", (j && j.message) || "Stav kartičky se teď nepodařilo načíst.");
+      return;
+    }
+    if (j.user) fpStore("kinoAccountUser", j.user);
+    if (j.card) fpRenderAccountCard(j.card);
+    else fpShowActivate();
+  }).catch(function(){
+    loyaltyShowError("fp-account-error", "Nepodařilo se připojit k serveru kin. Zkontrolujte internet – kartička výše je poslední známý stav.");
+  });
+}
+function fpGate(){
+  var section = document.getElementById("view-karticka");
+  var locked = document.getElementById("filmpass-locked");
+  if (!section || !locked) return;
+  var hasAccount = fpAccountActive();
+  var hasLegacy = !!loyaltyGetToken();
+  var isLocked = !hasAccount && !hasLegacy && !fpLinkMode;
+  section.classList.toggle("fp-locked-on", isLocked);
+  locked.hidden = !isLocked;
+  var back = document.getElementById("fp-back-login");
+  if (back) back.hidden = !fpLinkMode;
+  if (hasAccount){
+    var cached = fpReadJson("kinoAccountCard");
+    if (cached) fpRenderAccountCard(cached);
+    fpRefresh();
+  }
+}
+function fpLogout(){
+  var token = fpAccountToken();
+  if (token) fpApi("logout", { token: token }).catch(function(){});
+  fpClearAccount();
+  fpLinkMode = false;
+  fpGate();
+}
+(function initFilmPass(){
+  var form = document.getElementById("fp-login-form");
+  if (form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var email = (document.getElementById("fp-login-email").value || "").trim();
+      var pw = document.getElementById("fp-login-password").value || "";
+      loyaltyShowError("fp-login-error", "");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ loyaltyShowError("fp-login-error", "Neplatný e-mail — zkontrolujte prosím adresu."); return; }
+      if (!pw){ loyaltyShowError("fp-login-error", "Vyplňte prosím heslo k účtu KINO ACCOUNT."); return; }
+      var btn = document.getElementById("fp-login-btn");
+      btn.disabled = true;
+      var orig = btn.textContent;
+      btn.textContent = "Přihlašuji…";
+      fpApi("login", { email: email, password: pw }).then(function(j){
+        btn.disabled = false; btn.textContent = orig;
+        if (!j || !j.ok){ loyaltyShowError("fp-login-error", (j && j.message) || "Přihlášení se nepodařilo. Zkuste to prosím znovu."); return; }
+        fpStore("kinoAccountToken", j.token);
+        if (j.user) fpStore("kinoAccountUser", j.user);
+        document.getElementById("fp-login-password").value = "";
+        fpLinkMode = false;
+        fpGate();
+        if (j.card) fpRenderAccountCard(j.card); else fpShowActivate();
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = orig;
+        loyaltyShowError("fp-login-error", "Nepodařilo se připojit k serveru kin. Zkontrolujte internet a zkuste to znovu.");
+      });
+    });
+  }
+  var showLink = document.getElementById("fp-show-link");
+  if (showLink) showLink.addEventListener("click", function(){
+    fpLinkMode = true;
+    fpGate();
+    renderLoyaltyCard(null, false);
+    fpSetContentPanels({
+      "card-connected-block": false, "filmpass-account-block": false,
+      "filmpass-activate-block": false, "card-register-block": false, "card-link-block": true
+    });
+    var back = document.getElementById("fp-back-login");
+    if (back) back.hidden = false;
+  });
+  var backLogin = document.getElementById("fp-back-login");
+  if (backLogin) backLogin.addEventListener("click", function(){ fpLinkMode = false; fpGate(); });
+  var actBtn = document.getElementById("fp-activate-btn");
+  if (actBtn) actBtn.addEventListener("click", function(){
+    loyaltyShowError("fp-activate-error", "");
+    actBtn.disabled = true;
+    fpApi("activate", { token: fpAccountToken() }).then(function(j){
+      actBtn.disabled = false;
+      if (!j || !j.ok){ loyaltyShowError("fp-activate-error", (j && j.message) || "Aktivace se nepodařila. Zkuste to prosím znovu."); return; }
+      if (j.card) fpRenderAccountCard(j.card);
+      else fpRefresh();
+    }).catch(function(){
+      actBtn.disabled = false;
+      loyaltyShowError("fp-activate-error", "Nepodařilo se připojit k serveru kin. Zkontrolujte internet a zkuste to znovu.");
+    });
+  });
+  var refBtn = document.getElementById("fp-refresh-btn");
+  if (refBtn) refBtn.addEventListener("click", function(){ fpRefresh(); });
+  ["fp-logout-btn", "fp-logout-btn2"].forEach(function(id){
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", function(){ fpLogout(); });
+  });
+  fpGate();
+})();
+
+/* ---------- Čárový kód Code 128 (sada B) z čísla karty ----------
+   Kanonická podoba = kód bez pomlček (KV7F3K9Q2A). Tabulka šířek dle
+   ISO/IEC 15417, kontrolní součet modulo 103 – stejný generátor jako
+   na webech kin (assets/js/code128.js). */
+var FP_CODE128_PATTERNS = (
+  "212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 " +
+  "221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 " +
+  "221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 " +
+  "212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 " +
+  "231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 " +
+  "231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 " +
+  "314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 " +
+  "112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 " +
+  "111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 " +
+  "214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 " +
+  "114131 311141 411131 211412 211214 211232 2331112"
+).split(" ");
+function renderLoyaltyBarcode(code){
+  var wrap = document.getElementById("loyalty-barcode");
+  var box = document.getElementById("loyalty-barcode-box");
+  if (!wrap || !box) return;
+  var text = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!text){ wrap.hidden = true; box.innerHTML = ""; return; }
+  var values = [104], i, j;
+  for (i = 0; i < text.length; i++) values.push(text.charCodeAt(i) - 32);
+  var sum = 0;
+  for (j = 0; j < values.length; j++) sum += values[j] * (j === 0 ? 1 : j);
+  values.push(sum % 103, 106);
+  var module = 2, height = 52, quiet = 10, x = quiet * module, bars = "";
+  values.forEach(function(v){
+    var p = FP_CODE128_PATTERNS[v];
+    for (var k = 0; k < p.length; k++){
+      var w = Number(p.charAt(k)) * module;
+      if (k % 2 === 0) bars += '<rect x="' + x + '" y="0" width="' + w + '" height="' + height + '" fill="#17171d"/>';
+      x += w;
+    }
+  });
+  var total = x + quiet * module;
+  box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + " " + height + '" width="' + total + '" height="' + height + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="100%" height="100%" fill="#ffffff"/>' + bars + "</svg>";
+  wrap.hidden = false;
+}
 
 /* ================= Start ================= */
 applyLanguage(APP_LANG, true);
