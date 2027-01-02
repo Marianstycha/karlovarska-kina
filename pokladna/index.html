@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12121a">
+<title>FILM PASS Pokladna · Kino Drahomíra &amp; Kino Čas</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FP Pokladna">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f; --panel:#17171f; --panel2:#1e1e28;
+    --ink:#f5f1e6; --ink-dim:#b9b4a4; --ink-faint:#8a8578;
+    --gold:#e3b93e; --gold2:#f4d675; --gold-deep:#9a7b1c;
+    --red:#e03131; --red-dark:#b91f1f; --green:#2fbf71; --green-deep:#1d9e57;
+    --line:rgba(227,185,62,.25); --line-soft:rgba(255,255,255,.1);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.5;
+    background-image:radial-gradient(900px 420px at 85% -10%,rgba(227,185,62,.13),transparent 60%),radial-gradient(700px 380px at 0% 110%,rgba(224,49,49,.1),transparent 60%)}
+  h1,h2,.display{font-family:"Oswald",sans-serif;text-transform:uppercase;margin:0}
+  button,input{font-family:inherit}
+  [hidden]{display:none!important}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+  header.top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line-soft);background:rgba(18,18,26,.85);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+  header.top .logos{display:flex;gap:8px}
+  header.top .logo-box{background:#fff;border-radius:9px;padding:5px 9px;display:flex;align-items:center}
+  header.top .logo-box img{height:24px;width:auto;display:block}
+  header.top .t{font-family:"Oswald",sans-serif;text-transform:uppercase;font-size:17px;letter-spacing:.04em;line-height:1.15}
+  header.top .t span{display:block;font-family:"Barlow",sans-serif;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--ink-faint)}
+  header.top .who{margin-left:auto;text-align:right;font-size:13.5px;color:var(--ink-dim)}
+  header.top .who b{color:var(--ink);display:block;font-size:14.5px}
+  .live-dot{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#7deea9;font-size:12.5px}
+  .live-dot i{width:8px;height:8px;border-radius:50%;background:var(--green);display:block}
+  .card{background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  .card h2{font-size:21px;margin-bottom:10px}
+  label{display:block;font-weight:700;margin:12px 0 6px}
+  input[type=email],input[type=password],input[type=text]{width:100%;padding:15px 16px;border-radius:12px;border:1.5px solid var(--line-soft);background:#0c0c10;color:#fff;font-size:17px}
+  input.code{text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:19px}
+  .btn{appearance:none;border:0;cursor:pointer;font-weight:800;font-size:16px;border-radius:13px;padding:14px 20px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none}
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#221a04}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-red{background:linear-gradient(180deg,#f05252,var(--red));color:#fff}
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.55;cursor:wait}
+  .msg{border-radius:13px;padding:12px 15px;margin-top:14px;font-weight:600}
+  .msg.err{background:rgba(224,49,49,.14);border:1px solid rgba(224,49,49,.5);color:#ffb3bc}
+  .msg.ok{background:rgba(47,191,113,.13);border:1px solid rgba(47,191,113,.5);color:#8df0b6}
+  .msg.warn{background:rgba(242,176,30,.13);border:1px solid rgba(242,176,30,.5);color:#ffd97a}
+  .msg.info{background:rgba(255,255,255,.06);border:1px solid var(--line-soft);color:var(--ink-dim)}
+  .cinema-bar{display:flex;align-items:center;gap:10px;margin-top:16px}
+  .cinema-bar .cap{font-family:"Oswald",sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.08em;color:var(--ink-faint);flex:0 0 auto}
+  .cinema-switch{display:flex;gap:8px;flex:1}
+  .cinema-switch button{flex:1;padding:12px 6px;font-size:15.5px;font-weight:800;border-radius:12px;border:2px solid var(--line-soft);background:var(--panel2);color:var(--ink-dim);cursor:pointer;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+  .cinema-switch button.on{border-color:var(--gold);background:rgba(227,185,62,.13);color:var(--gold2)}
+  .scanbox{border:2.5px dashed var(--line);border-radius:18px;padding:20px 16px;text-align:center;background:var(--panel2)}
+  .scanbox p{margin:0 0 14px;font-weight:600}
+  .scanbox p small{display:block;color:var(--ink-faint);font-weight:500;margin-top:3px}
+  .big-stamp{width:100%;margin-top:16px;font-size:24px;padding:24px;border-radius:16px;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+  .cust{display:flex;gap:14px;align-items:center;background:var(--panel2);border:1px solid var(--line-soft);border-radius:16px;padding:14px}
+  .cust .avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#141005;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex:0 0 auto}
+  .cust .nm{font-weight:800;font-size:20px;line-height:1.2}
+  .cust .meta{font-size:13.5px;color:var(--ink-dim)}
+  .cust .count{margin-left:auto;text-align:right}
+  .cust .count b{font-family:"Oswald",sans-serif;font-size:34px;color:var(--gold);line-height:1;display:block}
+  .cust .count span{font-size:11.5px;color:var(--ink-faint);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;padding:3px 9px;border-radius:999px;text-transform:uppercase}
+  .badge-active{background:rgba(47,191,113,.18);color:#8df0b6}
+  .badge-pending{background:rgba(242,176,30,.18);color:#ffd97a}
+  .badge-off{background:rgba(224,49,49,.2);color:#ffb3bc}
+  .badge-test{background:rgba(255,255,255,.14);color:#fff}
+  .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+  @media(min-width:480px){.stamps{grid-template-columns:repeat(10,1fr)}}
+  .stamp{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(227,185,62,.45);display:flex;align-items:center;justify-content:center;color:#8f8875;font-family:"Oswald",sans-serif;font-size:15px;background:rgba(255,255,255,.03)}
+  .stamp.filled{border:2px solid var(--gold);background:radial-gradient(circle at 35% 30%,#f7dd8a,var(--gold) 60%,var(--gold-deep));color:#221a04;transform:rotate(-8deg)}
+  .stamp.reward{border-color:var(--red)}
+  .stamp.reward.filled{background:radial-gradient(circle at 35% 30%,#ff8a8a,var(--red) 60%,var(--red-dark));color:#fff;border-color:#ffb3b3}
+  .stamps-cap{margin:8px 0 0;font-size:13px;color:var(--ink-faint);text-align:right}
+  .free-band{margin-top:16px;border-radius:16px;padding:18px 16px;text-align:center;background:linear-gradient(135deg,#f05252,var(--red) 55%,var(--red-dark));color:#fff;box-shadow:0 14px 30px rgba(224,49,49,.35)}
+  .free-band .fb-t{font-family:"Oswald",sans-serif;text-transform:uppercase;font-size:27px;letter-spacing:.03em;line-height:1.15}
+  .free-band .fb-s{font-weight:600;font-size:15px;opacity:.92;margin-top:2px}
+  .success-panel{background:linear-gradient(165deg,#3ed287,var(--green) 45%,var(--green-deep));border:1px solid rgba(255,255,255,.25);color:#052a13;text-align:center;padding:28px 20px}
+  .success-panel .check{width:92px;height:92px;margin:2px auto 10px;border-radius:50%;background:#fff;color:var(--green-deep);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+  .success-panel h2{font-size:29px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .success-panel .who-line{font-weight:700;font-size:18px;margin-top:4px}
+  .success-panel .big-count{font-family:"Oswald",sans-serif;font-size:64px;line-height:1.05;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.25)}
+  .success-panel .big-count span{display:block;font-size:15px;font-family:"Barlow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;text-shadow:none}
+  .success-panel .free-note{font-weight:800;font-size:18px;color:#fff;margin-top:6px}
+  .btn-next{background:#fff;color:var(--green-deep);font-size:21px;padding:20px;border-radius:16px;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin-top:18px;box-shadow:0 10px 22px rgba(0,0,0,.22)}
+  .storno-link{display:inline-block;margin-top:16px;background:none;border:0;color:rgba(5,42,19,.75);font-size:14px;font-weight:700;cursor:pointer;text-decoration:underline;padding:6px}
+  .back-link{display:inline-block;margin-top:14px;background:none;border:0;color:var(--ink-faint);font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:underline;padding:6px}
+  .day-total{text-align:center;padding:6px 0 2px}
+  .day-total b{font-family:"Oswald",sans-serif;font-size:46px;color:var(--gold);line-height:1;display:block}
+  .day-total span{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13.5px;color:var(--ink-dim)}
+  .log ul{list-style:none;margin:10px 0 0;padding:0}
+  .log li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line-soft);font-size:15.5px;align-items:baseline}
+  .log li .time{color:var(--ink-faint);white-space:nowrap;font-size:13.5px}
+  .log li .storned{text-decoration:line-through;color:#ff8296}
+  .log li .sub{display:block;font-size:13px;color:var(--ink-faint)}
+  .scan-overlay{position:fixed;inset:0;background:rgba(5,5,8,.94);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+  .scan-overlay video{width:min(92vw,430px);border-radius:18px;border:3px solid var(--gold)}
+  .scan-overlay p{font-weight:700;margin:16px 0}
+  .small{font-size:14px;color:var(--ink-faint)}
+  .logout-link{background:none;border:0;color:var(--ink-faint);font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logos">
+    <span class="logo-box"><img src="https://marianstycha.github.io/karlovarska-kina/assets/logo-drahomira.png" alt="Kino Drahomíra"></span>
+    <span class="logo-box"><img src="https://marianstycha.github.io/karlovarska-kina/assets/logo-cas.png" alt="Kino Čas"></span>
+  </div>
+  <div class="t">FILM PASS – pokladna<span>razítka pro obě kina</span></div>
+  <div class="who" id="whoBox" hidden><b id="whoName"></b><span class="live-dot"><i></i>Online</span> · <button class="logout-link" id="btnLogout" type="button">Odhlásit</button></div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ PŘIHLÁŠENÍ OBSLUHY ============ -->
+  <section class="card" id="authScreen">
+    <h2>Přihlášení obsluhy</h2>
+    <p class="small">Přihlaste se svým účtem obsluhy (stejný jako do pokladní správy). Účet vám musí aktivovat správce – bez aktivního účtu backend razítka odmítne. Registrace nového účtu obsluhy probíhá v plné pokladní správě.</p>
+    <form id="loginForm">
+      <label for="loginEmail">E-mail</label>
+      <input type="email" id="loginEmail" autocomplete="username" required>
+      <label for="loginPass">Heslo</label>
+      <input type="password" id="loginPass" autocomplete="current-password" required>
+      <div id="authMsg"></div>
+      <button class="btn btn-gold" type="submit" style="margin-top:16px">Přihlásit se</button>
+    </form>
+  </section>
+
+  <!-- ============ APLIKACE ============ -->
+  <div id="appScreen" hidden>
+    <!-- Kompaktní přepínač kina nad skenováním -->
+    <div class="cinema-bar">
+      <span class="cap">Kino</span>
+      <div class="cinema-switch" id="cinemaSeg">
+        <button type="button" data-cinema="drahomira">Kino Drahomíra</button>
+        <button type="button" data-cinema="cas">Kino Čas</button>
+      </div>
+    </div>
+    <div id="appMsg"></div>
+
+    <!-- Skenování -->
+    <section class="card" id="scanCard">
+      <div class="scanbox">
+        <p>QR kód nebo čárový kód z aplikace či webu zákazníka<small>Kamerou, čtečkou čárových kódů, nebo kód opište ručně níže.</small></p>
+        <button class="btn btn-gold" id="btnScan" type="button" style="font-size:19px;padding:18px">📷 NASKENOVAT KARTU</button>
+      </div>
+      <label for="cardInput">Kód karty ručně</label>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="cardInput" class="code" placeholder="KV-XXXX-XXXX" autocomplete="off" style="flex:1">
+        <button class="btn btn-ghost" id="btnFind" type="button" style="width:auto;padding:14px 20px">Načíst</button>
+      </div>
+      <div id="scanMsg"></div>
+    </section>
+
+    <!-- Karta zákazníka -->
+    <section class="card" id="cardPanel" hidden>
+      <div class="cust">
+        <div class="avatar" id="custAvatar">?</div>
+        <div>
+          <div class="nm" id="custName">—</div>
+          <div class="meta" id="custMeta">—</div>
+          <div id="custBadges" style="margin-top:5px"></div>
+        </div>
+        <div class="count"><b id="custCount">0</b><span>razítek z 9</span></div>
+      </div>
+      <div class="stamps" id="custStamps"></div>
+      <p class="stamps-cap">10. pole = vstup zdarma</p>
+      <div id="activateBox"></div>
+      <div id="stampZone">
+        <button class="btn btn-gold big-stamp" id="btnAdd" type="button">Přidat razítko +1</button>
+        <div class="free-band" id="freeBand" hidden>
+          <div class="fb-t">🎉 Vstup zdarma</div>
+          <div class="fb-s">Zákazník nasbíral 9 razítek – tato návštěva je zdarma.</div>
+          <button class="btn btn-red" id="btnRedeem" type="button" style="margin-top:14px;font-size:19px;padding:17px">Uplatnit vstup zdarma</button>
+        </div>
+        <div><button class="back-link" id="btnBack" type="button">← Zpět na skenování</button></div>
+      </div>
+      <div id="stampMsg"></div>
+    </section>
+
+    <!-- Potvrzení (celá zelená) -->
+    <section class="card success-panel" id="successPanel" hidden>
+      <div class="check">✓</div>
+      <h2 id="successTitle">Razítko přidáno</h2>
+      <p class="who-line" id="successText"></p>
+      <div class="big-count" id="successCount"></div>
+      <p class="free-note" id="successFree" hidden>Příští návštěva je ZDARMA 🎉</p>
+      <button class="btn btn-next" id="btnNext" type="button">Další zákazník</button>
+      <div><button class="storno-link" id="btnStornoLast" type="button">↩ Stornovat toto razítko</button></div>
+      <div id="successMsg"></div>
+    </section>
+
+    <!-- Denní přehled (jen vlastní pohyby) -->
+    <section class="card log">
+      <div class="day-total"><b id="dayCount">–</b><span>razítek jste dnes přidali</span></div>
+      <ul id="dayLog"><li><span class="small">Načítám…</span></li></ul>
+      <button class="btn btn-ghost" id="btnRefreshDay" type="button" style="margin-top:12px">Obnovit přehled</button>
+    </section>
+  </div>
+
+  <button class="btn btn-ghost" id="btnInstall" type="button" hidden style="margin-top:18px">📲 Nainstalovat aplikaci na plochu</button>
+
+  <p class="small" style="text-align:center;margin-top:18px">FILM PASS · Kino Drahomíra &amp; Kino Čas · razítka přidává jen přihlášená obsluha · storno se zapisuje s důvodem a autorem, nic se nemaže · plná agenda (vouchery, opravy, správa účtů) je v pokladní správě.</p>
+</main>
+
+<!-- Skenování kamerou -->
+<div class="scan-overlay" id="scanOverlay" hidden>
+  <video id="scanVideo" playsinline muted></video>
+  <canvas id="scanCanvas" hidden></canvas>
+  <p id="scanOverlayMsg">Kamera se spouští…</p>
+  <button class="btn btn-ghost" id="btnStopScan" type="button" style="width:auto;padding:14px 26px">Zrušit skenování</button>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+"use strict";
+/* ============ Supabase mini-klient (stejný princip jako pokladní správa) ============ */
+const CFG = window.KINO_CONFIG || {};
+const SB = CFG.SUPABASE_URL, ANON = CFG.SUPABASE_ANON_KEY;
+const LS_KEY = "kino_filmpass_staff_v1";
+let session = null;
+try { session = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { session = null; }
+let me = null;
+let cinema = localStorage.getItem("kino_filmpass_cinema") || "drahomira";
+let currentCard = null;
+let lastAddedCardId = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cinemaName = s => s === "cas" ? "Kino Čas" : "Kino Drahomíra";
+const fmtT = iso => iso ? new Date(iso).toLocaleTimeString("cs-CZ", {hour:"2-digit", minute:"2-digit"}) : "";
+function msg(el, kind, text){ el.innerHTML = text ? `<div class="msg ${kind}">${text}</div>` : ""; }
+function saveSession(){ if (session) localStorage.setItem(LS_KEY, JSON.stringify(session)); else localStorage.removeItem(LS_KEY); }
+
+async function sbFetch(path, opts = {}){
+  const headers = Object.assign({"apikey": ANON, "Content-Type": "application/json"}, opts.headers || {});
+  headers["Authorization"] = "Bearer " + (session && session.access_token ? session.access_token : ANON);
+  let res = await fetch(SB + path, Object.assign({}, opts, {headers}));
+  if (res.status === 401 && session && session.refresh_token && !opts._retry){
+    if (await refreshSession()) return sbFetch(path, Object.assign({}, opts, {_retry: true}));
+  }
+  return res;
+}
+async function parseErr(res){
+  let t = ""; try { t = await res.text(); } catch (e) {}
+  try { const j = JSON.parse(t); return j.message || j.error_description || j.error || t; } catch (e) { return t || ("Chyba " + res.status); }
+}
+async function rpc(name, args){
+  const res = await sbFetch("/rest/v1/rpc/" + name, {method: "POST", body: JSON.stringify(args || {})});
+  if (!res.ok) throw new Error(await parseErr(res));
+  const t = await res.text(); return t ? JSON.parse(t) : null;
+}
+async function restGet(path){
+  const res = await sbFetch("/rest/v1/" + path);
+  if (!res.ok) throw new Error(await parseErr(res));
+  return res.json();
+}
+async function authCall(path, body){
+  const res = await fetch(SB + "/auth/v1/" + path, {method: "POST",
+    headers: {"apikey": ANON, "Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error_description || data.message || data.msg || data.error || ("Chyba " + res.status));
+  return data;
+}
+function setSessionFromAuth(data){
+  const AT = "access" + "_token", RT = "refresh" + "_token";
+  if (!data || !data[AT]) return false;
+  session = {};
+  session[AT] = data[AT];
+  session[RT] = data[RT];
+  session.expires_at = Date.now() + (data.expires_in || 3600) * 1000;
+  session.user = data.user;
+  saveSession(); return true;
+}
+async function refreshSession(){
+  const RT = "refresh" + "_token";
+  try {
+    const body = {};
+    body[RT] = session[RT];
+    const data = await authCall("token?grant_type=refresh_token", body);
+    return setSessionFromAuth(data);
+  } catch (e) { session = null; saveSession(); return false; }
+}
+async function loadMe(){
+  if (!session) return null;
+  const uid = session.user && session.user.id;
+  const profs = await restGet("profiles?select=id,email,display_name,active,created_at&id=eq." + uid);
+  if (!profs.length) return null;
+  const roles = await restGet("user_roles?select=role&user_id=eq." + uid);
+  return {profile: profs[0], role: roles.length ? roles[0].role : "cashier"};
+}
+
+/* ============ Obrazovky ============ */
+function focusCode(){ const i = $("cardInput"); if (i) setTimeout(() => i.focus(), 60); }
+function showAuth(){ $("authScreen").hidden = false; $("appScreen").hidden = true; $("whoBox").hidden = true; }
+function showApp(){
+  $("authScreen").hidden = true; $("appScreen").hidden = false; $("whoBox").hidden = false;
+  $("whoName").textContent = (me.profile.display_name || me.profile.email) + (me.role === "admin" ? " · správce" : " · pokladní");
+  if (!me.profile.active) msg($("appMsg"), "warn", "<strong>Účet zatím není aktivní.</strong> Správce (Marian) vás musí aktivovat v pokladní správě. Do té doby backend razítka odmítne.");
+  syncCinemaSeg();
+  loadDayLog();
+  focusCode();
+}
+function syncCinemaSeg(){
+  document.querySelectorAll("#cinemaSeg button").forEach(b => b.classList.toggle("on", b.dataset.cinema === cinema));
+}
+$("cinemaSeg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  cinema = b.dataset.cinema; localStorage.setItem("kino_filmpass_cinema", cinema);
+  syncCinemaSeg();
+  msg($("appMsg"), "info", "Pracujete v kině: <strong>" + cinemaName(cinema) + "</strong>");
+});
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  msg($("authMsg"), "", "");
+  try {
+    const data = await authCall("token?grant_type=password", {email: $("loginEmail").value.trim(), password: $('loginPass').value});
+    if (!setSessionFromAuth(data)) throw new Error("Přihlášení se nepodařilo.");
+    me = await loadMe();
+    if (!me){ session = null; saveSession(); throw new Error("Účet obsluhy nebyl nalezen. Zaregistrujte se prosím v pokladní správě a počkejte na aktivaci správcem."); }
+    showApp();
+  } catch (err) { msg($("authMsg"), "err", esc(err.message)); }
+});
+$("btnLogout").addEventListener("click", async () => {
+  try { await sbFetch("/auth/v1/logout", {method: "POST"}); } catch (e) {}
+  session = null; me = null; currentCard = null; saveSession(); location.reload();
+});
+
+/* ============ Karta zákazníka ============ */
+function normalizeCode(raw){
+  let v = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+  const bare = v.replace(/[^A-Z0-9]/g, "");
+  if (/^KV[A-Z0-9]{8}$/.test(bare)) return "KV-" + bare.slice(2, 6) + "-" + bare.slice(6, 10);
+  return v;
+}
+function renderCard(card){
+  currentCard = card;
+  $("scanCard").hidden = true;
+  $("successPanel").hidden = true;
+  $("cardPanel").hidden = false;
+  const name = card.holder_name || "— bez jména —";
+  $("custAvatar").textContent = name.replace("— ", "").split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase() || "?";
+  $("custName").textContent = name;
+  $("custMeta").textContent = "Karta " + card.short_code + (card.holder_email ? " · " + card.holder_email : "");
+  const isPending = card.status === "pending";
+  const isBlocked = card.status === "blocked";
+  const isFull = !isPending && !isBlocked && card.stamps >= 9;
+  $("custBadges").innerHTML =
+    (card.is_test ? '<span class="badge badge-test">Testovací</span> ' : "") +
+    (isBlocked ? '<span class="badge badge-off">Zablokovaná</span>'
+      : isPending ? '<span class="badge badge-pending">Čeká na aktivaci</span>'
+      : '<span class="badge badge-active">Aktivní</span>');
+  $("custCount").textContent = card.stamps;
+  let s = "";
+  for (let i = 0; i < 9; i++) s += `<div class="stamp ${i < card.stamps ? "filled" : ""}">${i < card.stamps ? "★" : (i + 1)}</div>`;
+  s += `<div class="stamp reward ${card.stamps >= 9 ? "filled" : ""}">★</div>`;
+  $("custStamps").innerHTML = s;
+  const ab = $("activateBox");
+  if (isPending){
+    ab.innerHTML = '<div class="msg warn"><strong>Kartička čeká na aktivaci.</strong> Aktivujte ji tlačítkem níže — teprve potom jí půjdou přidávat razítka.</div>' +
+      '<button class="btn btn-gold" id="btnActivate" type="button" style="margin-top:12px;font-size:18px;padding:17px">✅ Aktivovat kartičku</button><div id="activateMsg"></div>';
+    $("btnActivate").addEventListener("click", async () => {
+      const b = $("btnActivate"); b.disabled = true;
+      try {
+        const r = await rpc("activate_loyalty_card", {p_card_id: card.id, p_cinema: cinema});
+        const fresh = (r && r.short_code) ? r : await rpc("find_loyalty_card", {p_input: card.short_code});
+        if (fresh) renderCard(fresh);
+        msg($("stampMsg"), "ok", "Kartička byla aktivována.");
+      } catch (e) { msg($("activateMsg"), "err", esc(e.message)); b.disabled = false; }
+    });
+  } else ab.innerHTML = "";
+  if (isBlocked) ab.innerHTML = '<div class="msg err"><strong>Kartička je zablokovaná.</strong> Razítka nelze přidávat — obraťte se na správce.</div>';
+  // Při 9 razítkách se tlačítko razítka NEukazuje – jen pás VSTUP ZDARMA.
+  $("btnAdd").hidden = isPending || isBlocked || isFull;
+  $("freeBand").hidden = !isFull;
+  msg($("stampMsg"), "", "");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+async function findCard(rawInput){
+  const input = normalizeCode(rawInput);
+  if (!input){ msg($("scanMsg"), "err", "Zadejte nebo naskenujte kód karty."); return; }
+  msg($("scanMsg"), "", "");
+  try {
+    const card = await rpc("find_loyalty_card", {p_input: input});
+    if (!card){ msg($("scanMsg"), "err", "Kartička s kódem „" + esc(input) + "“ nebyla nalezena. Zkontrolujte kód a zkuste to znovu."); return; }
+    renderCard(card);
+    if (card.status === "pending") msg($("stampMsg"), "warn", "Kartička čeká na aktivaci — aktivujte ji tlačítkem výše.");
+  } catch (e) { msg($("scanMsg"), "err", esc(e.message)); }
+}
+$("btnFind").addEventListener("click", () => findCard($("cardInput").value));
+$("cardInput").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); findCard($("cardInput").value); } });
+$("btnBack").addEventListener("click", () => {
+  currentCard = null;
+  $("cardPanel").hidden = true; $("scanCard").hidden = false;
+  $("cardInput").value = ""; msg($("scanMsg"), "", "");
+  focusCode();
+});
+
+/* ============ Přidání razítka (vždy jen +1) a vstup zdarma ============ */
+function showSuccess(opts){
+  lastAddedCardId = opts.cardId || null;
+  $("cardPanel").hidden = true;
+  $("successPanel").hidden = false;
+  $("successTitle").textContent = opts.title;
+  $("successText").textContent = opts.text;
+  $("successCount").innerHTML = opts.countHtml || "";
+  $("successFree").hidden = !opts.freeNote;
+  $("btnStornoLast").hidden = !opts.storno;
+  msg($("successMsg"), "", "");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+$("btnAdd").addEventListener("click", async () => {
+  if (!currentCard) return;
+  const btn = $("btnAdd"); btn.disabled = true;
+  msg($("stampMsg"), "", "");
+  const doAdd = confirmDup => rpc("add_stamps", {p_card_id: currentCard.id, p_ticket_count: 1, p_cinema: cinema,
+    p_confirm_duplicate: !!confirmDup, p_note: null});
+  try {
+    let r = await doAdd(false);
+    if (r.status === "duplicate_warning"){
+      const when = r.last_at ? new Date(r.last_at).toLocaleTimeString("cs-CZ", {hour: "2-digit", minute: "2-digit"}) : "";
+      if (!confirm("Pozor: této kartičce už bylo před chvílí přidáno razítko (" + when + (r.last_cinema ? ", " + cinemaName(r.last_cinema) : "") + ").\n\nOpravdu chcete přidat další razítko?")){
+        msg($("stampMsg"), "warn", "Přidání bylo zrušeno kvůli možnému dvojímu načtení.");
+        btn.disabled = false; return;
+      }
+      r = await doAdd(true);
+    }
+    if (r.status === "full"){ msg($("stampMsg"), "warn", "Kartička už má 9 razítek — nejdřív uplatněte vstup zdarma."); btn.disabled = false; return; }
+    if (r.status === "ok"){
+      const c = r.card;
+      showSuccess({
+        title: "Razítko přidáno",
+        text: (c.holder_name || "Zákazník") + " má nyní",
+        countHtml: c.stamps + " z 9<span>razítek</span>",
+        freeNote: c.stamps >= 9,
+        storno: true,
+        cardId: c.id
+      });
+      loadDayLog();
+    }
+  } catch (e) { msg($("stampMsg"), "err", esc(e.message)); }
+  btn.disabled = false;
+});
+$("btnRedeem").addEventListener("click", async () => {
+  if (!currentCard) return;
+  if (!confirm("Opravdu uplatnit vstup zdarma? Kartička se vrátí na 0 razítek a uplatnění zůstane v historii.")) return;
+  const btn = $("btnRedeem"); btn.disabled = true;
+  try {
+    await rpc("redeem_free_entry", {p_card_id: currentCard.id, p_cinema: cinema, p_note: null});
+    showSuccess({
+      title: "Vstup zdarma uplatněn",
+      text: (currentCard.holder_name || "Zákazník") + " začíná nový cyklus",
+      countHtml: "0 z 9<span>razítek</span>",
+      freeNote: false,
+      storno: false,
+      cardId: null
+    });
+    loadDayLog();
+  } catch (e) { msg($("stampMsg"), "err", esc(e.message)); }
+  btn.disabled = false;
+});
+$("btnNext").addEventListener("click", () => {
+  currentCard = null; lastAddedCardId = null;
+  $("successPanel").hidden = true; $("cardPanel").hidden = true; $("scanCard").hidden = false;
+  $("cardInput").value = "";
+  window.scrollTo({top: 0, behavior: "smooth"});
+  focusCode();
+});
+
+/* ============ Storno (jen z potvrzovací obrazovky, malý odkaz, povinný důvod) ============ */
+async function stornoLast(cardId){
+  const reason = prompt("Důvod storna (povinné – zapíše se do historie i s vaším jménem):");
+  if (!reason || reason.trim().length < 3){ if (reason !== null) alert("Důvod storna je povinný (alespoň 3 znaky)."); return; }
+  try {
+    const r = await rpc("storno_last_stamp", {p_card_id: cardId, p_cinema: cinema, p_reason: reason.trim()});
+    if (r && r.ok){
+      msg($("successMsg"), "ok", "Storno bylo zapsáno do historie. Původní záznam zůstává zachovaný.");
+      $("btnStornoLast").hidden = true;
+      loadDayLog();
+    } else if (r && r.error === "nothing_to_storno"){
+      alert("Stornovat jde jen vaše vlastní poslední dnešní razítko na této kartě. Jiné pohyby řeší správce v pokladní správě (oprava s důvodem).");
+    } else if (r && r.error === "reason_required"){
+      alert("Důvod storna je povinný.");
+    } else {
+      alert("Storno se nepodařilo: " + ((r && r.error) || "neznámá chyba"));
+    }
+  } catch (e) {
+    if (/storno_last_stamp|PGRST202|Could not find/i.test(e.message)){
+      alert("Storno z této aplikace zatím backend neumí. Razítko zatím opraví správce v pokladní správě přes Opravu s důvodem.");
+    } else alert("Storno se nepodařilo: " + e.message);
+  }
+}
+$("btnStornoLast").addEventListener("click", () => { if (lastAddedCardId) stornoLast(lastAddedCardId); });
+
+/* ============ Denní přehled – jen vlastní pohyby přihlášené obsluhy ============ */
+async function loadDayLog(){
+  const ul = $("dayLog");
+  try {
+    const start = new Date(); start.setHours(0, 0, 0, 0);
+    const rows = await restGet("stamp_transactions?select=id,type,delta,balance_after,ticket_count,cinema,reason,note,created_at,staff_id,card_id" +
+      "&created_at=gte." + encodeURIComponent(start.toISOString()) + "&order=created_at.desc&limit=200");
+    const myId = session && session.user ? session.user.id : null;
+    const mine = rows.filter(r => r.staff_id === myId);
+    let total = 0;
+    mine.forEach(r => { if (r.type === "add" || r.type === "storno") total += (r.delta || 0); });
+    $("dayCount").textContent = total;
+    if (!mine.length){ ul.innerHTML = '<li><span class="small">Dnes jste zatím nepřidali žádné razítko.</span></li>'; return; }
+    ul.innerHTML = "";
+    mine.forEach(r => {
+      const li = document.createElement("li");
+      let label;
+      if (r.type === "add") label = "+" + r.delta + " razítko → " + r.balance_after + "/9";
+      else if (r.type === "redeem") label = "Uplatněn vstup zdarma";
+      else if (r.type === "storno") label = "Storno " + r.delta + " razítka → " + r.balance_after + "/9";
+      else if (r.type === "correct") label = "Oprava " + (r.delta > 0 ? "+" : "") + r.delta + " → " + r.balance_after + "/9";
+      else label = r.type;
+      li.innerHTML = `<span><span class="${r.type === "storno" ? "storned" : ""}">${esc(label)}</span>` +
+        `<span class="sub">${esc(cinemaName(r.cinema))}${r.reason ? " · důvod: " + esc(r.reason) : ""}</span></span>` +
+        `<span class="time">${fmtT(r.created_at)}</span>`;
+      ul.appendChild(li);
+    });
+  } catch (e) {
+    $("dayCount").textContent = "–";
+    ul.innerHTML = '<li><span class="small">Přehled se nepodařilo načíst: ' + esc(e.message) + "</span></li>";
+  }
+}
+$("btnRefreshDay").addEventListener("click", loadDayLog);
+
+/* ============ Skenování kamerou (QR jsQR + čárový kód BarcodeDetector) ============ */
+let scanStream = null, scanTimer = null, detector = null;
+function stopScan(){
+  if (scanTimer) cancelAnimationFrame(scanTimer), scanTimer = null;
+  if (scanStream){ scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+  $("scanOverlay").hidden = true;
+}
+$("btnStopScan").addEventListener("click", stopScan);
+$("btnScan").addEventListener("click", async () => {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    msg($("scanMsg"), "err", "Tento prohlížeč kameru nepodporuje. Použijte čtečku čárových kódů nebo ruční zadání kódu.");
+    return;
+  }
+  $("scanOverlay").hidden = false;
+  $("scanOverlayMsg").textContent = "Kamera se spouští… namiřte na QR nebo čárový kód zákazníka.";
+  try {
+    scanStream = await navigator.mediaDevices.getUserMedia({video: {facingMode: "environment"}});
+    const video = $("scanVideo");
+    video.srcObject = scanStream; await video.play();
+    if ("BarcodeDetector" in window){
+      try { detector = new BarcodeDetector({formats: ["code_128", "qr_code"]}); } catch (e) { detector = null; }
+    }
+    const canvas = $("scanCanvas"), ctx = canvas.getContext("2d", {willReadFrequently: true});
+    const tick = async () => {
+      if (!scanStream) return;
+      if (video.readyState === video.HAVE_ENOUGH_DATA){
+        let text = null;
+        if (detector){
+          try {
+            const codes = await detector.detect(video);
+            if (codes && codes.length) text = codes[0].rawValue;
+          } catch (e) {}
+        }
+        if (!text && typeof jsQR !== "undefined"){
+          canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const code = jsQR(img.data, img.width, img.height, {inversionAttempts: "dontInvert"});
+          if (code) text = code.data;
+        }
+        if (text){ stopScan(); findCard(text); return; }
+      }
+      scanTimer = requestAnimationFrame(tick);
+    };
+    tick();
+  } catch (e) {
+    stopScan();
+    msg($("scanMsg"), "err", "Kameru se nepodařilo spustit (" + esc(e.message) + "). Použijte čtečku nebo ruční zadání kódu.");
+  }
+});
+
+/* ============ Instalace (PWA) ============ */
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  installPrompt = e;
+  $("btnInstall").hidden = false;
+});
+$("btnInstall").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  try { await installPrompt.userChoice; } catch (e) {}
+  installPrompt = null;
+  $("btnInstall").hidden = true;
+});
+window.addEventListener("appinstalled", () => { $("btnInstall").hidden = true; });
+if ("serviceWorker" in navigator){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
+/* ============ Start ============ */
+(async function init(){
+  if (!SB || !ANON){ msg($("authMsg"), "err", "Chybí konfigurace připojení (config.js)."); return; }
+  if (session){
+    try {
+      me = await loadMe();
+      if (me){ showApp(); return; }
+    } catch (e) {}
+    session = null; saveSession();
+  }
+  showAuth();
+})();
+</script>
+</body>
+</html>
